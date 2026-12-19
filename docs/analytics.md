@@ -60,6 +60,15 @@ Client-side helpers live in `lib/analytics/client.ts`. They **no-op** until `win
 | `offer_compare_click` | CTA click toward offer comparison (e.g. from Salary Reality Check “Next steps”). Param: `cta_placement` (replaces the ambiguous `source` parameter). |
 | `share_summary` | Copy or native share on Salary Reality Check share card. Param: `action` = `copy` \| `share_native`. |
 
+### Paid review CTA
+
+The optional Topmate review uses `offer_review_cta_impression` when at least half
+of the card enters the viewport, once per mounted card. Reset and a successful
+comparison mount a new card. Activating the checkout link emits
+`offer_review_cta_click`. Both require explicit analytics opt-in and send only
+`cta_placement=offer_comparison_result`. The checkout link carries no calculator
+data or campaign parameters. Count paid orders using Topmate seller records.
+
 ### Plausible: custom goals
 
 In Plausible, add **custom events** or goals matching the names above if you want them in the dashboard; otherwise they still work as pageview-only traffic if you only use the default script.

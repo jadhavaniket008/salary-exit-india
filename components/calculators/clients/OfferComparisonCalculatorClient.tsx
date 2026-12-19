@@ -4,6 +4,7 @@ import { useId, useMemo, useState } from "react";
 import { Button, Card, FormField, Input } from "@/components/ui";
 import { OfferInHandBars } from "@/components/charts/OfferInHandBars";
 import { ResultReveal } from "@/components/motion/ResultReveal";
+import { OfferReviewCta } from "@/components/monetization/OfferReviewCta";
 import {
   AssumptionsBlock,
   CalculatorPageLayout,
@@ -325,6 +326,10 @@ export function OfferComparisonCalculatorClient() {
           </ResultReveal>
         )}
       </section>
+
+      {showResult && result && process.env.NEXT_PUBLIC_ENABLE_OFFER_REVIEW_CTA === "true" && (
+        <OfferReviewCta />
+      )}
 
       <AssumptionsBlock bullets={assumptionBullets} />
 

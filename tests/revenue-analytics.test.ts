@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { trackAffiliateClick, trackBusinessInquiry, trackEmbedCodeCopied,
   trackNewsletterSignup, trackOfferCompareClick, trackResourceDownload,
-  trackLpa12CalculatorEntry, trackLpa12ExampleCompleted } from "@/lib/analytics/client";
+  trackLpa12CalculatorEntry, trackLpa12ExampleCompleted,
+  trackOfferReviewCta } from "@/lib/analytics/client";
 
 describe("consented intent measurement", () => {
   let consent: boolean;
@@ -49,5 +50,41 @@ describe("consented intent measurement", () => {
     vi.stubGlobal("localStorage", { getItem: () => { throw new Error("blocked"); } });
     expect(() => trackNewsletterSignup()).not.toThrow();
     expect(gtag).not.toHaveBeenCalled();
+  });
+
+  it("records the review impression and outbound click with only placement", () => {
+    expect(trackOfferReviewCta("impression")).toBe(true);
+    expect(trackOfferReviewCta("click")).toBe(true);
+    const placement = { cta_placement: "offer_comparison_result" };
+    expect(gtag.mock.calls).toEqual([
+      ["event", "offer_review_cta_impression", placement],
+      ["event", "offer_review_cta_click", placement],
+    ]);
+    expect(plausible.mock.calls).toEqual([
+      ["offer_review_cta_impression", { props: placement }],
+      ["offer_review_cta_click", { props: placement }],
+    ]);
+  });
+
+  it("suppresses review events after withdrawal or with a disabled consent banner", () => {
+    consent = false;
+    expect(trackOfferReviewCta("impression")).toBe(false);
+    expect(trackOfferReviewCta("click")).toBe(false);
+    consent = true;
+    vi.stubEnv("NEXT_PUBLIC_ENABLE_CONSENT_BANNER", "false");
+    expect(trackOfferReviewCta("impression")).toBe(false);
+    expect(trackOfferReviewCta("click")).toBe(false);
+    expect(gtag).not.toHaveBeenCalled();
+    expect(plausible).not.toHaveBeenCalled();
+  });
+
+  it("does not count an impression as sent without consent or a loaded destination", () => {
+    vi.stubGlobal("localStorage", { getItem: () => "invalid JSON" });
+    expect(trackOfferReviewCta("impression")).toBe(false);
+    vi.stubGlobal("localStorage", { getItem: () => '{"necessary":true,"analytics":true,"ads":false}' });
+    vi.stubGlobal("window", {});
+    expect(trackOfferReviewCta("impression")).toBe(false);
+    expect(gtag).not.toHaveBeenCalled();
+    expect(plausible).not.toHaveBeenCalled();
   });
 });
