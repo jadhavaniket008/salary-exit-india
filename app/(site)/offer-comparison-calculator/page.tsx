@@ -25,8 +25,10 @@ export default function OfferComparisonCalculatorPage() {
             includes gratuity accrual.
           </p>
           <p className="text-foreground-secondary">
-            The only number that matters for monthly budgeting is <strong>net in-hand salary</strong>.
-            Use this calculator to convert both offers to comparable in-hand figures before deciding.
+            For monthly budgeting, focus on <strong>net in-hand salary</strong>.
+            Estimate monthly in-hand separately for each offer with the CTC-to-in-hand calculator
+            or comparable payroll estimates. Enter those figures above to rank the offers; this
+            comparison tool does not calculate in-hand from CTC.
           </p>
         </section>
 
@@ -43,22 +45,21 @@ export default function OfferComparisonCalculatorPage() {
             <li>
               <strong>Non-cash benefits with real monetary value.</strong> Employer-paid health insurance
               (compare coverage amounts and family inclusion), food subsidy, transport reimbursement,
-              and mobile/internet allowance. In aggregate, these can be worth ₹2,000–10,000/month.
+              and mobile/internet allowance. Value each using the actual terms and your expected usage.
             </li>
             <li>
               <strong>Variable pay: what percentage is at risk?</strong> A ₹20 LPA offer with 20%
-              variable component means ₹4 LPA depends on targets being met. The effective guaranteed
-              annual income is ₹16 LPA — compare this to the ₹18 LPA fixed offer, which may be better.
+              variable component means ₹4 LPA depends on targets being met. The remaining ₹16 LPA is non-variable CTC, not necessarily fixed gross or cash salary.
+              Compare the actual fixed gross and employer-side costs across the offers.
             </li>
             <li>
-              <strong>ESOPs and RSUs: illiquid until vested.</strong> Equity compensation should be
-              valued conservatively. Until a liquidity event (IPO, buyback, acquisition), ESOPs in
-              private companies are hypothetical. Count them as a potential upside, not guaranteed income.
+              <strong>ESOPs and RSUs.</strong> Equity compensation should be valued conservatively.
+              Vesting, exercise costs, tax and liquidity can affect realized value. Keep equity
+              separate from guaranteed cash compensation.
             </li>
             <li>
-              <strong>The commute cost in money and time.</strong> A job 20 km farther that requires a
-              cab may cost ₹4,000–6,000/month more than your current commute and two additional hours
-              of your day. This is real economic value, not lifestyle preference.
+              <strong>The commute cost in money and time.</strong> Estimate extra fares, fuel, parking and travel time using your actual routes and office days.
+              Compare the resulting cost and time with the difference in take-home pay.
             </li>
           </ol>
         </section>
@@ -69,17 +70,15 @@ export default function OfferComparisonCalculatorPage() {
           </h2>
           <p className="text-foreground-secondary">
             A calculator can compare in-hand salary across two offers. It cannot compare what each
-            job does to your market value in 3–5 years. This is the dimension that most systematically
-            goes under-weighted in offer decisions.
+            job does to your future market value. Consider career development separately.
           </p>
           <p className="text-foreground-secondary">
-            If Offer A pays ₹15 LPA but puts you in a leadership role building a product from scratch,
-            your market value in 3 years may be ₹28–35 LPA. If Offer B pays ₹18 LPA but puts you in
-            maintenance mode on a legacy system with little ownership, your market value may be ₹22 LPA.
-            The ₹3 LPA differential today may become a ₹10–13 LPA differential by year 4.
+            For example, a ₹15 LPA role with substantial ownership and a ₹18 LPA role with less
+            ownership may offer different learning opportunities. The ₹3 LPA gap is known from
+            these illustrative offers; future pay is uncertain and should not be treated as guaranteed.
           </p>
           <p className="text-foreground-secondary">
-            Factors to assess qualitatively before making this calculation:
+            Factors to assess qualitatively alongside the calculator:
           </p>
           <ul className="list-inside list-disc space-y-2 text-foreground-secondary">
             <li>Is the role hiring you for what you already know (extractive) or what you are trying to build (developmental)?</li>
