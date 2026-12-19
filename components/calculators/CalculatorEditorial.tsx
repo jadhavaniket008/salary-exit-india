@@ -365,33 +365,27 @@ function OfferComparisonEditorial() {
       <P>
         The fixed-vs-variable split is the first thing to examine. A ₹20 LPA offer with
         ₹5 lakh variable (performance-linked) is not the same as a ₹20 LPA offer that is
-        100% fixed. Variable pay depends on individual and company performance — and in
-        practice, many employees receive 60–80% of target variable. Compare offers on
-        fixed gross, not total CTC including aspirational variable.
+        100% fixed. Variable pay depends on the written plan and individual or company performance.
+        Compare fixed gross separately from employer-side costs, target variable pay and bonuses.
       </P>
       <P>
-        Joining bonuses are common for senior hires and employees leaving mid-appraisal.
-        A ₹2 lakh joining bonus in a ₹20 LPA offer is equivalent to ₹10,000/month amortized
-        — and it is typically clawed back if you leave within 12–24 months. Treat joining
-        bonuses as a one-time adjustment, not a salary enhancement, when comparing offers
-        for the medium term. Similarly, a retention bonus at your current company only
-        counts if you plan to stay — do not let a conditional future payment anchor your
-        negotiation against a concrete offer.
+        A ₹2 lakh joining bonus spread over an assumed 20-month stay equals ₹10,000/month
+        before tax. It is still a one-time payment, not recurring salary. Check the written
+        repayment conditions and consider a separate scenario for leaving early. Keep conditional
+        retention bonuses separate from guaranteed cash.
       </P>
       <P>
-        The Basic+DA split also matters: a company with a low Basic (30–35% of gross) will
-        produce lower employee PF deductions, slightly higher monthly in-hand, but also
-        lower gratuity accrual and potentially lower leave encashment. A company with
-        40–50% Basic has higher statutory deductions but more "employer-paid" retirement
-        benefits. Neither is universally better — it depends on your priorities. Use this
-        calculator to compare net in-hand after PF across offer structures.
+        The Basic+DA split can affect deductions and benefits, depending on the applicable
+        wage definitions, PF basis, caps and employer policy. Estimate each offer separately
+        using the CTC-to-in-hand calculator or comparable payroll figures, then enter those
+        estimates here. This tool ranks the values you supply and does not recompute PF or tax.
       </P>
       <UL>
         <li>Compare fixed gross first, not CTC — strip variable pay from headline offers.</li>
-        <li>Amortize joining bonuses over a realistic tenure before counting them as "salary".</li>
-        <li>Higher Basic+DA = higher PF, higher gratuity, slightly lower in-hand — different risk profile.</li>
+        <li>Keep one-time joining bonuses distinct from recurring pay; model their value over a stated tenure.</li>
+        <li>Check actual PF instructions, applicable wage definitions and retirement benefits.</li>
         <li>Factor ESOPs separately: vesting schedules, strike price, and liquidity events are not salary.</li>
-        <li>City cost of living matters more than CTC at similar gross levels — ₹18 LPA in Pune ≠ ₹18 LPA in Mumbai.</li>
+        <li>Compare household and commute costs for each job location separately.</li>
       </UL>
     </Section>
   );

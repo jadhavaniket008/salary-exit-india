@@ -10,9 +10,9 @@ import { readConsentFromStorage } from "@/lib/consent";
  * consent allows analytics — see `docs/analytics.md`).
  */
 
-function analyticsAllowed(): boolean {
+function analyticsAllowed(requireOptIn = false): boolean {
   if (typeof window === "undefined") return false;
-  if (process.env.NEXT_PUBLIC_ENABLE_CONSENT_BANNER !== "true") return true;
+  if (process.env.NEXT_PUBLIC_ENABLE_CONSENT_BANNER !== "true") return !requireOptIn;
   try {
     return readConsentFromStorage()?.analytics === true;
   } catch {
@@ -105,6 +105,18 @@ export function trackOfferCompareClick(placement: string): void {
   const params = { cta_placement: placement };
   gtagEvent("offer_compare_click", params);
   plausibleEvent("offer_compare_click", params);
+}
+
+/** Viewable review CTA or outbound click. Both require explicit analytics consent. */
+export function trackOfferReviewCta(action: "impression" | "click"): boolean {
+  if (!analyticsAllowed(true)) return false;
+  if (typeof window.gtag !== "function" && typeof window.plausible !== "function") return false;
+
+  const event = action === "impression" ? "offer_review_cta_impression" : "offer_review_cta_click";
+  const params = { cta_placement: "offer_comparison_result" };
+  gtagEvent(event, params);
+  plausibleEvent(event, params);
+  return true;
 }
 
 /** Share / copy actions on Salary Reality Check summary card. */
