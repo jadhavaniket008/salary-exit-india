@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
       title="Privacy policy"
       intro="This policy explains the information involved when you use SalaryExit India, read our content, or subscribe to updates."
       breadcrumbs={legalBreadcrumbs("Privacy policy", ROUTES.privacyPolicy)}
-      contentUpdatedAt="22 October 2026"
+      contentUpdatedAt="20 December 2026"
     >
       <h2>Who operates SalaryExit India</h2>
       <p>
@@ -35,6 +35,21 @@ export default function PrivacyPolicyPage() {
         Our standard calculators do not require an account, and we do not create a personal salary profile
         from those inputs. Your browser processes the calculator values; ordinary hosting and security
         logs may still be generated when you visit a page.
+      </p>
+
+      <h2>Optional paid offer review</h2>
+      <p>
+        After a free offer comparison, an optional paid review may link to Topmate, a separate service
+        where you can choose whether to book and pay. The link does not pass the offer labels, calculator
+        inputs, salary figures or comparison results to Topmate. Information you choose to submit there
+        is subject to Topmate&apos;s own privacy and payment terms. SalaryExit may receive booking details
+        needed to respond to your review request. Provide only the compensation components needed for
+        the review and remove personal identifiers from any documents.
+      </p>
+      <p>
+        If you accept optional analytics, SalaryExit may record that the review card was seen or its
+        link clicked, along with the placement label. Those events do not include offer amounts or labels.
+        You can complete the free calculator without booking a review.
       </p>
 
       <h2>Newsletter subscriptions and email</h2>

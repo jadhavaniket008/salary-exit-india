@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import sitemap from "@/app/sitemap";
 import { PF_REVIEWED_ISO } from "@/lib/config/pf";
 import {
   PF_MODEL_LAST_UPDATED,
@@ -17,6 +18,20 @@ describe("site freshness date separation", () => {
     expect(PF_MODEL_LAST_UPDATED_ISO).toBe("2026-10-14");
     expect(PF_MODEL_LAST_UPDATED).toBe("14 October 2026");
     expect(SITE_CONTENT_LAST_UPDATED_ISO).not.toBe(PF_MODEL_LAST_UPDATED_ISO);
+  });
+
+  it("sets substantive editorial lastmod only on the four revised pages", () => {
+    const entries = sitemap();
+    const expected = new Set([ROUTES.offerComparisonCalculator, ROUTES.privacyPolicy,
+      "/lpa/18-lpa-in-hand-salary", "/lpa/45-lpa-in-hand-salary"]);
+    const updated = entries.filter((entry) => {
+      const iso = entry.lastModified instanceof Date ? entry.lastModified.toISOString().slice(0, 10) : entry.lastModified;
+      return iso === "2026-12-20";
+    });
+    expect(new Set(updated.map((entry) => new URL(entry.url).pathname))).toEqual(expected);
+    for (const entry of entries.filter((entry) => !expected.has(new URL(entry.url).pathname))) {
+      expect(entry.lastModified).toEqual(new Date(`${SITE_CONTENT_LAST_UPDATED_ISO}T00:00:00.000Z`));
+    }
   });
 
   it("homepage report route and model scenario count stay aligned for promo copy", () => {

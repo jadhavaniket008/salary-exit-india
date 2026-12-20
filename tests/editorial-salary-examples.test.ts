@@ -11,7 +11,7 @@ describe("editorial salary examples", () => {
   });
 
   it("does not turn annual-to-monthly meaning into a take-home promise", () => {
-    for (const [lpa, tax, net] of [[12, 0, 96_791.666667], [35, 631_800, 235_808.333333]]) {
+    for (const [lpa, tax, net] of [[12, 0, 96_791.666667], [18, 150_800, 134_225], [35, 631_800, 235_808.333333], [45, 943_800, 293_141.666667]]) {
       const result = grossSalaryExample(lpa);
       expect(result.grossMonthly).toBeCloseTo(lpa * 100_000 / 12, 5);
       expect(result.employeePfMonthly).toBe(3_000);
@@ -21,6 +21,18 @@ describe("editorial salary examples", () => {
       expect(formatHtmlTitle(page.seo.title)).not.toMatch(/…|Exact/);
       expect(page.seo.description).toContain("before deductions");
     }
+  });
+
+  it("18L distinguishes gross arithmetic from CTC and reconciles the published example", () => {
+    const page = LPA_LANDING_PAGES.find((p) => p.lpa === 18)!;
+    const result = grossSalaryExample(18);
+    const copy = page.realityCheckParagraphs?.join(" ") ?? "";
+    expect(result.grossMonthly).toBe(150_000);
+    expect(result.estimatedTotalTaxAnnual).toBe(150_800);
+    expect(Math.round(result.inHandMonthly)).toBe(134_225);
+    expect(copy).toContain("₹1,34,225/month");
+    expect(copy).toContain("₹1,25,000 before deductions");
+    expect(page.faq?.map((f) => f.answer).join(" ")).not.toMatch(/top 5–8%|national median/);
   });
 
   it("10L city example stays below gross and reconciles the monthly budget", () => {

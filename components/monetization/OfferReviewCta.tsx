@@ -66,7 +66,7 @@ export function OfferReviewCta() {
           >
             Get my offer reviewed
           </a>
-          <p className="text-xs text-foreground-secondary">Paid review via Topmate</p>
+          <p className="text-xs text-foreground-secondary">Paid review via Topmate. Calculator entries are not sent with the link.</p>
         </div>
       </Card>
     </section>
