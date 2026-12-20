@@ -44,9 +44,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const unique = Array.from(new Set(staticPaths));
 
+  // Only these pages received substantive editorial changes on this date.
+  const updatedPaths = new Set<string>([
+    ROUTES.offerComparisonCalculator,
+    ROUTES.privacyPolicy,
+    lpaLandingPath("18-lpa-in-hand-salary"),
+    lpaLandingPath("45-lpa-in-hand-salary"),
+  ]);
+  const editorialUpdate = new Date("2026-12-20T00:00:00.000Z");
+
   return unique.map((path) => ({
     url: url(path),
-    lastModified,
+    lastModified: updatedPaths.has(path) ? editorialUpdate : lastModified,
     changeFrequency: "weekly",
     priority: path === ROUTES.home ? 1 : 0.7,
   }));

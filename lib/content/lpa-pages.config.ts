@@ -620,9 +620,9 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     slug: "18-lpa-in-hand-salary",
     lpa: 18,
     seo: {
-      title: "18 LPA Meaning: ₹1.34L/Month + Tax & Deduction Breakdown",
+      title: "18 LPA Means ₹1.5 Lakh/Month Before Deductions",
       description:
-        `18 LPA का मतलब ${monthlyNet(18)}/month in-hand (FY 2026-27, new regime). Regime switch and Basic+DA split can change this. Free calculator — see your exact figure.`,
+        `18 LPA means ₹1,50,000/month before deductions. Our gross-salary example estimates ${monthlyNet(18)}/month in-hand; an ₹18L CTC offer can differ.`,
       keywords: [
         "18 LPA in hand",
         "18 lakh CTC take home India",
@@ -633,23 +633,23 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     scenario: baseScenario(18),
     scenarioNotes: ["₹18 LPA is interpreted as ₹18,00,000 gross per year."],
     angleParagraph:
-      "Eighteen LPA is where tax progression becomes more visible in annual terms. The engine applies configured slabs and a simplified rebate model — use the tax regime calculator if old-regime deductions could change your story.",
+      "An ₹18 lakh gross salary and an ₹18 lakh CTC offer are not necessarily the same. This page models gross salary paid evenly over 12 months. For a CTC offer, first separate recurring fixed gross, variable pay and employer-side costs.",
     bandInsights: [
       "₹18L gross is a range where regime choice (old vs new) and deduction mix deserve a dedicated comparison — don’t assume new regime from this page alone.",
-      "Home loan principal/80C and NPS tier-2 style choices are not individually modeled; the salary breakdown calculator is better for itemized old-regime playbooks.",
+      "Compare tax regimes using your actual eligible deductions rather than assuming a regime or relying on the gross-salary illustration.",
       "If you are cross-offering between Bangalore and a tier-2 city, equal gross does not mean equal lifestyle — stress-test rent as a separate line item.",
       "Variable pay as a high fraction of CTC reduces predictability of monthly in-hand — align on what hits payroll monthly.",
     ],
     realityCheckParagraphs: [
-      "₹18 LPA is the band where recruiters still say “good package,” but your bank app might disagree until you see rent. The table above is only tax mechanics — it does not judge whether you can afford a city. Most people at this gross are one rent decision away from either comfortable savings or constant anxiety.",
-      "This page assumes a clean salaried story (gross in, PF out, TDS spread). Real life adds joining bonuses, stock, medical, parents, or a partner with no income. If any of that is you, treat the in-hand line as a starting point, not a verdict.",
-      "If your real question is “Can I live well on this in Bangalore / Mumbai / Pune?”, open a city scenario next — same engine, but with rent and lifestyle in the same picture.",
+      "In the gross-salary illustration, ₹18,00,000 ÷ 12 is ₹1,50,000/month before deductions. Subtract the modeled ₹3,000 employee PF, ₹208.33 averaged professional tax and ₹12,566.67 averaged income tax to get approximately ₹1,34,225/month in-hand. Your actual TDS and PT may vary by month.",
+      "Now consider a fictional ₹18 lakh CTC offer with ₹15 lakh recurring fixed gross, ₹2 lakh target variable and ₹1 lakh employer-side costs. Monthly fixed gross is ₹1,25,000 before deductions, not ₹1,50,000. Actual annual gross cash is ₹15 lakh at zero variable payout, ₹16 lakh at half target and ₹17 lakh at full target. It excludes employer-side costs; these are gross cash scenarios, not take-home figures.",
+      "Ask HR whether the ₹18 lakh is gross or CTC, whether variable pay is included, and how PF and bonus payouts are handled. Use the CTC-to-in-hand calculator with your actual recurring gross for monthly budgeting; compare variable-payout scenarios separately. Example updated 20 December 2026.",
     ],
     faq: [
       {
         question: 'How much income tax do I pay at ₹18 LPA under the new regime?',
         answer:
-          'Annual income tax at ₹18L gross (new regime, FY 2026-27) is roughly ₹1.5L–₹1.7L as shown in the breakdown table. The exact amount depends on your actual Basic+DA and taxable allowances — open the tax calculator with your payslip inputs for a precise figure. No surcharge applies at this gross for salary-only income.',
+          'The configured salary-only gross example estimates ₹1,50,800/year in income tax, or about ₹12,566.67/month averaged across the year. The table shows the assumptions. Other income, exemptions, taxable allowances or a different regime can change your estimate.',
       },
       {
         question: 'Does my employee PF contribution reduce income tax at ₹18 LPA?',
@@ -657,9 +657,9 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
           'Under the new regime, employee PF is not an income tax deduction — it reduces your cash but not taxable income. Under the old regime, PF counts toward 80C (₹1.5L ceiling). If your annual PF plus other 80C investments already hit ₹1.5L, additional PF gives no further old-regime tax benefit.',
       },
       {
-        question: "How does ₹18 LPA compare to the median Indian salary?",
+        question: "Does an ₹18 LPA CTC offer pay ₹1.5 lakh every month?",
         answer:
-          "India's national median formal-sector salary is estimated at roughly ₹4L–₹6L annually. ₹18 LPA places you in approximately the top 5–8% of salaried earners across the formal economy. Within the organized IT and services sector specifically, ₹18L sits above junior roles and below senior IC or lead levels — it is a competitive mid-level anchor for 5–8 years of experience in major metros.",
+          "Not necessarily. ₹1.5 lakh/month is the arithmetic annual-to-monthly equivalent of ₹18 lakh, before deductions. Employer costs and variable pay included in CTC are not monthly fixed gross. In the fictional ₹15 lakh fixed-gross example above, monthly fixed gross is ₹1.25 lakh before deductions.",
       },
     ],
   },
@@ -928,9 +928,9 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     slug: "45-lpa-in-hand-salary",
     lpa: 45,
     seo: {
-      title: "45 LPA Meaning: ₹2.93L/Month In-Hand + Tax Breakdown 2026",
+      title: "45 LPA Means ₹3.75 Lakh/Month Before Deductions",
       description:
-        `45 LPA = ~${monthlyNet(45)}/month in-hand (FY 2026-27, new regime). Tax at this band: ~₹78,650/month TDS. Old vs new regime comparison with full PF and PT deduction detail.`,
+        `45 LPA means ₹3,75,000/month before deductions. The gross-salary model estimates ${monthlyNet(45)}/month in-hand, including tax and PF; CTC can differ.`,
       keywords: ["45 LPA in hand", "45lpa means", "45lpa meaning", "45 lakh salary take home India", "45 LPA monthly net"],
     },
     scenario: baseScenario(45),
@@ -943,11 +943,11 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     bandInsights: [
       "Annual tax under new regime: ~₹9,43,800 (including 4% cess). Monthly TDS spread: ~₹78,650.",
       "Old-regime comparison: Section 80C, eligible HRA, home-loan interest and other deductions depend on your actual circumstances and applicable limits. Enter your verified deductions in the tax-regime comparison tool rather than assuming the old regime always saves money.",
-      "At ₹45 LPA in metro cities, equity compensation (ESOPs, RSUs) often represents a large fraction of total CTC — this page models only the fixed salary gross.",
-      "VPF as a tax strategy: under the new regime, VPF saves zero income tax but builds a tax-free EPF corpus. Under old regime, VPF counts toward 80C only up to ₹1.5L ceiling already filled by PPF/ELSS/insurance.",
+      "If your ₹45 lakh offer includes equity compensation (ESOPs, RSUs), separate it from recurring fixed gross. This page models salary only.",
+      "Voluntary PF contributions can reduce your monthly cash available for spending. Check the applicable contribution rules, deduction limits and tax treatment of interest before deciding whether extra contributions suit your needs.",
     ],
     realityCheckParagraphs: [
-      `At ₹45 LPA, the monthly in-hand of ~${monthlyNet(45)} is above what most household expenses require in even high-cost metro living — which means the real question is about savings rate and wealth allocation, not sufficiency. This page shows statutory deductions only; your actual wealth build depends on EPF balance, equity vesting, and investment decisions that happen outside the payslip.`,
+      "The model starts at ₹3,75,000/month gross and subtracts ₹78,650 averaged income tax, ₹3,000 employee PF and about ₹208.33 professional tax. That leaves approximately ₹2,93,142/month. This is not a household budget or a promise about take-home from a ₹45 lakh CTC offer. Compare your own recurring expenses and any additional payroll deductions.",
       "Check your actual Form 16, employer payroll breakup, eligible exemptions and deductions before comparing tax regimes. A qualified tax professional may help with complex income or equity compensation, but any fee and possible savings depend on your situation; this salary-only model cannot predict either.",
     ],
     faq: [
@@ -959,7 +959,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "45 LPA ka matlab kya hai? Monthly in-hand kitni hoti hai?",
         answer:
-          `45 LPA matlab ₹45 lakh saalana gross. FY 2026-27 mein nai regime se in-hand lagbhag ${monthlyNet(45)} per maah — PF aur tax deduct karne ke baad. Ye ek estimate hai; aapki actual salary employer ki structure par depend karegi.`,
+          `45 LPA matlab ₹45 lakh saalana, deductions se pehle ₹3.75 lakh prati mahina. Is page ka example ₹45 lakh gross maanta hai, CTC nahin. FY 2026-27 mein nai regime se in-hand lagbhag ${monthlyNet(45)} per maah — PF aur tax deduct karne ke baad. Ye ek estimate hai; aapki actual salary employer ki structure par depend karegi.`,
       },
       {
         question: "Does surcharge apply at ₹45 LPA under the new regime?",
