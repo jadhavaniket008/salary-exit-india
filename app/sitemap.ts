@@ -53,9 +53,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]);
   const editorialUpdate = new Date("2026-12-20T00:00:00.000Z");
 
+  const guideUpdatePaths = new Set<string>([
+    "/job-switch-guides/compare-job-offers-beyond-ctc",
+    "/salary-guides/what-reduces-your-in-hand-salary",
+    "/salary-guides/pf-withdrawal-rules-explained",
+  ]);
+  const guideUpdate = new Date("2026-12-22T00:00:00.000Z");
+
   return unique.map((path) => ({
     url: url(path),
-    lastModified: updatedPaths.has(path) ? editorialUpdate : lastModified,
+    lastModified: guideUpdatePaths.has(path) ? guideUpdate : updatedPaths.has(path) ? editorialUpdate : lastModified,
     changeFrequency: "weekly",
     priority: path === ROUTES.home ? 1 : 0.7,
   }));
