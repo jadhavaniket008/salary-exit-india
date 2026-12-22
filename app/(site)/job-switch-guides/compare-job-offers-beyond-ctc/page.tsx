@@ -5,8 +5,6 @@ import { guideArticleMetadata } from "@/lib/content/guide-metadata";
 import {
   getGuideArticleByHubSegment,
   guideArticlePath,
-  GUIDE_CONTENT_AS_OF_DATE,
-  GUIDE_CONTENT_AS_OF_ISO,
 } from "@/lib/content/guides-registry";
 import { ROUTES } from "@/lib/routes";
 import type { FaqItem } from "@/types/faq";
@@ -52,8 +50,8 @@ export default function CompareOffersGuidePage() {
       description={meta.description}
       faq={faq}
       toc={toc}
-      lastUpdated={GUIDE_CONTENT_AS_OF_DATE}
-      lastUpdatedIso={GUIDE_CONTENT_AS_OF_ISO}
+      lastUpdated="22 December 2026"
+      lastUpdatedIso="2026-12-22"
       guideCluster={{ hub: "jobSwitch", segment: "compare-job-offers-beyond-ctc" }}
     >
       <CompareOffersBody />
