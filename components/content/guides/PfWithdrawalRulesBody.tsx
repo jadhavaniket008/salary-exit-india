@@ -17,50 +17,31 @@ export function PfWithdrawalRulesBody() {
         The single most common mistake is withdrawing PF at every job change instead of transferring it to
         the new employer&apos;s account via the UAN (Universal Account Number) portal. Transferring keeps
         your continuous service clock running — which matters for two separate things: the 5-year rule
-        that makes withdrawal tax-free, and your eligible service for the pension component (EPS). Withdraw
-        and restart at a new employer, and both clocks reset.
+        that makes withdrawal tax-free, and your eligible service for the pension component (EPS). Taking a withdrawal benefit instead can disrupt continuity; confirm the treatment of your specific EPF and EPS claims.
       </p>
 
       <h2 id="full-withdrawal">Full withdrawal after leaving employment</h2>
       <p>
-        If you are not transferring — because you are exiting the workforce, moving abroad, or simply done
-        with formal employment — EPFO allows:
+        Withdrawal rules changed during 2025 and 2026. On 19 November 2026, the Central Board of Trustees
+        approved a reduction in the final-withdrawal waiting period from 12 months to two months and
+        the minimum retained EPF balance from 25% to 10%. See the{" "}
+        <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2338667&amp;lang=1&amp;reg=1">official Ministry announcement</a>.
+        Board approval alone does not establish that every member&apos;s claim is eligible under the new provisions.
+        Confirm the effective notification, applicable scheme and claim eligibility in your EPFO account.
+        Retirement and other special circumstances may have different conditions.
       </p>
-      <ul>
-        <li><strong>75% of the corpus</strong> after one month of continuous unemployment.</li>
-        <li>
-          <strong>The remaining 25%</strong> after two months of unemployment (or you can withdraw the full
-          balance in one go once the two-month mark is reached).
-        </li>
-        <li><strong>Full withdrawal</strong> is unconditional at retirement (58 years).</li>
-      </ul>
 
       <h2 id="partial-withdrawal">Partial withdrawals (advances) while still employed</h2>
       <p>
-        EPFO permits advances against your own corpus for specific life events, each with its own
-        eligibility window and cap — you do not need to leave your job to access these:
-      </p>
-      <ul>
-        <li>
-          <strong>Medical treatment</strong> (self, spouse, children, or dependent parents) — no minimum
-          service requirement. This is the only advance with no waiting period.
-        </li>
-        <li>
-          <strong>House purchase or construction</strong> — after 5 years of contribution, up to 90% of the
-          corpus (typically a one-time facility).
-        </li>
-        <li>
-          <strong>Marriage</strong> (self, children, or siblings) or <strong>education</strong> (self or
-          children) — after 7 years of service, capped around 50% of your own contribution plus interest.
-        </li>
-        <li>
-          <strong>Home loan repayment</strong> and a few other purposes (natural calamity, lockout) have
-          their own separate eligibility conditions.
-        </li>
-      </ul>
-      <p>
-        Each purpose has a distinct claim form and documentation requirement — check the current EPFO
-        member portal for the exact caps applicable to your case, since these are revised periodically.
+        The Ministry&apos;s October 2026 summary describes three categories of partial withdrawal: essential
+        needs (including illness, education and marriage), housing needs, and special circumstances.
+        It reports a standard 12-month service requirement and up to 75% of the eligible balance
+        under the revised framework, subject to the conditions of each claim. See the{" "}
+        <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2330727&amp;lang=2&amp;reg=48">official reform summary</a>.
+        The subsequent November Board announcement approved further relaxation. Do not assume historical
+        five- and seven-year service thresholds, previous balance limits, or newly approved changes apply
+        automatically. Confirm eligibility, permitted amounts and documents in the{" "}
+        <a href="https://www.epfindia.gov.in/">EPFO portal</a> before relying on an estimate.
       </p>
 
       <h2 id="eps-separate">The pension component (EPS) is a separate pot</h2>
@@ -71,8 +52,7 @@ export function PfWithdrawalRulesBody() {
       </p>
       <ul>
         <li>
-          <strong>Under 10 years of eligible service</strong> — you can withdraw the EPS corpus as a lump
-          sum (Form 10C) when you exit.
+          <strong>Under 10 years of eligible service</strong> — a withdrawal benefit or scheme certificate may be available, subject to eligibility and the applicable rules. The withdrawal benefit is not a personal EPS account balance.
         </li>
         <li>
           <strong>10 years or more of eligible service</strong> — the EPS corpus is no longer withdrawable
@@ -82,8 +62,7 @@ export function PfWithdrawalRulesBody() {
       </ul>
       <p>
         This is why job-hoppers who withdraw PF instead of transferring can accidentally forfeit pension
-        eligibility they were close to earning — the EPS service clock only survives a transfer, not a
-        withdrawal and rejoin.
+        eligibility they were close to earning — taking an EPS withdrawal benefit can affect future pensionable service. Check your service history and scheme certificate options before deciding.
       </p>
 
       <h2 id="tax-treatment">Is your withdrawal actually tax-free?</h2>
@@ -105,8 +84,7 @@ export function PfWithdrawalRulesBody() {
           rather than a voluntary resignation.
         </li>
         <li>
-          Even where TDS is deducted at withdrawal, the amount is added to your taxable income for that
-          year and taxed at your slab rate; TDS is only an advance collection, not the final liability.
+          Even where TDS is deducted at withdrawal, the amount can have component-specific tax treatment; TDS is only an advance collection, not the final liability.
         </li>
       </ul>
 
@@ -123,8 +101,7 @@ export function PfWithdrawalRulesBody() {
       <h2 id="mistakes">Mistakes that cost people the most</h2>
       <ul>
         <li>
-          Withdrawing (instead of transferring) at every job change, resetting both the 5-year tax-free
-          clock and EPS pensionable service.
+          Withdrawing instead of transferring at each job change without checking the effect on tax and pensionable service.
         </li>
         <li>Letting UAN KYC seeding lapse or stay incomplete, which delays or blocks claims entirely.</li>
         <li>
