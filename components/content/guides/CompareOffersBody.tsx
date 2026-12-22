@@ -22,8 +22,7 @@ export function CompareOffersBody() {
       <ul>
         <li>Fixed monthly components (Basic, HRA, Special Allowance, LTA monthly equivalent).</li>
         <li>Variable pay: amount, frequency, target definition, and typical payout percentage.</li>
-        <li>PF wage definition: does the company cap PF contributions at ₹25,000/month or apply
-          full Basic?</li>
+        <li>PF wage definition: is the applicable wage base capped at ₹25,000/month in this model, or higher? The wage base is not the monthly contribution.</li>
         <li>Any employer contributions included in CTC but not cash (employer PF, group insurance).</li>
       </ul>
       <p>
@@ -48,32 +47,26 @@ export function CompareOffersBody() {
 
       <h2 id="variable-pay">Step 3: Model variable pay realistically, not optimistically</h2>
       <p>
-        Variable pay is where most offer comparisons go wrong. A ₹4L variable component at an
-        established MNC that historically pays 90–100% of target is worth ₹3.6–4L. A ₹6L variable
-        at a loss-making startup is worth ₹0–₹2L for planning purposes. Some concrete guidance:
+        Variable pay is where most offer comparisons go wrong. A hypothetical ₹4L target bonus pays ₹2L before tax if half the target is achieved and paid. Do not infer payouts from employer size alone. Check actual eligibility and documented payout history:
       </p>
       <ul>
         <li>
-          <strong>Established MNC, individual performance bonus:</strong> Model at 70–80% of target
-          for conservative planning.
+          <strong>Established MNC, individual performance bonus:</strong> Check eligibility, target definition and payout timing.
         </li>
         <li>
-          <strong>Company-wide profit-sharing (PLIF):</strong> Often 0% in lean years. Model at
-          40–60% of target.
+          <strong>Company-wide profit-sharing (PLIF):</strong> Check conditions including company results and whether payment requires active employment.
         </li>
         <li>
           <strong>Sales incentives:</strong> Highly variable. Use your own realistic pipeline estimate,
           not company-quoted &quot;average performer earns X.&quot;
         </li>
         <li>
-          <strong>Startup variable:</strong> Until the company is profitably funded, model this at 0
-          for planning and treat any payout as upside.
+          <strong>Startup variable:</strong> Use a zero-payout baseline where payment is uncertain and treat any payout as upside.
         </li>
       </ul>
       <p>
         The{" "}
-        <Link href={ROUTES.offerComparisonCalculator}>offer comparison calculator</Link> lets you
-        input conservative and optimistic variable pay for each offer to see the range.
+        <Link href={ROUTES.offerComparisonCalculator}>offer comparison calculator</Link> ranks the annual CTC and estimated monthly in-hand figures you enter. It has no separate variable-pay input and does not calculate in-hand from CTC. Estimate each scenario&apos;s in-hand consistently first, then compare zero, partial and full target payout scenarios separately. The worked example on the calculator page distinguishes recurring fixed gross, target variable pay, the joining bonus and employer costs.
       </p>
 
       <h2 id="joining-bonus">Step 4: The joining bonus trap</h2>
@@ -164,8 +157,7 @@ export function CompareOffersBody() {
       <p>
         Scenario pages with baked-in rent assumptions for quick comparison:{" "}
         <Link href={salaryEnoughPath("is-20-lpa-good-in-mumbai")}>₹20 LPA in Mumbai</Link>,{" "}
-        <Link href={salaryEnoughPath("is-20-lpa-good-in-pune")}>₹20 LPA in Pune</Link>,{" "}
-        <Link href={salaryEnoughPath("is-20-lpa-enough-in-bangalore")}>₹20 LPA in Bangalore</Link>.
+        <Link href={salaryEnoughPath("is-15-lpa-good-in-bangalore")}>₹15 LPA in Bangalore</Link>.
         For the full framework: the{" "}
         <Link href={ROUTES.salaryRealityCheck}>Salary Reality Check</Link> accepts any city, any rent,
         any lifestyle tier.
