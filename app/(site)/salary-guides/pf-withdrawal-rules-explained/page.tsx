@@ -29,7 +29,7 @@ const faq: FaqItem[] = [
   {
     question: "Should I withdraw my PF or transfer it when I switch jobs?",
     answer:
-      "Transfer it, in almost all cases. Withdrawing resets your 5-year tax-free clock and your EPS pensionable service — both survive a transfer but not a withdrawal-and-rejoin.",
+      "A transfer generally preserves continuity. Taking a withdrawal benefit may affect tax treatment and pensionable service; check your eligibility and service record.",
   },
   {
     question: "Does SalaryExit process PF withdrawal claims?",
@@ -52,8 +52,8 @@ export default function PfWithdrawalRulesExplainedPage() {
       description={meta.description}
       faq={faq}
       toc={toc}
-      lastUpdated="6 July 2026"
-      lastUpdatedIso="2026-07-06"
+      lastUpdated="22 December 2026"
+      lastUpdatedIso="2026-12-22"
       guideCluster={{ hub: "salary", segment: "pf-withdrawal-rules-explained" }}
     >
       <PfWithdrawalRulesBody />

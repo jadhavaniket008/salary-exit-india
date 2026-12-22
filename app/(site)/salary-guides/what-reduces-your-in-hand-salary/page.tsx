@@ -5,8 +5,6 @@ import { guideArticleMetadata } from "@/lib/content/guide-metadata";
 import {
   getGuideArticleByHubSegment,
   guideArticlePath,
-  GUIDE_CONTENT_AS_OF_DATE,
-  GUIDE_CONTENT_AS_OF_ISO,
 } from "@/lib/content/guides-registry";
 import { ROUTES } from "@/lib/routes";
 import type { FaqItem } from "@/types/faq";
@@ -16,7 +14,7 @@ const meta = getGuideArticleByHubSegment("salary", "what-reduces-your-in-hand-sa
 export const metadata: Metadata = guideArticleMetadata(meta);
 
 const toc = [
-  { id: "income-tax", label: "1. Income tax (TDS) — often the largest deduction above ₹8 LPA gross" },
+  { id: "income-tax", label: "1. Income tax (TDS) — depends on taxable income and regime" },
   { id: "epf", label: "2. Employee PF — a forced saving, but it reduces monthly cash" },
   { id: "professional-tax", label: "3. Professional tax — state-specific, small but real" },
   { id: "health-insurance", label: "4. Employee health insurance premium — varies by employer" },
@@ -53,8 +51,8 @@ export default function WhatReducesInHandSalaryPage() {
       description={meta.description}
       faq={faq}
       toc={toc}
-      lastUpdated={GUIDE_CONTENT_AS_OF_DATE}
-      lastUpdatedIso={GUIDE_CONTENT_AS_OF_ISO}
+      lastUpdated="22 December 2026"
+      lastUpdatedIso="2026-12-22"
       guideCluster={{ hub: "salary", segment: "what-reduces-your-in-hand-salary" }}
     >
       <WhatReducesInHandBody />

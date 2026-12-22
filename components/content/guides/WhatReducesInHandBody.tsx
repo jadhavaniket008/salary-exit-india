@@ -7,36 +7,29 @@ export function WhatReducesInHandBody() {
     <ArticleProse>
       <p>
         Take-home pay is what remains after a series of deductions — some statutory, some policy-driven, some
-        one-time. The order matters because each item reduces the base for the next calculation in certain
-        cases. Here is the complete deduction waterfall in the order of impact for most Indian salaried
-        employees, with concrete numbers so you understand the magnitude of each line.
+        one-time. Their calculation bases and sizes vary by salary structure; the checklist below helps reconcile individual payslip lines.
       </p>
 
-      <h2 id="income-tax">1. Income tax (TDS) — often the largest deduction above ₹8 LPA gross</h2>
+      <h2 id="income-tax">1. Income tax (TDS) — depends on taxable income and regime</h2>
       <p>
         TDS is the income tax your employer withholds on your behalf and deposits with the government. For FY
-        2026-27 under the new regime:
+        2026–27, under SalaryExit&apos;s illustrative new-regime model: resident salaried individual, ordinary salary income only, ₹75,000 standard deduction, no additional deductions or surcharge, and 4% cess where applicable. Actual payroll withholding may vary:
       </p>
       <ul>
         <li>
-          At ₹10 LPA gross: after the ₹75,000 standard deduction, taxable income is ~₹9.25L. The Section
-          Section 156 rebate (earlier Section 87A; available when taxable income is ≤ ₹12L) makes annual tax approximately nil — TDS
-          should be close to zero if your employer has declared you under the new regime.
+          At ₹10 LPA gross: after the ₹75,000 standard deduction, taxable income is ~₹9.25L. The Section 156 rebate (earlier Section 87A) reduces this illustrative annual tax to zero if eligible.
         </li>
         <li>
-          At ₹15 LPA gross: taxable income ~₹14.25L. New regime tax (after standard deduction, before
-          cess) is around ₹1.5–1.7L annually depending on exact components — roughly ₹13,000–14,000/month
-          in TDS.
+          At ₹15 LPA gross: taxable income ₹14.25L; illustrated annual tax ₹97,500 including cess, or ₹8,125/month if averaged across twelve months.
         </li>
         <li>
-          At ₹25 LPA gross: tax liability rises substantially. Monthly TDS can reach ₹35,000–₹45,000
-          depending on regime, HRA exemption, and deductions claimed.
+          At ₹25 LPA gross: taxable income ₹24.25L; illustrated annual tax ₹3,19,800 including cess, or ₹26,650/month if averaged across twelve months.
         </li>
       </ul>
       <p>
         The regime you declare to your employer is what drives TDS. If your employer has not received a
         regime declaration from you, they may default to new regime (as per current CBDT guidance) — which
-        may not be optimal for you. Declare explicitly via Form 12BB at the start of the financial year. Use
+        may not be optimal for you. Follow your employer&apos;s regime declaration and proof process. Use
         the{" "}
         <Link href={ROUTES.oldVsNewTaxRegimeCalculator}>regime comparison tool</Link> before you decide.
       </p>
@@ -65,7 +58,7 @@ export function WhatReducesInHandBody() {
         Professional tax is capped by the Constitution at ₹2,500/year. Most states that levy it collect
         ₹200/month or less. Maharashtra: ₹200/month for most salary bands (₹300 in February). Karnataka:
         ₹200/month above a threshold. Delhi, Rajasthan, and some other states: no professional tax. This is
-        a small number but it appears on every payslip and should not be ignored in reconciliation.
+        a small number where it applies; include it in your reconciliation.
       </p>
 
       <h2 id="health-insurance">4. Employee health insurance premium — varies by employer</h2>
@@ -111,8 +104,8 @@ export function WhatReducesInHandBody() {
         </li>
         <li>
           <strong>PF:</strong> Understand your employer&apos;s PF wage cap policy. If it is capped at
-          ₹25,000/month and you want higher EPF contributions, you can opt for Voluntary PF (VPF) which is
-          also deductible under 80C.
+          ₹25,000/month and you want higher EPF contributions, you can ask about Voluntary PF (VPF), which
+          may qualify for applicable old-regime deductions, subject to eligibility and limits.
         </li>
         <li>
           <strong>PT:</strong> Nothing to do — it is statutory and state-mandated. Just include it in
