@@ -20,7 +20,7 @@ describe("site freshness date separation", () => {
     expect(SITE_CONTENT_LAST_UPDATED_ISO).not.toBe(PF_MODEL_LAST_UPDATED_ISO);
   });
 
-  it("sets substantive editorial lastmod only on the four revised pages", () => {
+  it("sets substantive editorial lastmod only on the revised pages for each date", () => {
     const entries = sitemap();
     const expected = new Set([ROUTES.offerComparisonCalculator, ROUTES.privacyPolicy,
       "/lpa/18-lpa-in-hand-salary", "/lpa/45-lpa-in-hand-salary"]);
@@ -29,7 +29,14 @@ describe("site freshness date separation", () => {
       return iso === "2026-12-20";
     });
     expect(new Set(updated.map((entry) => new URL(entry.url).pathname))).toEqual(expected);
-    for (const entry of entries.filter((entry) => !expected.has(new URL(entry.url).pathname))) {
+    const guidePaths = new Set([
+      "/job-switch-guides/compare-job-offers-beyond-ctc",
+      "/salary-guides/what-reduces-your-in-hand-salary",
+      "/salary-guides/pf-withdrawal-rules-explained",
+    ]);
+    const updatedGuides = entries.filter((entry) => entry.lastModified instanceof Date && entry.lastModified.toISOString().slice(0, 10) === "2026-12-22");
+    expect(new Set(updatedGuides.map((entry) => new URL(entry.url).pathname))).toEqual(guidePaths);
+    for (const entry of entries.filter((entry) => !expected.has(new URL(entry.url).pathname) && !guidePaths.has(new URL(entry.url).pathname))) {
       expect(entry.lastModified).toEqual(new Date(`${SITE_CONTENT_LAST_UPDATED_ISO}T00:00:00.000Z`));
     }
   });
