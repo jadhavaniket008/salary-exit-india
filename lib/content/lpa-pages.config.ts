@@ -928,9 +928,9 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     slug: "45-lpa-in-hand-salary",
     lpa: 45,
     seo: {
-      title: "45 LPA Means ₹3.75 Lakh/Month Before Deductions",
+      title: "45 LPA Means ₹45 Lakh/Year: Monthly & In-Hand",
       description:
-        `45 LPA means ₹3,75,000/month before deductions. The gross-salary model estimates ${monthlyNet(45)}/month in-hand, including tax and PF; CTC can differ.`,
+        `45 LPA = ₹45 lakh/year (₹3.75 lakh/month before deductions). ₹45 lakh gross: about ${monthlyNet(45)}/month in-hand in FY 2026-27. Actual CTC may differ.`,
       keywords: ["45 LPA in hand", "45lpa means", "45lpa meaning", "45 lakh salary take home India", "45 LPA monthly net"],
     },
     scenario: baseScenario(45),
