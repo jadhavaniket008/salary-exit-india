@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { trackAffiliateClick, trackBusinessInquiry, trackEmbedCodeCopied,
   trackNewsletterSignup, trackOfferCompareClick, trackResourceDownload,
-  trackLpa12CalculatorEntry, trackLpa12ExampleCompleted,
+  trackLpa12CalculatorEntry, trackLpa12ExampleCompleted, trackLpa45ToolEntry,
   trackOfferReviewCta } from "@/lib/analytics/client";
 
 describe("consented intent measurement", () => {
@@ -40,6 +40,23 @@ describe("consented intent measurement", () => {
       ["event", "lpa12_example_calculation_complete", undefined],
     ]);
     expect(JSON.stringify(gtag.mock.calls)).not.toMatch(/salary_amount|gross_amount|income_value/);
+  });
+  it("records explicit 45 LPA tool choices only with analytics opt-in", () => {
+    trackLpa45ToolEntry("ctc_to_in_hand");
+    trackLpa45ToolEntry("offer_comparison");
+    const expected = [
+      { cta_placement: "lpa_45_hero", destination_tool: "ctc_to_in_hand" },
+      { cta_placement: "lpa_45_hero", destination_tool: "offer_comparison" },
+    ];
+    expect(gtag.mock.calls).toEqual(expected.map((params) => ["event", "lpa45_tool_entry", params]));
+    expect(plausible.mock.calls).toEqual(expected.map((props) => ["lpa45_tool_entry", { props }]));
+    consent = false;
+    trackLpa45ToolEntry("offer_comparison");
+    consent = true;
+    vi.stubEnv("NEXT_PUBLIC_ENABLE_CONSENT_BANNER", "false");
+    trackLpa45ToolEntry("ctc_to_in_hand");
+    expect(gtag).toHaveBeenCalledTimes(2);
+    expect(plausible).toHaveBeenCalledTimes(2);
   });
   it("stops custom events after withdrawal even when the loaded functions remain", () => {
     consent = false;

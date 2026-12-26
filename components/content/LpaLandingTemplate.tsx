@@ -1,5 +1,6 @@
 import { PfModelNotice } from "@/components/content/PfModelNotice";
 import { Lpa12CalculatorLink } from "@/components/content/Lpa12CalculatorLink";
+import { Lpa45ToolLinks } from "@/components/content/Lpa45ToolLinks";
 import Link from "next/link";
 import { Container, Section } from "@/components/ui";
 import { BreadcrumbNav } from "@/components/content/BreadcrumbNav";
@@ -97,6 +98,7 @@ export function LpaLandingTemplate({ config }: Props) {
               <strong>{formatInr(result.inHandMonthly)} per month in-hand</strong> after capped employee PF,
               tax and a ₹2,500/year professional-tax placeholder. CTC can include employer costs and variable pay.
             </p>
+            {config.lpa === 45 ? <Lpa45ToolLinks /> : null}
             <p className="text-base leading-relaxed text-foreground-secondary">{config.angleParagraph}</p>
             {/* Hindi-language answer for Hindi search queries (12 lpa ka matlab, kitna hota hai, etc.) */}
             <div
@@ -114,7 +116,7 @@ export function LpaLandingTemplate({ config }: Props) {
                 है — capped employee PF, income tax और professional tax काटने के बाद।
               </p>
             </div>
-            {config.lpa === 12 ? (
+            {config.lpa === 45 ? null : config.lpa === 12 ? (
               <Lpa12CalculatorLink />
             ) : (
               <Link href={ROUTES.ctcToInHandCalculator} className="inline-flex rounded-lg bg-accent-solid px-4 py-2 text-sm font-semibold text-white">

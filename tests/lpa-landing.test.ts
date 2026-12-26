@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { computeCtcToInHand } from "@/lib/calculators/ctc-to-inhand";
 import { getAdjacentLpa, LPA_LANDING_PAGES } from "@/lib/content/lpa-pages.config";
 import { resolveSalaryExamplePrefill, LPA_12_GROSS_EXAMPLE_HREF } from "@/lib/growth/lpa12-entry";
+import { buildPageMetadata, SEO_TITLE_MAX_CHARS } from "@/lib/seo/metadata";
 
 describe("LPA landing page scenarios", () => {
   it("each config runs through computeCtcToInHand with consistent in-hand identity", () => {
@@ -104,6 +105,20 @@ describe("12 LPA high-impression search intent entry", () => {
 });
 
 describe("45 LPA content-quality claims (AdSense review preparation)", () => {
+  it("retains the meaning, in-hand intent and gross-versus-CTC distinction in the search snippet", () => {
+    const page = LPA_LANDING_PAGES.find((p) => p.lpa === 45)!;
+    const result = computeCtcToInHand(page.scenario);
+    const metadata = buildPageMetadata(page.seo, { canonicalPath: `/lpa/${page.slug}` });
+    expect(metadata.title).toContain("45 LPA Means ₹45 Lakh/Year");
+    expect(metadata.title).toContain("In-Hand");
+    expect(String(metadata.title).length).toBeLessThanOrEqual(SEO_TITLE_MAX_CHARS);
+    expect(metadata.description).toContain("₹3.75 lakh/month before deductions");
+    expect(metadata.description).toContain("₹45 lakh gross");
+    expect(metadata.description).toContain(`₹${(Math.round(result.inHandMonthly / 100) * 100).toLocaleString("en-IN")}/month in-hand`);
+    expect(metadata.description).toContain("Actual CTC may differ");
+    expect(result.grossMonthly).toBe(375_000);
+    expect(metadata.robots).toBeUndefined();
+  });
   it("does not promise tax savings or a planner ROI without evidence", () => {
     const page = LPA_LANDING_PAGES.find((p) => p.lpa === 45);
     expect(page).toBeDefined();

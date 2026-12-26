@@ -56,6 +56,14 @@ export function trackLpa12ExampleCompleted(): void {
   plausibleEvent("lpa12_example_calculation_complete");
 }
 
+/** Explicitly opted-in, categorical click intent only; not a completed calculation or sale. */
+export function trackLpa45ToolEntry(destination: "ctc_to_in_hand" | "offer_comparison"): void {
+  if (!analyticsAllowed(true)) return;
+  const params = { cta_placement: "lpa_45_hero", destination_tool: destination };
+  gtagEvent("lpa45_tool_entry", params);
+  plausibleEvent("lpa45_tool_entry", params);
+}
+
 /** First meaningful input change in a session — fires once per mount, before a result exists. */
 export function trackCalculatorStarted(slug: CalculatorSlug): void {
   const params = { calculator_slug: slug };
