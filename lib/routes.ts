@@ -33,6 +33,8 @@ export const ROUTES = {
   forBusinesses: "/for-businesses",
   /** Flagship linkable data asset — see docs/growth/link-earning-offers.md */
   inHandSalaryModelReport: "/reports/india-in-hand-salary-model-2026",
+  /** Ungated fictional deliverable preview; intentionally noindexed. */
+  offerReviewSampleReport: "/reports/job-offer-review-sample",
   inHandSalaryTableEmbed: "/embed/in-hand-salary-table",
 } as const;
 

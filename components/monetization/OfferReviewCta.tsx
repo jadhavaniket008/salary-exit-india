@@ -2,10 +2,12 @@
 
 import { useEffect, useId, useRef } from "react";
 import { Card } from "@/components/ui";
-import { trackOfferReviewCta } from "@/lib/analytics/client";
+import { trackOfferReviewCta, trackOfferReviewSample } from "@/lib/analytics/client";
 import { CONSENT_UPDATED_EVENT } from "@/lib/consent";
 
-const checkoutUrl = "https://topmate.io/salaryexitindia/2426676";
+import { OFFER_REVIEW_CHECKOUT_URL, OFFER_REVIEW_PRICE_INR } from "@/lib/content/offer-review";
+import { ROUTES } from "@/lib/routes";
+
 const visibleFraction = 0.5;
 
 export function OfferReviewCta() {
@@ -50,11 +52,11 @@ export function OfferReviewCta() {
         </div>
         <div className="space-y-2 lg:min-w-52">
           <p className="text-sm text-foreground-secondary">
-            <strong className="text-base text-foreground">₹499</strong> + applicable platform fee
+            <strong className="text-base text-foreground">₹{OFFER_REVIEW_PRICE_INR}</strong> + applicable platform fee
             <span className="block">Written response within 48 hours</span>
           </p>
           <a
-            href={checkoutUrl}
+            href={OFFER_REVIEW_CHECKOUT_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Get my offer reviewed on Topmate (opens in a new tab)"
@@ -65,6 +67,19 @@ export function OfferReviewCta() {
             className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent-solid px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-accent-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             Get my offer reviewed
+          </a>
+          <a
+            href={ROUTES.offerReviewSampleReport}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View free sample report (opens in a new tab)"
+            onClick={() => trackOfferReviewSample("click")}
+            onAuxClick={(event) => {
+              if (event.button === 1) trackOfferReviewSample("click");
+            }}
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-border px-4 py-2.5 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          >
+            View sample report (free)
           </a>
           <p className="text-xs text-foreground-secondary">Paid review via Topmate. Calculator entries are not sent with the link.</p>
         </div>

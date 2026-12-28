@@ -127,6 +127,18 @@ export function trackOfferReviewCta(action: "impression" | "click"): boolean {
   return true;
 }
 
+/** Sample preview engagement, not a lead, purchase or completed review. */
+export function trackOfferReviewSample(action: "click" | "view" | "checkout_click"): boolean {
+  if (!analyticsAllowed(true)) return false;
+  if (typeof window.gtag !== "function" && typeof window.plausible !== "function") return false;
+
+  const event = `offer_review_sample_${action}`;
+  const params = { cta_placement: action === "click" ? "offer_comparison_result" : "offer_review_sample" };
+  gtagEvent(event, params);
+  plausibleEvent(event, params);
+  return true;
+}
+
 /** Share / copy actions on Salary Reality Check summary card. */
 export function trackShareSummary(action: "copy" | "share_native"): void {
   const params = { action };

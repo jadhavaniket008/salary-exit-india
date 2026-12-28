@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { trackAffiliateClick, trackBusinessInquiry, trackEmbedCodeCopied,
   trackNewsletterSignup, trackOfferCompareClick, trackResourceDownload,
   trackLpa12CalculatorEntry, trackLpa12ExampleCompleted, trackLpa45ToolEntry,
-  trackOfferReviewCta } from "@/lib/analytics/client";
+  trackOfferReviewCta, trackOfferReviewSample } from "@/lib/analytics/client";
 
 describe("consented intent measurement", () => {
   let consent: boolean;
@@ -81,6 +81,38 @@ describe("consented intent measurement", () => {
       ["offer_review_cta_impression", { props: placement }],
       ["offer_review_cta_click", { props: placement }],
     ]);
+  });
+
+  it("measures preview entry, view and checkout intent separately without user data", () => {
+    expect(trackOfferReviewSample("click")).toBe(true);
+    expect(trackOfferReviewSample("view")).toBe(true);
+    expect(trackOfferReviewSample("checkout_click")).toBe(true);
+    const result = { cta_placement: "offer_comparison_result" };
+    const sample = { cta_placement: "offer_review_sample" };
+    expect(gtag.mock.calls).toEqual([
+      ["event", "offer_review_sample_click", result],
+      ["event", "offer_review_sample_view", sample],
+      ["event", "offer_review_sample_checkout_click", sample],
+    ]);
+    expect(plausible.mock.calls).toEqual([
+      ["offer_review_sample_click", { props: result }],
+      ["offer_review_sample_view", { props: sample }],
+      ["offer_review_sample_checkout_click", { props: sample }],
+    ]);
+  });
+
+  it("does not count sample intent or view without explicit consent and a destination", () => {
+    const actions = ["click", "view", "checkout_click"] as const;
+    consent = false;
+    for (const action of actions) expect(trackOfferReviewSample(action)).toBe(false);
+    consent = true;
+    vi.stubEnv("NEXT_PUBLIC_ENABLE_CONSENT_BANNER", "false");
+    for (const action of actions) expect(trackOfferReviewSample(action)).toBe(false);
+    vi.stubEnv("NEXT_PUBLIC_ENABLE_CONSENT_BANNER", "true");
+    vi.stubGlobal("window", {});
+    for (const action of actions) expect(trackOfferReviewSample(action)).toBe(false);
+    expect(gtag).not.toHaveBeenCalled();
+    expect(plausible).not.toHaveBeenCalled();
   });
 
   it("suppresses review events after withdrawal or with a disabled consent banner", () => {

@@ -69,6 +69,16 @@ comparison mount a new card. Activating the checkout link emits
 `cta_placement=offer_comparison_result`. The checkout link carries no calculator
 data or campaign parameters. Count paid orders using Topmate seller records.
 
+The free fictional sample uses three separate explicit-opt-in intent events:
+- `offer_review_sample_click`: sample link activated from the calculator result.
+- `offer_review_sample_view`: sample page visible, once per mounted view (waits
+  briefly for consent-gated analytics to initialize).
+- `offer_review_sample_checkout_click`: Topmate link activated from the sample.
+
+They send only `cta_placement` (calculator result or sample page), not user input.
+No event denotes a completed purchase or lead. Denied or unavailable analytics
+are not counted; compare like-for-like consented event counts.
+
 ### Plausible: custom goals
 
 In Plausible, add **custom events** or goals matching the names above if you want them in the dashboard; otherwise they still work as pageview-only traffic if you only use the default script.
