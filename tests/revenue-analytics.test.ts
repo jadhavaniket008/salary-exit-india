@@ -101,6 +101,19 @@ describe("consented intent measurement", () => {
     ]);
   });
 
+  it("distinguishes city guide sample clicks using categorical, consent-gated placement", () => {
+    const placements = ["pune_salary_guide", "bangalore_salary_guide"] as const;
+    for (const placement of placements) expect(trackOfferReviewSample("click", placement)).toBe(true);
+    expect(gtag.mock.calls).toEqual(placements.map((cta_placement) =>
+      ["event", "offer_review_sample_click", { cta_placement }]));
+    expect(plausible.mock.calls).toEqual(placements.map((cta_placement) =>
+      ["offer_review_sample_click", { props: { cta_placement } }]));
+    consent = false;
+    for (const placement of placements) expect(trackOfferReviewSample("click", placement)).toBe(false);
+    expect(gtag).toHaveBeenCalledTimes(2);
+    expect(plausible).toHaveBeenCalledTimes(2);
+  });
+
   it("does not count sample intent or view without explicit consent and a destination", () => {
     const actions = ["click", "view", "checkout_click"] as const;
     consent = false;

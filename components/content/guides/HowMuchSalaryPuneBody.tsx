@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CityBudgetAssumptions, CityBudgetExample } from "@/components/content/CityBudgetExample";
 import { ArticleProse } from "@/components/content/ArticleProse";
+import { OfferReviewGuideLink } from "@/components/monetization/OfferReviewGuideLink";
 import { ROUTES } from "@/lib/routes";
 import { salaryEnoughPath } from "@/lib/routes/landing-routes";
 
@@ -94,6 +95,7 @@ export function HowMuchSalaryPuneBody() {
         </Link>
         .
       </p>
+      <OfferReviewGuideLink placement="pune_salary_guide" />
     </ArticleProse>
   );
 }

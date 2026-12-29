@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CityBudgetAssumptions, CityBudgetExample } from "@/components/content/CityBudgetExample";
 import { ArticleProse } from "@/components/content/ArticleProse";
+import { OfferReviewGuideLink } from "@/components/monetization/OfferReviewGuideLink";
 import { ROUTES } from "@/lib/routes";
 import { salaryEnoughPath } from "@/lib/routes/landing-routes";
 
@@ -77,6 +78,7 @@ export function HowMuchSalaryBangaloreBody() {
         <Link href={enough("is-25-lpa-good-in-bangalore")}>Is ₹25 LPA good in Bangalore?</Link> for
         a higher-band worked example with a more premium rent assumption.
       </p>
+      <OfferReviewGuideLink placement="bangalore_salary_guide" />
     </ArticleProse>
   );
 }

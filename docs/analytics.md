@@ -70,12 +70,15 @@ comparison mount a new card. Activating the checkout link emits
 data or campaign parameters. Count paid orders using Topmate seller records.
 
 The free fictional sample uses three separate explicit-opt-in intent events:
-- `offer_review_sample_click`: sample link activated from the calculator result.
+- `offer_review_sample_click`: sample link activated from the calculator result
+  or the Pune/Bangalore salary guide. Placement is `offer_comparison_result`,
+  `pune_salary_guide`, or `bangalore_salary_guide`. Internal links do not carry
+  UTM parameters, so original traffic-source attribution is preserved.
 - `offer_review_sample_view`: sample page visible, once per mounted view (waits
   briefly for consent-gated analytics to initialize).
 - `offer_review_sample_checkout_click`: Topmate link activated from the sample.
 
-They send only `cta_placement` (calculator result or sample page), not user input.
+They send only `cta_placement` (calculator result, city guide, or sample page), not user input.
 No event denotes a completed purchase or lead. Denied or unavailable analytics
 are not counted; compare like-for-like consented event counts.
 

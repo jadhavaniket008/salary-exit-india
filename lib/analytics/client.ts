@@ -127,13 +127,21 @@ export function trackOfferReviewCta(action: "impression" | "click"): boolean {
   return true;
 }
 
+export type OfferReviewSampleClickPlacement =
+  | "offer_comparison_result"
+  | "pune_salary_guide"
+  | "bangalore_salary_guide";
+
 /** Sample preview engagement, not a lead, purchase or completed review. */
-export function trackOfferReviewSample(action: "click" | "view" | "checkout_click"): boolean {
+export function trackOfferReviewSample(
+  action: "click" | "view" | "checkout_click",
+  clickPlacement: OfferReviewSampleClickPlacement = "offer_comparison_result",
+): boolean {
   if (!analyticsAllowed(true)) return false;
   if (typeof window.gtag !== "function" && typeof window.plausible !== "function") return false;
 
   const event = `offer_review_sample_${action}`;
-  const params = { cta_placement: action === "click" ? "offer_comparison_result" : "offer_review_sample" };
+  const params = { cta_placement: action === "click" ? clickPlacement : "offer_review_sample" };
   gtagEvent(event, params);
   plausibleEvent(event, params);
   return true;
