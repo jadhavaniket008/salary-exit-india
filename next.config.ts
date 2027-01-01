@@ -50,6 +50,23 @@ const nextConfig: NextConfig = {
         destination: "/ctc-to-in-hand-calculator",
         permanent: true,
       },
+      // Instagram sometimes appends U+FFFD or punctuation to a pasted URL.
+      // Only repair known public calculator paths. Next preserves query parameters.
+      ...[
+        "offer-comparison", "salary-hike", "ctc-to-in-hand", "salary",
+        "reverse-salary", "epf", "hra", "gratuity", "leave-encashment",
+        "final-settlement", "notice-period-buyout", "old-vs-new-tax-regime",
+      ].map((slug) => ({
+        source: `/${slug}-calculator((?:%EF%BF%BD|%20|%C2%A0|%0A|%0D|[.,!]){1,5})`,
+        destination: `/${slug}-calculator`,
+        permanent: false,
+      })),
+      ...["offer", "compare", "review", "hike"].map((slug) => ({
+        source: `/${slug}`,
+        destination: slug === "review" ? "/reports/job-offer-review-sample" :
+          slug === "hike" ? "/salary-hike-calculator" : "/offer-comparison-calculator",
+        permanent: false,
+      })),
       ...legacyLandingRedirects(),
       ...apexToWwwProduction(),
     ];
