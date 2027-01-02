@@ -25,7 +25,7 @@ function getSeasonalBanner(): BannerConfig | null {
   if (month >= 4 && month <= 7) {
     return {
       label: "ITR Season",
-      message: "FY 2025-26 income tax return due July 31, 2026 — verify your regime choice before filing.",
+      message: "Check your filing deadline and compare tax regimes before filing your return.",
       cta: "Compare old vs new regime →",
       href: "/old-vs-new-tax-regime-calculator",
       urgency: "high",
@@ -45,7 +45,7 @@ function getSeasonalBanner(): BannerConfig | null {
   if (month >= 1 && month <= 3) {
     return {
       label: "Tax Planning",
-      message: "March 31 deadline: declare your tax regime with your employer before the financial year ends.",
+      message: "Check your employer’s payroll deadline before submitting your tax regime declaration.",
       cta: "Compare regimes now →",
       href: "/old-vs-new-tax-regime-calculator",
       urgency: "medium",
