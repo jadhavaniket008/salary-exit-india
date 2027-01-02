@@ -25,7 +25,7 @@ export default function DisclaimerPage() {
       <p>
         All numerical outputs are <strong>estimates</strong> produced by simplified models with explicit
         assumptions (including financial year settings, rebate modeling choices, and omitted items such as
-        surcharge and many perquisites). They are not payroll computations from your employer and not an
+        capital gains and many perquisites). They are not payroll computations from your employer and not an
         income-tax return.
       </p>
 
@@ -62,7 +62,7 @@ export default function DisclaimerPage() {
       <h2>Where assumptions are documented</h2>
       <p>
         The <Link href={ROUTES.methodology}>methodology</Link> page describes the financial year baked into the
-        engine, what is exact arithmetic vs simplified, and what is out of scope (for example surcharge). It is
+        engine, what is exact arithmetic vs simplified, and what is out of scope (for example capital gains). It is
         the companion to this disclaimer — read both before treating any number as authoritative.
       </p>
 

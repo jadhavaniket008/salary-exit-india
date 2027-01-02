@@ -1,9 +1,11 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import { Card, FormField, Input } from "@/components/ui";
 import { HraThreeTestsBar } from "@/components/charts/HraThreeTestsBar";
 import { ResultReveal } from "@/components/motion/ResultReveal";
+import { ResultNextSteps } from "@/components/content/ResultNextSteps";
+import { ROUTES } from "@/lib/routes";
 import {
   AssumptionsBlock,
   CalculatorPageLayout,
@@ -16,6 +18,8 @@ import {
   WorkedExample,
 } from "@/components/calculators";
 import { trackCalculatorUse } from "@/lib/analytics/client";
+import { CalculatorShare } from "@/components/sharing/CalculatorShare";
+import { hraCards } from "@/lib/sharing/calculator-cards";
 import { computeHraExemption, HRA_WORKED_EXAMPLE_INPUT } from "@/lib/calculators/hra";
 import { DEFAULT_HRA_ASSUMPTIONS } from "@/lib/config/hra";
 import { formatInr } from "@/lib/format-inr";
@@ -30,6 +34,8 @@ export function HraCalculatorClient() {
   const [hra, setHra] = useState("");
   const [rent, setRent] = useState("");
   const [metro, setMetro] = useState(true);
+  const [city, setCity] = useState("mumbai");
+  const [taxYear, setTaxYear] = useState<"ty2026_27" | "upToAy2026_27">("ty2026_27");
 
   const [errors, setErrors] = useState<string[]>([]);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -38,9 +44,9 @@ export function HraCalculatorClient() {
 
   const assumptionBullets = useMemo(
     () => [
-      `Metro uses ${DEFAULT_HRA_ASSUMPTIONS.metroPercentOfSalary * 100}% of (Basic+DA); non-metro uses ${DEFAULT_HRA_ASSUMPTIONS.nonMetroPercentOfSalary * 100}%.`,
+      `The eight cities listed in Rule 279 use ${DEFAULT_HRA_ASSUMPTIONS.metroPercentOfSalary * 100}% of (Basic+DA); all other places use ${DEFAULT_HRA_ASSUMPTIONS.nonMetroPercentOfSalary * 100}%.`,
       `Rent test uses rent − ${DEFAULT_HRA_ASSUMPTIONS.rentMinusPercentOfSalary * 100}% of (Basic+DA).`,
-      `Exemption is the minimum of the three Section 10(13A) tests implemented in code.`,
+      `Exemption is the minimum of the three statutory tests (earlier Section 10(13A)).`,
     ],
     []
   );
@@ -54,6 +60,8 @@ export function HraCalculatorClient() {
     setHra("");
     setRent("");
     setMetro(true);
+    setCity("mumbai");
+    setTaxYear("ty2026_27");
     setErrors([]);
     setFieldErrors({});
     setResult(null);
@@ -104,6 +112,8 @@ export function HraCalculatorClient() {
       hraReceivedAnnual: h,
       rentPaidAnnual: r,
       metroCity: metro,
+      city: metro ? city : "other",
+      taxYear,
     });
     setResult(out);
     setShowResult(true);
@@ -126,7 +136,7 @@ export function HraCalculatorClient() {
           "DA (annual, ₹) — if part of retirement benefits",
           "HRA received (annual, ₹)",
           "Rent paid (annual, ₹)",
-          "Metro vs non-metro (for the 50% / 40% test)",
+          "City (for the 50% / 40% test)",
         ]}
       />
 
@@ -150,16 +160,44 @@ export function HraCalculatorClient() {
             <Input id="rent" inputMode="decimal" value={rent} onChange={(e) => setRent(e.target.value)} />
           </FormField>
 
-          <fieldset className="space-y-2">
+          <fieldset className="space-y-3">
             <legend className="text-sm font-medium text-foreground">
-              City type (for 50% / 40% test)
+              Tax year and city (for 50% / 40% test)
             </legend>
+            <label className="block text-sm">
+              Tax year
+              <select
+                className="mt-1 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
+                value={taxYear}
+                onChange={(e) => setTaxYear(e.target.value as "ty2026_27" | "upToAy2026_27")}
+              >
+                <option value="ty2026_27">Tax Year 2026–27 (eight 50% cities)</option>
+                <option value="upToAy2026_27">Up to AY 2026–27 (four 50% cities)</option>
+              </select>
+            </label>
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={metro} onChange={(e) => setMetro(e.target.checked)} />
-              Metro city (50% of Basic+DA cap)
+              Accommodation is in a listed 50% city
             </label>
+            {metro ? (
+              <select
+                aria-label="50% city"
+                className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+              >
+                <option value="mumbai">Mumbai</option>
+                <option value="delhi">Delhi</option>
+                <option value="kolkata">Kolkata</option>
+                <option value="chennai">Chennai</option>
+                <option value="hyderabad">Hyderabad</option>
+                <option value="pune">Pune</option>
+                <option value="ahmedabad">Ahmedabad</option>
+                <option value="bengaluru">Bengaluru</option>
+              </select>
+            ) : null}
             <p className="text-xs text-foreground-muted">
-              If you're unsure, treat "non-metro" as the conservative assumption for the % cap.
+              From Tax Year 2026–27 the 50% cities are Mumbai, Delhi, Kolkata, Chennai, Hyderabad, Pune, Ahmedabad and Bengaluru. Up to AY 2026–27 only the first four cities used 50%.
             </p>
           </fieldset>
 
@@ -216,6 +254,12 @@ export function HraCalculatorClient() {
                 ))}
               </ul>
             </CollapsibleBreakdown>
+            <CalculatorShare
+              tool="hra"
+              path={ROUTES.hraCalculator}
+              cards={hraCards({ exemptionAnnual: result.exemptionAnnual, hraReceivedAnnual: hraReceivedAnnual.ok ? hraReceivedAnnual.value : 0 })}
+            />
+            <ResultNextSteps path={ROUTES.hraCalculator} className="mt-4" />
           </ResultReveal>
         )}
       </section>
@@ -227,7 +271,7 @@ export function HraCalculatorClient() {
           Engine snapshot: Basic {formatInr(HRA_WORKED_EXAMPLE_INPUT.basicAnnual)}/year, DA{" "}
           {formatInr(HRA_WORKED_EXAMPLE_INPUT.dearnessAllowanceAnnual)}/year, HRA received{" "}
           {formatInr(HRA_WORKED_EXAMPLE_INPUT.hraReceivedAnnual)}/year, rent{" "}
-          {formatInr(HRA_WORKED_EXAMPLE_INPUT.rentPaidAnnual)}/year, metro. Annual exemption (min of three tests){" "}
+          {formatInr(HRA_WORKED_EXAMPLE_INPUT.rentPaidAnnual)}/year, in a 50% city. Annual exemption (min of three tests){" "}
           {formatInr(hraWorkedExample.exemptionAnnual)}.
         </p>
       </WorkedExample>

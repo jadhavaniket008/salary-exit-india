@@ -6,16 +6,16 @@ export function LeaveEncashmentRulesBody() {
   return (
     <ArticleProse>
       <p>
-        Leave encashment tax treatment depends entirely on <em>when</em> you're encashing — during active
+        Leave encashment tax treatment depends entirely on <em>when</em> you&apos;re encashing — during active
         service, or as part of exiting the company — and most people only learn the difference the year
-        they resign, when it's too late to plan around it.
+        they resign, when it&apos;s too late to plan around it.
       </p>
 
       <h2 id="which-leave-counts">Which leave is even encashable</h2>
       <p>
         Only <strong>earned leave / privilege leave (EL/PL)</strong> is typically encashable. Casual leave
         (CL) and sick leave (SL) almost always lapse at year-end or on exit with no cash value — this is
-        set by your company's leave policy, not by tax law, so check your HR policy document rather than
+        set by your company&apos;s leave policy, not by tax law, so check your HR policy document rather than
         assuming. Most companies cap how much earned leave you can accumulate (commonly 30–45 days), and
         anything above the cap is typically forfeited, not carried forward or paid out.
       </p>
@@ -25,7 +25,7 @@ export function LeaveEncashmentRulesBody() {
         If your company allows annual leave encashment as a policy (some do, as a retention or flexibility
         perk), any amount you encash while still employed is added to your salary income for that year and
         taxed at your normal slab rate — no exemption applies. This is straightforward but often causes a
-        TDS surprise in whichever month the encashment is paid out, since it's a lump sum on top of your
+        TDS surprise in whichever month the encashment is paid out, since it&apos;s a lump sum on top of your
         regular salary.
       </p>
 
@@ -37,16 +37,16 @@ export function LeaveEncashmentRulesBody() {
       <ul>
         <li>
           <strong>Government employees</strong>: leave encashment at retirement is <strong>fully exempt</strong>{" "}
-          from tax under Section 10(10AA)(i), no upper limit.
+          from tax under section 19(1) of the Income-tax Act, 2025 (earlier Section 10(10AA)(i)), with no upper limit.
         </li>
         <li>
           <strong>Private/non-government employees</strong>: exempt only up to the <strong>least</strong> of
           these four amounts:
           <ol>
             <li>Actual leave encashment amount received</li>
-            <li>Average salary of the last 10 months before leaving</li>
+            <li>10 months&apos; salary, based on your average salary in the 10 months before leaving</li>
             <li>Cash equivalent of earned leave standing to your credit (capped at 30 days per completed year of service)</li>
-            <li>A statutory ceiling — ₹25,00,000 (revised upward from the earlier ₹3,00,000 limit)</li>
+            <li>A ceiling of ₹25,00,000, counting exemptions claimed from all employers</li>
           </ol>
         </li>
       </ul>
@@ -60,7 +60,7 @@ export function LeaveEncashmentRulesBody() {
       <h2 id="common-mistakes">Where people get this wrong</h2>
       <ul>
         <li>
-          Assuming <strong>all</strong> leave encashment at resignation is tax-free — it's exempt only up to
+          Assuming <strong>all</strong> leave encashment at resignation is tax-free — it&apos;s exempt only up to
           the calculated limit above, not automatically in full.
         </li>
         <li>
@@ -76,7 +76,7 @@ export function LeaveEncashmentRulesBody() {
 
       <p>
         To estimate your actual leave encashment payout, use the{" "}
-        <Link href={ROUTES.leaveEncashmentCalculator}>leave encashment calculator</Link>. If you're modeling
+        <Link href={ROUTES.leaveEncashmentCalculator}>leave encashment calculator</Link>. If you&apos;re modeling
         a full exit — leave encashment alongside gratuity, notice pay, and final dues — run it through the{" "}
         <Link href={ROUTES.finalSettlementCalculator}>final settlement calculator</Link> for the complete
         picture.

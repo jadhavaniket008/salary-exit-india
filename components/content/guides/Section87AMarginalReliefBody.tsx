@@ -6,7 +6,7 @@ export function Section87AMarginalReliefBody() {
   return (
     <ArticleProse>
       <p>
-        A common fear: "If I earn ₹1 more than ₹12 lakh, do I suddenly owe tens of thousands more in tax?"
+        A common fear: &quot;If I earn ₹1 more than ₹12 lakh, do I suddenly owe tens of thousands more in tax?&quot;
         The honest answer is no — the law includes a specific mechanism, <strong>marginal relief</strong>,
         precisely to stop that cliff from happening. Here is exactly how it works, with the numbers our
         engine actually computes, not a simplified approximation.
@@ -35,7 +35,7 @@ export function Section87AMarginalReliefBody() {
           One extra rupee of income never costs you more than one extra rupee of tax.
         </li>
         <li>
-          As income rises further above ₹12,00,000, the "excess over 12L" grows faster than relief can
+          As income rises further above ₹12,00,000, the &quot;excess over 12L&quot; grows faster than relief can
           absorb, and relief phases out — you eventually pay ordinary slab tax with no rebate at all.
         </li>
       </ul>
@@ -44,12 +44,12 @@ export function Section87AMarginalReliefBody() {
       <p>
         Take taxable income of <strong>₹12,50,000</strong> — ₹50,000 above the ₹12,00,000 threshold. Under
         the FY 2026-27 new-regime slabs, normal slab tax on this amount works out to roughly ₹67,500 before
-        cess. Without marginal relief, that's what you'd owe. With marginal relief, tax payable is capped at
+        cess. Without marginal relief, that&apos;s what you&apos;d owe. With marginal relief, tax payable is capped at
         the ₹50,000 excess over ₹12,00,000 — so you pay approximately <strong>₹50,000</strong>, not ₹67,500.
         Cess (4%) applies on top of whichever figure actually gets charged.
       </p>
       <p>
-        Push taxable income high enough above ₹12,00,000 and the "excess" figure eventually exceeds the
+        Push taxable income high enough above ₹12,00,000 and the &quot;excess&quot; figure eventually exceeds the
         normal slab tax — at that point relief no longer reduces anything, and you pay ordinary slab tax with
         no rebate. The relief band is narrow: it matters for incomes close to the threshold, not for high
         earners well above it.

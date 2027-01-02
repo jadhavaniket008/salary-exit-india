@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { motion } from "motion/react";
 
@@ -9,7 +9,7 @@ type Props = {
   exemption: number;
 };
 
-/** Visualizes the three Section 10(13A) tests vs the exemption (minimum). */
+/** Visualizes the three HRA exemption tests vs the exemption (minimum). */
 export function HraThreeTestsBar({
   test1ActualHra,
   test2RentMinus,
@@ -29,7 +29,7 @@ export function HraThreeTestsBar({
     <div className="space-y-3 rounded-xl border border-border bg-surface p-4">
       <p className="text-sm font-medium text-foreground">Three tests (annual)</p>
       <p className="text-xs text-foreground-muted">
-        Exemption = the lowest of the three tests below — the tax rules don't let you pick.
+        Exemption = the lowest of the three tests below — the tax rules don&apos;t let you pick.
       </p>
       <ul className="space-y-2">
         {rows.map((r, i) => {

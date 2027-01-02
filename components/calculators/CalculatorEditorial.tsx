@@ -1,4 +1,4 @@
-﻿import type { CalculatorSlug } from "@/lib/routes";
+import type { CalculatorSlug } from "@/lib/routes";
 
 function Section({ children }: { children: React.ReactNode }) {
   return (
@@ -17,14 +17,6 @@ function H2({ children }: { children: React.ReactNode }) {
 function P({ children }: { children: React.ReactNode }) {
   return (
     <p className="text-sm leading-relaxed text-foreground-secondary">{children}</p>
-  );
-}
-
-function OL({ children }: { children: React.ReactNode }) {
-  return (
-    <ol className="list-decimal list-inside space-y-1.5 text-sm leading-relaxed text-foreground-secondary">
-      {children}
-    </ol>
   );
 }
 
@@ -69,10 +61,9 @@ function SalaryEditorial() {
       <P>
         Professional tax is often overlooked in salary planning. It is a state-level
         levy — Maharashtra, Karnataka, Andhra Pradesh, West Bengal, and several other states
-        collect it. Rates vary by state and income band, but for salaried employees the
-        maximum annual liability is typically ₹2,400–₹3,000. It is deducted from your
-        gross before income tax is calculated in some interpretations, though the exact
-        treatment depends on the employer's payroll system.
+        collect it. Rates vary by state and income band, and the Constitution (Article 276)
+        caps it at ₹2,500 a year. Professional tax paid is deductible from salary income in
+        the old regime (section 19(1) of the Income-tax Act, 2025), not in the new regime.
       </P>
       <UL>
         <li>Gross salary = Basic + HRA + Special allowance + all taxable monthly components.</li>
@@ -90,7 +81,7 @@ function TaxRegimeEditorial() {
     <Section>
       <H2>Old vs new income tax regime: what the choice actually means</H2>
       <P>
-        India's dual tax regime system allows salaried employees to choose between two
+        India&apos;s dual tax regime system allows salaried employees to choose between two
         completely different frameworks for computing income tax. The choice — made once
         at the start of each financial year for TDS purposes, and finalised at filing —
         has a meaningful impact on how much monthly cash you keep.
@@ -113,9 +104,9 @@ function TaxRegimeEditorial() {
         children&apos;s tuition fees), HRA exemption if you pay rent and claim under the old
         regime, NPS-style deductions where still available, and home-loan interest where
         applicable. An employee with high rent, maximum Section 123 / earlier-80C use, and
-        NPS contributions can reduce taxable income by ₹3–4 lakh or more, which may make the
-        old regime more beneficial. Use the comparison calculator to run your specific
-        numbers — the crossover point varies significantly by income level.
+        NPS contributions can reduce taxable income a lot, but the old regime only wins once
+        deductions beyond its standard deduction are large: roughly ₹5.4 lakh at ₹15 lakh gross
+        and ₹8 lakh at ₹25 lakh and above. Use the comparison calculator for your own numbers.
       </P>
       <P>
         A common misconception: the new regime is always better for low incomes, always
@@ -130,7 +121,7 @@ function TaxRegimeEditorial() {
         <li>Old regime: ₹50,000 standard deduction, higher rates, full deduction menu (Section 123 / earlier 80C, HRA, home-loan interest, etc.).</li>
         <li>Section 156 rebate (earlier 87A) eliminates tax for taxable income ≤ ₹12 lakh (Tax Year 2026–27 / FY 2026–27).</li>
         <li>Regime must be selected before the tax year begins for TDS under Section 392(1) — you can change at filing time.</li>
-        <li>Surcharge (and its own marginal relief) applies above ₹50 lakh taxable income — this calculator does not model surcharge. Section 156 / earlier-87A marginal relief near the ₹12 lakh threshold is modeled separately and is not affected by this.</li>
+        <li>Surcharge (and its own marginal relief) applies above ₹50 lakh taxable income — this calculator includes it. Section 156 / earlier-87A marginal relief near the ₹12 lakh threshold is included too.</li>
       </UL>
     </Section>
   );
@@ -141,7 +132,7 @@ function EpfEditorial() {
     <Section>
       <H2>EPF contributions: what PF wage means and why it matters</H2>
       <P>
-        Employees' Provident Fund (EPF) is the statutory retirement savings scheme that
+        Employees&apos; Provident Fund (EPF) is the statutory retirement savings scheme that
         applies to establishments with 20 or more employees in India. For salaried
         employees covered by EPF, the scheme determines a mandatory deduction from
         your payslip every month — and a matching employer contribution. Understanding
@@ -158,10 +149,10 @@ function EpfEditorial() {
         PF deductions if their Basic+DA splits or contribution arrangements differ.
       </P>
       <P>
-        Of the employer's 12% contribution, 8.33% goes to the Employees' Pension Scheme
+        Of the employer&apos;s 12% contribution, 8.33% goes to the Employees&apos; Pension Scheme
         (EPS) — capped at a wage ceiling defined by EPFO rules — and the remainder goes
-        into the EPF corpus. The employee's full 12% goes to EPF. When you see "employer
-        PF" in a CTC breakup, it includes both these streams. Employees cannot access the
+        into the EPF corpus. The employee&apos;s full 12% goes to EPF. When you see &quot;employer
+        PF&quot; in a CTC breakup, it includes both these streams. Employees cannot access the
         EPS share directly at withdrawal — it is part of the pension fund and has
         different rules at retirement. These nuances are why employer PF in CTC does not
         translate linearly to your EPF balance.
@@ -225,16 +216,16 @@ function NoticeBuyoutEditorial() {
       <H2>Notice period buyout in India: how it is calculated and what to watch for</H2>
       <P>
         When an employee in India leaves a job without serving the full contractual notice
-        period, the shortfall is typically offset by a "notice period buyout" or "notice
-        pay" — a deduction from the final settlement equal to the salary that would have
+        period, the shortfall is typically offset by a &quot;notice period buyout&quot; or &quot;notice
+        pay&quot; — a deduction from the final settlement equal to the salary that would have
         been earned during the unserved notice days. Similarly, if the employer asks the
         employee to leave without serving notice, the employer pays the employee an
         equivalent amount as notice pay in lieu.
       </P>
       <P>
-        The question of what "salary" means in this context is where variation enters.
+        The question of what &quot;salary&quot; means in this context is where variation enters.
         Most employment agreements define notice pay as the basic monthly salary, or the
-        "gross monthly salary" as defined in the contract. Some contracts specify CTC/12.
+        &quot;gross monthly salary&quot; as defined in the contract. Some contracts specify CTC/12.
         Variable pay, bonuses, and allowances are typically excluded from notice pay
         calculations — but this depends entirely on your employment agreement wording.
         Reading your appointment letter carefully before negotiating a short exit is
@@ -257,10 +248,10 @@ function NoticeBuyoutEditorial() {
         amounts are significant.
       </P>
       <UL>
-        <li>Check whether your contract says "basic" or "gross" or "CTC/12" for notice pay calculation.</li>
+        <li>Check whether your contract says &quot;basic&quot; or &quot;gross&quot; or &quot;CTC/12&quot; for notice pay calculation.</li>
         <li>Variable pay and bonuses are usually excluded from notice pay — verify contractually.</li>
         <li>Calendar day method vs 30-day month method can differ by a few thousand rupees — clarify with HR.</li>
-        <li>Notice period waivers are at employer's discretion — negotiate rather than assume.</li>
+        <li>Notice period waivers are at employer&apos;s discretion — negotiate rather than assume.</li>
         <li>Notice pay received by the employee is taxable as salary income.</li>
       </UL>
     </Section>
@@ -273,28 +264,28 @@ function LeaveEncashmentEditorial() {
       <H2>Leave encashment in India: how the per-day rate and tax rules work</H2>
       <P>
         Leave encashment is the cash equivalent you receive for unused earned leave (EL)
-        when you leave a job or, in some companies, at the employer's discretion during
+        when you leave a job or, in some companies, at the employer&apos;s discretion during
         service. Private-sector employees typically accumulate earned leave at a rate
-        defined by their company's leave policy, often 1–1.5 days per month (12–18 days
+        defined by their company&apos;s leave policy, often 1–1.5 days per month (12–18 days
         per year), with a maximum carryforward cap set by the employer.
       </P>
       <P>
         The per-day rate for encashment is calculated from your Basic + DA (or
-        "basic salary" as defined in the leave policy), divided by either 26 or 30.
+        &quot;basic salary&quot; as defined in the leave policy), divided by either 26 or 30.
         The 26-day denominator treats a month as 26 working days — a convention common
         in the Payment of Gratuity Act and some employer policies. The 30-day denominator
         uses the calendar month. Whichever method your employer uses determines the
         per-day value of each encashed leave day. This calculator lets you choose the
-        denominator to match your company's policy.
+        denominator to match your company&apos;s policy.
       </P>
       <P>
-        Tax treatment differs by employment type. Central and state government employees
-        receive a specific exemption for leave encashment at retirement, with defined
-        limits under Section 10(10AA) of the Income Tax Act. For private-sector employees,
-        leave encashment received at the time of retirement or resignation is exempt up
-        to certain limits and subject to specific conditions. Encashment during service
-        (while still employed) is generally fully taxable as salary. {/* needs manual legal verification: exact current exemption limit and conditions for private sector employees under 10(10AA) */}
-        Given the tax complexity, consult a chartered accountant for significant leave
+        Tax treatment differs by employment type (section 19(1) of the Income-tax Act, 2025,
+        earlier section 10(10AA)). For Central and state government employees, leave
+        encashment at retirement is exempt in full. For other employees, encashment at
+        retirement or resignation is exempt up to the least of: the amount received; the cash value of
+        unused earned leave counted at no more than 30 days per year of service; 10 months&apos;
+        average salary; and ₹25 lakh across employers. Encashment while still employed is
+        fully taxable as salary. Given the tax complexity, consult a chartered accountant for significant leave
         encashment payouts — especially at the time of leaving or retirement.
       </P>
       <P>
@@ -307,7 +298,7 @@ function LeaveEncashmentEditorial() {
         <li>Per-day rate = (Monthly Basic+DA) ÷ 26 (or ÷ 30, per employer policy).</li>
         <li>Only earned/privilege leave is typically encashable — casual and sick leave often are not.</li>
         <li>Encashment during service is fully taxable; at separation, exemptions may apply.</li>
-        <li>Government employees have distinct exemption rules under Section 10(10AA).</li>
+        <li>Central and state government employees are exempt in full at retirement.</li>
         <li>Final settlement: leave encashment + gratuity + last salary − notice recovery = net FnF.</li>
       </UL>
     </Section>
@@ -403,11 +394,10 @@ function SalaryHikeEditorial() {
         before deductions). Both are arithmetic differences, not predicted take-home.
       </P>
       <P>
-        This tool returns the annual rupee change and percentage change only.
-        It does not calculate revised income tax, employee PF, professional
-        tax or net salary. To compare take-home, enter your before-and-after
-        pay separately into the CTC-to-in-hand calculator with comparable
-        assumptions. Keep CTC versus gross salary definitions consistent.
+        The quick mode returns the annual rupee change and percentage change.
+        The in-hand modes also estimate income tax, employee PF, professional
+        tax, variable pay and added expenses. Keep CTC versus gross salary
+        definitions consistent in both boxes.
       </P>
       <P>
         An appraisal may change fixed pay within an existing salary structure,
@@ -421,7 +411,7 @@ function SalaryHikeEditorial() {
         <li>Hike percentage = annual increase ÷ old annual amount × 100, when the old amount is above zero.</li>
         <li>Compare gross with gross, or CTC with CTC; do not mix definitions.</li>
         <li>Ask which parts of revised CTC are fixed, variable and employer-side costs.</li>
-        <li>Use a separate take-home estimate to factor in tax, employee PF and professional tax.</li>
+        <li>Judge an offer on fixed take-home and the 0% variable case, not on the headline percentage.</li>
       </UL>
     </Section>
   );
@@ -443,9 +433,9 @@ function SalaryRealityCheckEditorial() {
         The spending tier categories in the calculator (basic, moderate, premium) represent
         real-world ranges observed across Indian cities and income levels. They are not
         exact — your specific lifestyle will differ — but they give you a starting structure.
-        In many Indian metros, a "moderate" lifestyle for a single professional includes
+        In many Indian metros, a &quot;moderate&quot; lifestyle for a single professional includes
         meals (home-cooked and eating out), transport (auto, metro, occasional ride-hail),
-        personal care, and phone/internet. The "premium" tier adds higher discretionary
+        personal care, and phone/internet. The &quot;premium&quot; tier adds higher discretionary
         spend, more frequent dining out, gym memberships, and similar costs.
       </P>
       <P>
@@ -455,7 +445,7 @@ function SalaryRealityCheckEditorial() {
         ₹45,000/month consumes a much larger fraction of in-hand than a comparable unit
         in Pune at ₹18,000/month. This calculator does not hardcode city benchmarks —
         it asks for your actual rent, which makes the output more useful than generic
-        "cost of living" comparisons.
+        &quot;cost of living&quot; comparisons.
       </P>
       <P>
         A practical savings target: financial planners in India commonly suggest saving

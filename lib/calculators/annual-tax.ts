@@ -6,6 +6,7 @@ import {
   DEFAULT_TAX_SETTINGS,
   type FinancialYearConfig,
 } from "@/lib/config";
+import { oldRegimeSlabsForAge, type ResidentAgeBand } from "@/lib/config/financial-year";
 import type { TaxRegime } from "@/types/salary";
 import {
   addCess,
@@ -13,19 +14,22 @@ import {
   rebate87ANewRegime,
   rebate87AOldRegime,
 } from "./income-tax";
+import { computeSurcharge, SURCHARGE_BANDS } from "./surcharge";
 
 export type AnnualTaxEstimate = {
   taxableIncomeAnnual: number;
-  /** Tax after rebate, before cess */
+  /** Tax after rebate, before surcharge and cess */
   taxAfterRebateBeforeCess: number;
+  surchargeAnnual: number;
   cessAnnual: number;
   totalTaxAnnual: number;
 };
 
 /**
- * Estimates total tax + cess for one regime given gross salary and common deductions.
- * Old regime: applies standard deduction, 80C cap bucket, optional HRA exemption.
- * New regime: standard deduction only (no 80C/HRA in this simplified model).
+ * Estimates slab tax, rebate, surcharge and cess for one regime.
+ * Old regime: standard deduction, professional tax, 80C cap bucket, optional HRA exemption.
+ * New regime: standard deduction only (no PT, 80C or HRA deduction).
+ * Sources: Income-tax Act, 2025 section 19(1) Table (standard deduction, tax on employment).
  */
 export function estimateAnnualIncomeTax(
   regime: TaxRegime,
@@ -35,6 +39,10 @@ export function estimateAnnualIncomeTax(
   options?: {
     otherChapterVIADeductionsAnnual?: number;
     hraExemptionAnnual?: number;
+    /** Deductible in the old regime only */
+    professionalTaxAnnual?: number;
+    /** Resident age band for old-regime slabs. Default under 60. */
+    ageBand?: ResidentAgeBand;
   }
 ): AnnualTaxEstimate {
   const gross = Math.max(0, annualGrossSalary);
@@ -45,36 +53,33 @@ export function estimateAnnualIncomeTax(
     DEFAULT_TAX_SETTINGS.section80CCap
   );
   const hra = Math.max(0, options?.hraExemptionAnnual ?? 0);
+  const professionalTax = Math.max(0, options?.professionalTaxAnnual ?? 0);
 
-  if (regime === "new") {
-    const taxableIncomeAnnual = Math.max(0, gross - fy.standardDeductionNewRegime);
-    const taxBefore = progressiveTax(taxableIncomeAnnual, fy.newRegimeSlabs);
-    const rebate = rebate87ANewRegime(taxableIncomeAnnual, taxBefore, fy);
-    const taxAfterRebateBeforeCess = Math.max(0, taxBefore - rebate);
-    const cessAnnual = addCess(taxAfterRebateBeforeCess, fy);
-    const totalTaxAnnual = taxAfterRebateBeforeCess + cessAnnual;
-    return {
-      taxableIncomeAnnual,
-      taxAfterRebateBeforeCess,
-      cessAnnual,
-      totalTaxAnnual,
-    };
-  }
-
-  const taxableIncomeAnnual = Math.max(
-    0,
-    gross - fy.standardDeductionOldRegime - chapter80C - hra
-  );
-  const taxBefore = progressiveTax(taxableIncomeAnnual, fy.oldRegimeSlabs);
-  const rebate = rebate87AOldRegime(taxableIncomeAnnual, taxBefore, fy);
+  const taxableIncomeAnnual =
+    regime === "new"
+      ? Math.max(0, gross - fy.standardDeductionNewRegime)
+      : Math.max(0, gross - fy.standardDeductionOldRegime - professionalTax - chapter80C - hra);
+  const slabs =
+    regime === "new" ? fy.newRegimeSlabs : oldRegimeSlabsForAge(fy, options?.ageBand ?? "under60");
+  const taxBefore = progressiveTax(taxableIncomeAnnual, slabs);
+  const rebate =
+    regime === "new"
+      ? rebate87ANewRegime(taxableIncomeAnnual, taxBefore, fy)
+      : rebate87AOldRegime(taxableIncomeAnnual, taxBefore, fy);
   const taxAfterRebateBeforeCess = Math.max(0, taxBefore - rebate);
-  const cessAnnual = addCess(taxAfterRebateBeforeCess, fy);
-  const totalTaxAnnual = taxAfterRebateBeforeCess + cessAnnual;
+  const surchargeAnnual = computeSurcharge(
+    taxableIncomeAnnual,
+    taxAfterRebateBeforeCess,
+    slabs,
+    SURCHARGE_BANDS[regime]
+  );
+  const cessAnnual = addCess(taxAfterRebateBeforeCess + surchargeAnnual, fy);
 
   return {
     taxableIncomeAnnual,
     taxAfterRebateBeforeCess,
+    surchargeAnnual,
     cessAnnual,
-    totalTaxAnnual,
+    totalTaxAnnual: taxAfterRebateBeforeCess + surchargeAnnual + cessAnnual,
   };
 }

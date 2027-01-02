@@ -260,7 +260,7 @@ export function SalaryEnoughLandingTemplate({ config }: Props) {
 
           <section aria-labelledby="enough-not-heading" className="space-y-3">
             <h2 id="enough-not-heading" className="text-xl font-semibold text-foreground">
-              When it looks "enough" vs when it breaks
+              When it looks &quot;enough&quot; vs when it breaks
             </h2>
             <p className="text-base leading-relaxed text-foreground-secondary">{config.whenEnoughVsNot}</p>
           </section>
@@ -389,7 +389,7 @@ export function SalaryEnoughLandingTemplate({ config }: Props) {
             {relatedEnoughPages.length > 0 ? (
               <>
                 <p className="text-sm font-medium text-foreground">
-                  More "is this salary enough?" pages
+                  More &quot;is this salary enough?&quot; pages
                 </p>
                 <ul className="mb-4 space-y-2 text-sm text-foreground-secondary">
                   {relatedEnoughPages.map((p) => (
@@ -443,7 +443,7 @@ export function SalaryEnoughLandingTemplate({ config }: Props) {
               </Link>
               {" · "}
               <Link href={`${ROUTES.salaryGuides}#enough-heading`} className="text-foreground-secondary underline">
-                More city "enough salary" pages
+                More city &quot;enough salary&quot; pages
               </Link>
             </p>
           </section>

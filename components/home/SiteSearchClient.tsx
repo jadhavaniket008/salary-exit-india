@@ -3,25 +3,12 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Input } from "@/components/ui";
-import { getSiteSearchIndex } from "@/lib/content/site-search-index";
+import { searchSite, type SearchItem } from "@/lib/content/site-search";
 
-const INDEX = getSiteSearchIndex();
-
-export function SiteSearchClient() {
+export function SiteSearchClient({ index }: { index: SearchItem[] }) {
   const [query, setQuery] = useState("");
 
-  const results = useMemo(() => {
-    const t = query.trim().toLowerCase();
-    if (!t) {
-      return INDEX.slice(0, 10);
-    }
-    return INDEX.filter(
-      (item) =>
-        item.title.toLowerCase().includes(t) ||
-        item.keywords.toLowerCase().includes(t) ||
-        item.category.toLowerCase().includes(t)
-    ).slice(0, 14);
-  }, [query]);
+  const results = useMemo(() => searchSite(index, query), [index, query]);
 
   return (
     <div className="space-y-3">

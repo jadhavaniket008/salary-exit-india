@@ -54,7 +54,7 @@ export function TrustMethodologyNotice({ variant = "default", className = "" }: 
       <p className="mt-2">
         Calculators apply transparent formulas and config (tax slabs, PF rules, heuristics) that you can audit in
         code — outputs are <strong>indicative</strong> for planning and learning. We do not guarantee a match to
-        your payslip, Form 16, or a qualified advisor's review.
+        your payslip, Form 16, or a qualified advisor&apos;s review.
       </p>
       <p className="mt-2">
         <Link href={ROUTES.methodology} className="font-medium text-foreground underline">

@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { Card, FormField, Input } from "@/components/ui";
 import { ResultReveal } from "@/components/motion/ResultReveal";
+import { ResultNextSteps } from "@/components/content/ResultNextSteps";
+import { ROUTES } from "@/lib/routes";
 import {
   AssumptionsBlock,
   CalculatorPageLayout,
@@ -228,7 +230,7 @@ export function NoticeBuyoutCalculatorClient() {
               </label>
             </div>
             <p className="text-xs text-foreground-secondary">
-              Most contracts use gross monthly salary — check your appointment letter's exact wording before
+              Most contracts use gross monthly salary — check your appointment letter&apos;s exact wording before
               assuming.
             </p>
           </fieldset>
@@ -372,6 +374,7 @@ export function NoticeBuyoutCalculatorClient() {
                 ))}
               </ul>
             </CollapsibleBreakdown>
+            <ResultNextSteps path={ROUTES.noticePeriodBuyoutCalculator} className="mt-4" />
           </ResultReveal>
         )}
       </section>

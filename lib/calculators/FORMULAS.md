@@ -7,7 +7,7 @@ This document explains what each calculator **estimates**, the **assumptions** b
 ## CTC → in-hand (`ctc-to-inhand.ts`)
 
 - **Estimates** monthly take-home after employee PF, professional tax (user-supplied annual), and spreading annual TDS evenly across 12 months.
-- **Simplified**: Uses gross salary as the income-tax base; does not model perquisites, arrears, bonus timing, or surcharge.
+- **Simplified**: Uses gross salary as the income-tax base; does not model perquisites or arrears timing. **Surcharge** on slab tax (10% from ₹50L taxable, stepping up to 37% in old regime / capped at 25% in new regime) and **surcharge marginal relief** are included via `surcharge.ts` and `lib/financial/tax/liability.ts`.
 - **Warning**: Show users that actual Form 16 TDS can differ.
 
 ## Salary breakdown (`salary-breakdown.ts`)
@@ -23,18 +23,18 @@ This document explains what each calculator **estimates**, the **assumptions** b
 
 ## HRA exemption (`hra.ts`)
 
-- **Formula (Section 10(13A))**: Exemption = minimum of:
+- **Formula (Schedule III Sl. 11 / earlier Section 10(13A))**: Exemption = minimum of:
   1. Actual HRA received  
   2. Rent paid − 10% of (Basic + DA)  
-  3. 50% of (Basic + DA) in metro, else 40%  
-- **Requires**: Old regime selection; rent receipts and metro definition are user responsibilities.
+  3. 50% of (Basic + DA) in a **specified city** (Mumbai, Delhi, Kolkata, Chennai, Hyderabad, Pune, Ahmedabad, Bengaluru from TY 2026-27), else 40%  
+- **Requires**: Old regime selection; rent receipts and city classification are user responsibilities. Tax Year 2026–27 uses Rule 279 eight 50% cities. An earlier-year option uses the previous four-city rule 2A list, so Hyderabad, Pune, Ahmedabad and Bengaluru then use 40%.
 - **Simplified**: Uses annual inputs; ignores partial-year rent changes.
 
 ## Gratuity (`gratuity.ts`)
 
-- **Formula (Payment of Gratuity Act style)**: `(15 / 26) × last drawn monthly salary × years of service`.
-- **Tax**: Exempt amount for covered employers is **capped** (configurable; statutory limit amended over time). Non-covered employers follow different rules.
-- **Warning**: Eligibility typically needs **5+ years** (exceptions exist). Always flag for users.
+- **Formula (Payment of Gratuity Act style)**: `(15 / 26) × last drawn monthly salary × years of service`. Covered employers count completed years, with a part-year over six months rounded up.
+- **Tax**: Covered exemption is capped at ₹20 lakh. Non-covered exemption is half a month × completed years, same cap. Central or State Government gratuity is treated as fully exempt. Last-drawn wages stand in for the 10-month average used in some exemption limbs.
+- **Warning**: Eligibility typically needs **5+ years** (exceptions exist, including death, disablement and qualifying fixed-term service). Fixed-term one-year eligibility is disclosed, not a separate formula. Always flag for users.
 
 ## Leave encashment (`leave-encashment.ts`)
 
@@ -67,7 +67,8 @@ This document explains what each calculator **estimates**, the **assumptions** b
   - Old regime: rebate up to ₹12,500 when taxable income ≤ ₹5,00,000 (verify tax-year-specific rules).
   - New regime: full rebate of tax when taxable income ≤ the FY's configured limit (₹12,00,000 for FY 2025-26 / Tax Year 2026–27; verify tax-year-specific rules and conditions).
   - New regime **marginal relief**: just above the limit, tax before cess is capped at (taxable income − limit), i.e. `rebate = max(0, slabTax − excess)`. Relief phases out once slab tax exceeds the excess (~₹12.71L taxable for Tax Year 2026–27).
-- **Not modeled**: Surcharge and surcharge marginal relief (₹50L+ taxable), rebates beyond Section 156 / earlier 87A, perquisites, capital gains, loss set-off, alternate minimum tax, etc.
+- **Modeled**: Surcharge bands and surcharge marginal relief for income above ₹50 lakh taxable (new regime surcharge capped at 25%).
+- **Not modeled**: Rebate beyond Section 156 / earlier 87A, perquisites, capital gains, loss set-off, alternate minimum tax, etc. Resident old-regime senior and super-senior slabs are optional via the age band; the default remains under 60. New-regime slabs do not change with age.
 
 ## EPF (`epf.ts`)
 

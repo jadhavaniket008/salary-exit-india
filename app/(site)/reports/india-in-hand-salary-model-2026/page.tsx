@@ -232,7 +232,7 @@ export default function InHandSalaryModelReportPage() {
             <ul className="list-inside list-disc space-y-2 text-sm leading-relaxed text-foreground-secondary">
               <li>This is a model, not a survey of real payslips or observed employee data.</li>
               <li>Does not model variable pay, ESOPs, joining bonuses, or arrears.</li>
-              <li>No surcharge modeled (relevant only above ₹50L taxable income).</li>
+              <li>This published range stays at or below ₹50L CTC, so surcharge does not arise. The calculator applies surcharge when taxable income crosses the statutory threshold.</li>
               <li>
                 State professional tax varies (₹0-₹2,500/year); this model uses a single non-metro
                 default.

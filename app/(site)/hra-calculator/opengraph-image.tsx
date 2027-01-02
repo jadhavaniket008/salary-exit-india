@@ -12,6 +12,6 @@ export default async function Image() {
   return buildOgImageResponse({
     category: "Calculator",
     title: "HRA Exemption Calculator",
-    subtitle: "Section 10(13A) · least-of-three formula",
+    subtitle: "Least-of-three formula · 50% cities list",
   });
 }

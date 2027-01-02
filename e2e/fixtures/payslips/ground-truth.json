@@ -1,0 +1,123 @@
+{
+  "two-column.pdf": {
+    "layout": "Earnings and deductions side by side",
+    "fields": {
+      "basic": 50000,
+      "hra": 20000,
+      "specialAllowance": 18500,
+      "otherAllowances": 2850,
+      "employeePf": 3000,
+      "professionalTax": 200,
+      "incomeTax": 4350,
+      "employerPf": 3000,
+      "grossPay": 91350,
+      "netPay": 83800
+    }
+  },
+  "single-table.pdf": {
+    "layout": "Single table with rupee symbols (embedded font)",
+    "fields": {
+      "basic": 32000,
+      "da": 4000,
+      "hra": 12800,
+      "otherAllowances": 1600,
+      "specialAllowance": 9600,
+      "employeePf": 3000,
+      "professionalTax": 200,
+      "incomeTax": 1150,
+      "otherDeductions": 2000,
+      "grossPay": 60000,
+      "netPay": 53650
+    }
+  },
+  "ytd-columns.pdf": {
+    "layout": "Rate, current and year-to-date columns, landscape",
+    "fields": {
+      "basic": 70000,
+      "hra": 28000,
+      "specialAllowance": 32000,
+      "arrears": 6000,
+      "employeePf": 3000,
+      "professionalTax": 200,
+      "incomeTax": 12500,
+      "otherDeductions": 2000,
+      "grossPay": 136000,
+      "netPay": 118300
+    }
+  },
+  "multi-page.pdf": {
+    "layout": "Three pages; the third is an annual tax computation",
+    "fields": {
+      "basic": 90000,
+      "hra": 45000,
+      "specialAllowance": 60000,
+      "bonus": 15000,
+      "reimbursements": 5000,
+      "employeePf": 10800,
+      "professionalTax": 200,
+      "incomeTax": 32500,
+      "otherDeductions": 650,
+      "grossPay": 215000,
+      "netPay": 170850,
+      "bankCredit": 170850
+    }
+  },
+  "password-protected.pdf": {
+    "layout": "Password-protected, label and amount in one string",
+    "password": "Demo-2026-pass",
+    "fields": {
+      "basic": 45000,
+      "hra": 18000,
+      "specialAllowance": 12000,
+      "employeePf": 3000,
+      "professionalTax": 200,
+      "grossPay": 75000,
+      "netPay": 71800
+    }
+  },
+  "hard-abbreviated.pdf": {
+    "layout": "Hard: abbreviated labels, Standard/Actual columns, totals in a side box",
+    "hard": true,
+    "fields": {
+      "basic": 55000,
+      "hra": 22000,
+      "otherAllowances": 1600,
+      "specialAllowance": 11400,
+      "bonus": 7500,
+      "employeePf": 3000,
+      "professionalTax": 200,
+      "incomeTax": 6200,
+      "otherDeductions": 450,
+      "grossPay": 97500,
+      "netPay": 87650
+    }
+  },
+  "hard-horizontal.pdf": {
+    "layout": "Hard: labels across the top, amounts underneath",
+    "hard": true,
+    "fields": {
+      "basic": 40000,
+      "hra": 16000,
+      "specialAllowance": 9000,
+      "grossPay": 65000,
+      "employeePf": 3000,
+      "professionalTax": 200,
+      "incomeTax": 900,
+      "netPay": 60900
+    }
+  },
+  "scanned-image-only.pdf": {
+    "layout": "Scanned picture only (OCR)",
+    "ocr": true,
+    "fields": {
+      "basic": 40000,
+      "hra": 16000,
+      "specialAllowance": 14000,
+      "employeePf": 3000,
+      "professionalTax": 200,
+      "incomeTax": 1500,
+      "grossPay": 70000,
+      "netPay": 65300
+    }
+  }
+}

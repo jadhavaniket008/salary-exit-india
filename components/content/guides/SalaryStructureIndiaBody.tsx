@@ -7,7 +7,7 @@ export function SalaryStructureIndiaBody() {
     <ArticleProse>
       <p>
         When a company quotes a &quot;CTC&quot; of ₹15 lakh, most candidates picture ₹1,25,000 hitting their bank account
-        each month. The reality is usually ₹95,000–₹1,05,000 — sometimes less — because CTC is an employer cost
+        each month. The reality is often ₹95,000–₹1,10,000 — because CTC is an employer cost
         envelope, not a bank credit. Understanding the structure between those two numbers is the single most
         practical piece of financial knowledge a salaried employee in India can have.
       </p>
@@ -30,8 +30,7 @@ export function SalaryStructureIndiaBody() {
         actually matters for rent, EMIs, and monthly budgeting.
       </p>
       <p>
-        Practically: a ₹15 LPA CTC with employer PF of ₹21,600/year and group insurance of ₹12,000/year means
-        your gross is roughly ₹12.66 LPA, not ₹15 LPA. Before you compare offers, you need to strip these
+        Practically: a ₹15 LPA CTC with employer PF of ₹36,000/year (₹3,000/month at the wage ceiling) and group insurance of ₹12,000/year means your gross is roughly ₹14.52 LPA, not ₹15 LPA. Before you compare offers, you need to strip these
         employer costs.
       </p>
 
@@ -43,9 +42,7 @@ export function SalaryStructureIndiaBody() {
           slightly increases in-hand, but also reduces your gratuity accrual and HRA exemption potential.
         </li>
         <li>
-          <strong>HRA (House Rent Allowance):</strong> Typically 40–50% of Basic (50% for metro cities, 40% for
-          non-metro). Under the old tax regime, actual rent paid above 10% of Basic can be exempt from tax —
-          subject to Section 10(13A) conditions. Under the new regime, HRA exemption is not available.
+          <strong>HRA (House Rent Allowance):</strong> Typically 40–50% of Basic. Under the old tax regime, rent paid above 10% of Basic+DA can be exempt, up to the HRA received and 50% of Basic+DA in the eight cities listed for Tax Year 2026–27 (40% elsewhere) — Schedule III of the Income-tax Act, 2025, earlier Section 10(13A). Under the new regime, HRA exemption is not available.
         </li>
         <li>
           <strong>Special allowance / flexible benefit plan:</strong> A catch-all that many companies use to
@@ -141,8 +138,7 @@ export function SalaryStructureIndiaBody() {
       <p>
         Salary calculators — including those on SalaryExit — are estimation tools. They model common structures
         and statutory rates for a configured financial year. Payslip-level accuracy requires your actual PF wage,
-        your state&apos;s professional tax slab, your declared regime, and any employer-specific policies. For
-        tax filing, Form 16 and a qualified tax professional are the authoritative sources. Use calculators to
+        your state&apos;s professional tax slab, your declared regime, and any employer-specific policies. For tax filing, rely on your Form 130 (earlier Form 16), official statements and a qualified tax professional. Use calculators to
         understand the structure and sensitivity, not to produce filing-grade numbers.
       </p>
       <p>

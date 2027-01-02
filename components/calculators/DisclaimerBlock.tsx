@@ -14,8 +14,8 @@ export function DisclaimerBlock() {
       <ul className="mt-3 list-inside list-disc space-y-1 text-foreground-secondary">
         <li>
           Tax math uses configured FY slabs and Section 156 rebate (earlier Section 87A) with
-          marginal relief — <strong>no surcharge</strong>{" "}
-          (₹50L+ taxable) and limited Chapter VI-A detail depending on the tool.
+          marginal relief, with limited Chapter VI-A detail depending on the tool.
+          Where income tax is calculated, surcharge above ₹50L taxable income is included; capital gains and other special-rate income are not.
         </li>
         <li>
           PF, professional tax, HRA, notice buyouts, and settlements depend on state law and company policy —

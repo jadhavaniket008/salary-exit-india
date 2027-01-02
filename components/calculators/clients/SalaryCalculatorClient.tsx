@@ -1,9 +1,11 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import { Card, FormField, Input } from "@/components/ui";
 import { InHandBreakdownBars } from "@/components/charts/InHandBreakdownBars";
 import { ResultReveal } from "@/components/motion/ResultReveal";
+import { ResultNextSteps } from "@/components/content/ResultNextSteps";
+import { ROUTES } from "@/lib/routes";
 import {
   AssumptionsBlock,
   CalculatorPageLayout,
@@ -16,9 +18,14 @@ import {
   WorkedExample,
 } from "@/components/calculators";
 import { trackCalculatorUse } from "@/lib/analytics/client";
+import { CalculatorShare } from "@/components/sharing/CalculatorShare";
+import { salaryBreakdownCards } from "@/lib/sharing/calculator-cards";
 import { computeSalaryBreakdown, SALARY_WORKED_EXAMPLE_INPUT } from "@/lib/calculators/salary-breakdown";
 import { DEFAULT_TAX_SETTINGS } from "@/lib/config";
 import { DEFAULT_PROFESSIONAL_TAX_ANNUAL_ESTIMATE } from "@/lib/config/professional-tax";
+import type { ProfessionalTaxGender, ProfessionalTaxStateCode } from "@/lib/config/professional-tax";
+import type { ResidentAgeBand } from "@/lib/config/financial-year";
+import { AgeBandField, ProfessionalTaxStateFields } from "@/components/calculators/ProfessionalTaxStateFields";
 import { formatInr, formatInrPlain } from "@/lib/format-inr";
 import { sanitizeNumber } from "@/lib/validation/sanitize";
 import { assertNonNegative } from "@/lib/validation/validators";
@@ -32,6 +39,9 @@ export function SalaryCalculatorClient() {
   const [gross, setGross] = useState("");
   const [regime, setRegime] = useState<"old" | "new">("new");
   const [pt, setPt] = useState(String(DEFAULT_PROFESSIONAL_TAX_ANNUAL_ESTIMATE));
+  const [ptState, setPtState] = useState<ProfessionalTaxStateCode>("MH");
+  const [ptGender, setPtGender] = useState<ProfessionalTaxGender>("unspecified");
+  const [ageBand, setAgeBand] = useState<ResidentAgeBand>("under60");
   const [pf, setPf] = useState("");
   const [other80c, setOther80c] = useState("");
   const [hra, setHra] = useState("");
@@ -46,7 +56,8 @@ export function SalaryCalculatorClient() {
       `Income tax slabs, standard deductions, and simplified Section 156 rebate (earlier 87A) match the configured FY (${fy.label}).`,
       `Standard deduction: old ₹${formatInrPlain(fy.standardDeductionOldRegime)}, new ₹${formatInrPlain(fy.standardDeductionNewRegime)}.`,
       `Old regime: employee PF + other 80C combined are capped at ₹${formatInrPlain(DEFAULT_TAX_SETTINGS.section80CCap)} for this estimate.`,
-      `Surcharge, perquisites, and bonus timing are not modeled; new-regime Section 156 / earlier-87A marginal relief is.`,
+      `Surcharge above ₹50 lakh taxable income and new-regime marginal relief are included; perquisites and bonus timing are not modeled.`,
+      `Professional tax is deducted from taxable income in the old regime only (section 19(1) of the Income-tax Act, 2025).`,
     ],
     []
   );
@@ -55,6 +66,9 @@ export function SalaryCalculatorClient() {
     setGross("");
     setRegime("new");
     setPt(String(DEFAULT_PROFESSIONAL_TAX_ANNUAL_ESTIMATE));
+    setPtState("MH");
+    setPtGender("unspecified");
+    setAgeBand("under60");
     setPf("");
     setOther80c("");
     setHra("");
@@ -157,6 +171,7 @@ export function SalaryCalculatorClient() {
       hraExemptionAnnual: hVal.ok ? hVal.value : 0,
       regime,
       metroCity: false,
+      ageBand,
     });
     setResult(out);
     setShowResult(true);
@@ -223,10 +238,21 @@ export function SalaryCalculatorClient() {
             </p>
           </fieldset>
 
+          <AgeBandField value={ageBand} onChange={setAgeBand} />
+
+          <ProfessionalTaxStateFields
+            state={ptState}
+            gender={ptGender}
+            monthlySalary={Number.isFinite(Number(gross)) && gross.trim() !== "" ? Number(gross) / 12 : null}
+            onState={setPtState}
+            onGender={setPtGender}
+            onApplyAnnual={(annual) => setPt(String(annual))}
+          />
+
           <FormField
             label="Professional tax (annual, ₹)"
             id="pt"
-            hint="Placeholder default is not your exact state slab — replace with your annual PT."
+            hint="Default is Maharashtra's top salaried slab. Use the state schedule or type your payslip amount."
             error={fieldErrors.pt}
           >
             <Input
@@ -349,6 +375,12 @@ export function SalaryCalculatorClient() {
                 { label: "TDS (spread)", amount: result.totalTaxAnnual / 12, tone: "deduct" },
               ]}
             />
+            <CalculatorShare
+              tool="salary-calculator"
+              path={ROUTES.salaryCalculator}
+              cards={salaryBreakdownCards({ inHandMonthly: result.estimatedInHandMonthly, annualGross: result.annualGrossSalary })}
+            />
+            <ResultNextSteps path={ROUTES.salaryCalculator} className="mt-4" />
           </ResultReveal>
         )}
       </section>

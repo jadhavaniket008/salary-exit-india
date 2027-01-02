@@ -5,8 +5,8 @@
  * `encashment = dailyRate × unusedLeaveDays`.
  *
  * Employers may use Basic only, include other components, or use a different
- * divisor (26 vs 30). Tax exemption under Section 10(10AA) for certain
- * government employees is **not** modeled here.
+ * divisor (26 vs 30). The tax exemption at retirement (Income-tax Act, 2025
+ * section 19(1), earlier section 10(10AA)) is **not** modeled here.
  */
 
 import type { LeaveEncashmentInput, LeaveEncashmentOutput } from "@/types/leave-encashment";
@@ -23,7 +23,7 @@ export function computeLeaveEncashment(
 ): LeaveEncashmentOutput {
   const warnings: string[] = [
     "Encashment rules, ceilings, and taxability depend on employer policy and employment type. This is a gross estimate only.",
-    "Section 10(10AA) exemptions (where applicable) are not calculated here.",
+    "The tax exemption at retirement (section 19(1) of the Income-tax Act, 2025, earlier section 10(10AA)) is not calculated here.",
   ];
 
   const monthly = clampNonNegative(input.basicAndDaMonthly);

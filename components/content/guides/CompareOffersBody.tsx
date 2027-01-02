@@ -35,7 +35,7 @@ export function CompareOffersBody() {
       <p>
         If one offer has a significantly higher Basic (and therefore higher HRA exemption potential
         under the old regime), the two offers may have different optimal regime choices. A ₹20 LPA
-        offer with 45% Basic in a metro city may benefit more from the old regime HRA exemption than
+        offer with 45% Basic in one of the eight 50% HRA cities may benefit more from the old regime HRA exemption than
         a ₹22 LPA offer with 30% Basic and lower HRA. In some cases, this shifts the effective
         annual tax by ₹25,000–₹50,000 — changing the in-hand comparison significantly.
       </p>
@@ -109,7 +109,7 @@ export function CompareOffersBody() {
         </li>
         <li>
           <strong>NPS employer contribution:</strong> Some employers contribute 10% of Basic to
-          NPS under Section 80CCD(2), which is deductible even under the new regime. At ₹50,000/month
+          NPS under Section 124 of the Income-tax Act, 2025 (earlier Section 80CCD(2)), which is deductible even under the new regime. At ₹50,000/month
           Basic, this is ₹5,000/month in employer NPS contribution — a real retirement-savings benefit.
         </li>
         <li>

@@ -16,7 +16,9 @@ import {
   WorkedExample,
 } from "@/components/calculators";
 import { CalculatorSalaryEnoughSpotlight } from "@/components/content/CalculatorSalaryEnoughSpotlight";
-import { SalaryRealityShareBlock } from "@/components/calculators/SalaryRealityShareBlock";
+import { CalculatorShare } from "@/components/sharing/CalculatorShare";
+import { RealityExtras } from "@/components/reality/RealityExtras";
+import { realityCheckCards } from "@/lib/sharing/calculator-cards";
 import {
   DEFAULT_BASIC_DA_SHARE_OF_GROSS,
   SALARY_REALITY_EXPENSE_METHODOLOGY,
@@ -30,6 +32,7 @@ import {
   trackNextToolClicked,
   trackOfferCompareClick,
   trackSalaryRealityCheckUse,
+  trackCalculatorUse,
 } from "@/lib/analytics/client";
 import { computeSalaryRealityCheck } from "@/lib/calculators/salary-reality-check";
 import { formatInr } from "@/lib/format-inr";
@@ -93,6 +96,9 @@ export function SalaryRealityCheckCalculatorClient({
   const [rent, setRent] = useState(() =>
     initial ? String(initial.monthlyRent) : ""
   );
+  const [liquidSavings, setLiquidSavings] = useState("");
+  const [commitments, setCommitments] = useState("");
+  const [showGovernmentComparison, setShowGovernmentComparison] = useState(false);
   const [lifestyle, setLifestyle] = useState<LifestyleLevel>(
     () => initial?.lifestyle ?? "moderate"
   );
@@ -106,10 +112,6 @@ export function SalaryRealityCheckCalculatorClient({
       lifestyle: initial?.lifestyle ?? "moderate",
     })
   );
-
-  useEffect(() => {
-    setExpenses(getHeuristicMonthlyExpenses({ metroCity: metro, lifestyle }));
-  }, [metro, lifestyle]);
 
   const lifestyleHelp = useMemo(() => lifestyleDescription(lifestyle), [lifestyle]);
 
@@ -274,6 +276,7 @@ export function SalaryRealityCheckCalculatorClient({
     })) return;
     srcUsageTracked.current = true;
     trackSalaryRealityCheckUse({ embed });
+    trackCalculatorUse("salaryRealityCheck");
   }, [canShowResult, embed, hasInteractedWithInputs]);
 
   const main = (
@@ -293,10 +296,10 @@ export function SalaryRealityCheckCalculatorClient({
               Reality check
             </h2>
             <p className="text-sm leading-relaxed text-teal-950/90 dark:text-teal-100/90">
-              CTC is a headline; <strong>rent is usually the villain</strong> in Indian metros. This tool doesn't judge your choices — it shows, under editable defaults, whether there's any cushion left after tax/PF and a lifestyle-shaped month. If the verdict feels harsh, the fix is often ₹5–15k rent or one lifestyle tier, not a lecture.
+              CTC is a headline; <strong>rent is usually the villain</strong> in Indian metros. This tool doesn&apos;t judge your choices — it shows, under editable defaults, whether there&apos;s any cushion left after tax/PF and a lifestyle-shaped month. If the verdict feels harsh, the fix is often ₹5–15k rent or one lifestyle tier, not a lecture.
             </p>
             <p className="text-sm leading-relaxed text-teal-950/90 dark:text-teal-100/90">
-              It works best when you're comparing two offers, two cities, or "can I afford this lease?" It does <strong>not</strong> replace a budget with your actual card statements — override every expense line until it feels like your life, not ours.
+              It works best when you&apos;re comparing two offers, two cities, or &quot;can I afford this lease?&quot; It does <strong>not</strong> replace a budget with your actual card statements — override every expense line until it feels like your life, not ours.
             </p>
           </section>
 
@@ -424,7 +427,15 @@ export function SalaryRealityCheckCalculatorClient({
           <fieldset className="space-y-2">
             <legend className="text-sm font-medium text-foreground">City</legend>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={metro} onChange={(e) => setMetro(e.target.checked)} />
+              <input
+                type="checkbox"
+                checked={metro}
+                onChange={(e) => {
+                  const next = e.target.checked;
+                  setMetro(next);
+                  setExpenses(getHeuristicMonthlyExpenses({ metroCity: next, lifestyle }));
+                }}
+              />
               Metro area (higher default commute band)
             </label>
           </fieldset>
@@ -446,6 +457,41 @@ export function SalaryRealityCheckCalculatorClient({
             />
           </FormField>
 
+          <FormField
+            label="Liquid savings (₹, optional)"
+            id="liquid-savings"
+            hint="Used only to estimate runway. Leave blank if you do not want this metric."
+          >
+            <Input
+              id="liquid-savings"
+              inputMode="decimal"
+              value={liquidSavings}
+              onChange={(e) => setLiquidSavings(e.target.value)}
+            />
+          </FormField>
+
+          <FormField
+            label="Monthly fixed commitments such as EMIs (₹, optional)"
+            id="fixed-commitments"
+            hint="Used only for the fixed-commitment ratio."
+          >
+            <Input
+              id="fixed-commitments"
+              inputMode="decimal"
+              value={commitments}
+              onChange={(e) => setCommitments(e.target.value)}
+            />
+          </FormField>
+
+          <label className="flex min-h-11 items-center gap-2 text-sm text-foreground">
+            <input
+              type="checkbox"
+              checked={showGovernmentComparison}
+              onChange={(e) => setShowGovernmentComparison(e.target.checked)}
+            />
+            Show optional PLFS published earnings comparison
+          </label>
+
           <fieldset className="space-y-2">
             <legend className="text-sm font-medium text-foreground">
               Lifestyle level (default non-rent bands)
@@ -457,7 +503,10 @@ export function SalaryRealityCheckCalculatorClient({
                     type="radio"
                     name="lifestyle"
                     checked={lifestyle === tier}
-                    onChange={() => setLifestyle(tier)}
+                    onChange={() => {
+                      setLifestyle(tier);
+                      setExpenses(getHeuristicMonthlyExpenses({ metroCity: metro, lifestyle: tier }));
+                    }}
                   />
                   {tier}
                 </label>
@@ -680,14 +729,29 @@ export function SalaryRealityCheckCalculatorClient({
             </div>
 
             {parsed.ok ? (
-              <SalaryRealityShareBlock
-                annualCtc={parsed.annualCtc}
-                inputMode={mode}
-                inHandMonthly={result.inHandMonthly}
-                monthlySavings={result.monthlySavings}
-                verdictTitle={result.verdictTitle}
+              <CalculatorShare
+                tool="salary-reality-check"
+                path={ROUTES.salaryRealityCheck}
+                cards={realityCheckCards({
+                  savingsRatio: result.savingsRatio,
+                  inHandMonthly: result.inHandMonthly,
+                  monthlySavings: result.monthlySavings,
+                  annualPay: parsed.annualCtc,
+                  payLabel: mode === "ctc" ? "CTC" : "Gross",
+                  // A page's prefilled example stays labelled until its pay or rent is changed.
+                  illustrative: Boolean(initial) && ctc === String(initial?.annualCtc) && rent === String(initial?.monthlyRent),
+                })}
               />
             ) : null}
+
+            <RealityExtras
+              inHandMonthly={result.inHandMonthly}
+              monthlyExpenses={result.totalMonthlyExpenses}
+              annualGrossSalary={result.annualGrossSalary}
+              liquidSavings={liquidSavings.trim() === "" ? null : Number(liquidSavings)}
+              monthlyCommitments={commitments.trim() === "" ? null : Number(commitments)}
+              showGovernmentComparison={showGovernmentComparison}
+            />
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-border bg-surface p-4">

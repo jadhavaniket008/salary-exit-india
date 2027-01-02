@@ -17,6 +17,8 @@ export type SalaryInput = {
   professionalTaxAnnual: number;
   regime: TaxRegime;
   metroCity: boolean;
+  /** Resident age band for old-regime slabs. Default under 60. */
+  ageBand?: import("@/lib/config/financial-year").ResidentAgeBand;
 };
 
 export type SalaryBreakdownLine = {
@@ -61,6 +63,8 @@ export type CtcToInHandInput = {
   metroCity: boolean;
   /** Professional tax per year (state-specific; user-provided or from config) */
   professionalTaxAnnual: number;
+  /** Resident age band for old-regime slabs. Default under 60. */
+  ageBand?: import("@/lib/config/financial-year").ResidentAgeBand;
 };
 
 export type CtcToInHandOutput = {

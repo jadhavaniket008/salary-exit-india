@@ -4,6 +4,11 @@ import { useMemo, useState } from "react";
 import { Card, FormField, Input } from "@/components/ui";
 import { EpfSplitBar } from "@/components/charts/EpfSplitBar";
 import { ResultReveal } from "@/components/motion/ResultReveal";
+import { ResultNextSteps } from "@/components/content/ResultNextSteps";
+import { ROUTES } from "@/lib/routes";
+import { EpfCeilingChange } from "@/components/regulatory/EpfCeilingChange";
+import { CalculatorShare } from "@/components/sharing/CalculatorShare";
+import { epfCards } from "@/lib/sharing/calculator-cards";
 import {
   AssumptionsBlock,
   CalculatorPageLayout,
@@ -32,6 +37,8 @@ export function EpfCalculatorClient() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [result, setResult] = useState<EpfOutput | null>(null);
   const [showResult, setShowResult] = useState(false);
+  /** The inputs behind the shown result, so the ceiling comparison matches it. */
+  const [submitted, setSubmitted] = useState<{ wage: number; useCeiling: boolean } | null>(null);
 
   const assumptionBullets = useMemo(
     () => [
@@ -87,6 +94,7 @@ export function EpfCalculatorClient() {
       }
     );
     setResult(out);
+    setSubmitted({ wage: w.ok ? w.value : 0, useCeiling });
     setShowResult(true);
     trackCalculatorUse("epf");
   }
@@ -176,9 +184,23 @@ export function EpfCalculatorClient() {
                 ))}
               </ul>
             </CollapsibleBreakdown>
+            <CalculatorShare
+              tool="epf"
+              path={ROUTES.epfCalculator}
+              cards={
+                submitted
+                  ? epfCards({ employeeMonthly: result.employeeContributionMonthly, pfWageMonthly: submitted.wage })
+                  : null
+              }
+            />
+            <ResultNextSteps path={ROUTES.epfCalculator} className="mt-4" />
           </ResultReveal>
         )}
       </section>
+
+      {showResult && result && submitted ? (
+        <EpfCeilingChange wage={submitted.wage} applyCeiling={submitted.useCeiling} />
+      ) : null}
 
       <AssumptionsBlock bullets={assumptionBullets} />
 

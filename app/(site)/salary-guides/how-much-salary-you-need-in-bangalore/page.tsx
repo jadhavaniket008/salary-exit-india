@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GuideArticleShell } from "@/components/content/GuideArticleShell";
+import { NextStepLinks } from "@/components/content/NextStepLinks";
 import { HowMuchSalaryBangaloreBody } from "@/components/content/guides/HowMuchSalaryBangaloreBody";
 import { guideArticleMetadata } from "@/lib/content/guide-metadata";
 import {
@@ -57,6 +58,9 @@ export default function HowMuchSalaryBangalorePage() {
       guideCluster={{ hub: "salary", segment: "how-much-salary-you-need-in-bangalore" }}
     >
       <HowMuchSalaryBangaloreBody />
+      <NextStepLinks
+        links={[{ href: ROUTES.salaryCityComparison, label: "Compare Bengaluru with another city on your salary" }]}
+      />
     </GuideArticleShell>
   );
 }

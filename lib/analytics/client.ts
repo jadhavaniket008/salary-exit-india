@@ -2,7 +2,9 @@
 
 import type { CalculatorSlug } from "@/lib/routes";
 import type { AffiliateContext } from "@/lib/content/affiliate-links";
+import type { OfferReviewCtaPlacement } from "@/lib/monetization/offer-review";
 import { readConsentFromStorage } from "@/lib/consent";
+import { canonicalToolId } from "@/lib/analytics/events";
 
 /**
  * Client-side measurement helpers. They **no-op** until GA4 and/or Plausible scripts are
@@ -35,12 +37,22 @@ function plausibleEvent(name: string, props?: Record<string, string>) {
   p(name, props ? { props } : undefined);
 }
 
-/** Successful “Calculate” on any calculator that uses a submit button (not Salary Reality Check live model). */
+const sentOnce = new Set<string>();
+
+/** Run `send` once per page load, remembering it only if it could reach a provider. */
+function oncePerPage(key: string, send: () => void): void {
+  if (sentOnce.has(key) || !analyticsAllowed()) return;
+  if (typeof window.gtag !== "function" && typeof window.plausible !== "function") return;
+  sentOnce.add(key);
+  send();
+}
+
+/** First successful calculation on a calculator, once per page load. */
 export function trackCalculatorUse(slug: CalculatorSlug): void {
-  const params = { calculator_slug: slug };
-  gtagEvent("calculator_use", params);
-  plausibleEvent("calculator_use", {
-    calculator_slug: slug,
+  const params = { calculator_slug: slug, tool: canonicalToolId(slug) };
+  oncePerPage(`calculator_use:${slug}`, () => {
+    gtagEvent("calculator_use", params);
+    plausibleEvent("calculator_use", params);
   });
 }
 
@@ -64,11 +76,13 @@ export function trackLpa45ToolEntry(destination: "ctc_to_in_hand" | "offer_compa
   plausibleEvent("lpa45_tool_entry", params);
 }
 
-/** First meaningful input change in a session — fires once per mount, before a result exists. */
+/** First meaningful input change, once per page load. */
 export function trackCalculatorStarted(slug: CalculatorSlug): void {
-  const params = { calculator_slug: slug };
-  gtagEvent("calculator_started", params);
-  plausibleEvent("calculator_started", { calculator_slug: slug });
+  const params = { calculator_slug: slug, tool: canonicalToolId(slug) };
+  oncePerPage(`calculator_started:${slug}`, () => {
+    gtagEvent("calculator_started", params);
+    plausibleEvent("calculator_started", params);
+  });
 }
 
 /** User switched between "I know my CTC" and "I know my gross salary" input modes. */
@@ -104,8 +118,10 @@ export function trackSalaryRealityCheckUse(options: { embed: boolean }): void {
 
 /** User ran a ranking on the offer comparison tool. */
 export function trackOfferCompareSubmit(): void {
-  gtagEvent("offer_compare_submit");
-  plausibleEvent("offer_compare_submit");
+  oncePerPage("offer_compare_submit", () => {
+    gtagEvent("offer_compare_submit");
+    plausibleEvent("offer_compare_submit");
+  });
 }
 
 /** User clicked a navigation CTA toward offer comparison (e.g. from Salary Reality Check “Next steps”). */
@@ -116,12 +132,15 @@ export function trackOfferCompareClick(placement: string): void {
 }
 
 /** Viewable review CTA or outbound click. Both require explicit analytics consent. */
-export function trackOfferReviewCta(action: "impression" | "click"): boolean {
+export function trackOfferReviewCta(
+  action: "impression" | "click",
+  placement: OfferReviewCtaPlacement = "offer_comparison_result",
+): boolean {
   if (!analyticsAllowed(true)) return false;
   if (typeof window.gtag !== "function" && typeof window.plausible !== "function") return false;
 
   const event = action === "impression" ? "offer_review_cta_impression" : "offer_review_cta_click";
-  const params = { cta_placement: "offer_comparison_result" };
+  const params = { cta_placement: placement };
   gtagEvent(event, params);
   plausibleEvent(event, params);
   return true;
@@ -168,8 +187,8 @@ export function trackSupportClick(): void {
 }
 
 /** Intent only: opening an email client is not a submitted lead or a sale. */
-export function trackBusinessInquiry(placement: string): void {
-  const params = { cta_placement: placement, offer_id: "supported_embed_pilot" };
+export function trackBusinessInquiry(placement: string, offerId = "supported_embed_pilot"): void {
+  const params = { cta_placement: placement, offer_id: offerId };
   gtagEvent("business_inquiry_click", params);
   plausibleEvent("business_inquiry_click", params);
 }

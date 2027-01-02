@@ -1,9 +1,17 @@
 ﻿import { EpfCalculatorClient } from "@/components/calculators/clients/EpfCalculatorClient";
 import { calculatorMetadata } from "@/lib/calculator-metadata";
+import { compareEpfCeiling } from "@/lib/financial/regulatory/epf-change";
+import { SOURCES } from "@/lib/financial/regulatory/sources";
+import { formatInr } from "@/lib/format-inr";
 
 export const metadata = calculatorMetadata("epf");
 
 export default function EpfCalculatorPage() {
+  const wage = 30_000;
+  const example = {
+    wage,
+    change: compareEpfCeiling({ pfWageMonthly: wage, applyCeiling: true, membership: "existing" }),
+  };
   return (
     <>
       <EpfCalculatorClient />
@@ -68,6 +76,33 @@ export default function EpfCalculatorPage() {
           <p className="text-foreground-secondary">
             This is one of the largest sources of mismatch between a generic calculator&apos;s estimate
             and your actual payslip — always check your offer letter or HR portal for which PF rule applies.
+          </p>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
+            Tax Year 2026–27: the ceiling changed mid-year
+          </h2>
+          <p className="text-foreground-secondary">
+            For an existing member with a constant PF wage of {formatInr(example.wage)} a month on the
+            capped basis, employee PF is {formatInr(example.change.transition.aprilToAugustMonthly)} a
+            month from April to August, {formatInr(example.change.transition.september)} for September
+            (16/30 at the old ceiling and 14/30 at the new one) and{" "}
+            {formatInr(example.change.transition.octoberToMarchMonthly)} a month from October to March.
+            The April–March total is {formatInr(example.change.transition.taxYear)}, compared with{" "}
+            {formatInr(example.change.historical.taxYear)} had the ₹15,000 ceiling continued.
+          </p>
+          <p className="text-sm text-foreground-secondary">
+            Sources:{" "}
+            {[SOURCES.pfCeiling25000, SOURCES.pfCeiling15000, SOURCES.epfoFaq].map((source, i) => (
+              <span key={source.url}>
+                {i > 0 ? "; " : ""}
+                <a className="underline underline-offset-2" href={source.url} target="_blank" rel="noopener noreferrer">
+                  {source.label}
+                </a>
+              </span>
+            ))}
+            .
           </p>
         </section>
 

@@ -14,12 +14,12 @@ const faq: FaqItem[] = [
   {
     question: "Can I claim HRA exemption under the new tax regime?",
     answer:
-      "No. Section 10(13A) HRA exemption is only available under the old regime. Under the new regime, your HRA allowance is fully taxable regardless of rent paid.",
+      "No. HRA exemption (Schedule III of the Income-tax Act, 2025; earlier Section 10(13A)) is only available under the old regime. Under the new regime, your HRA allowance is fully taxable regardless of rent paid.",
   },
   {
     question: "Is Bangalore or Pune considered a metro for the HRA formula?",
     answer:
-      "No — only Mumbai, Delhi, Kolkata, and Chennai get the 50%-of-salary metro rate. Bangalore, Pune, Hyderabad, and Gurgaon fall under the 40% non-metro rate despite being major cities.",
+      "Yes, from Tax Year 2026–27. The 50%-of-salary limit applies to Mumbai, Delhi, Kolkata, Chennai, Hyderabad, Pune, Ahmedabad, and Bengaluru; other places, including Gurugram and Noida, get 40%. Up to FY 2025–26 only Mumbai, Delhi, Kolkata, and Chennai got 50%.",
   },
   {
     question: "Does SalaryExit verify HRA claims or file tax returns?",
@@ -41,8 +41,8 @@ export default function HraExemptionRulesExplainedPage() {
       urlPath={guideArticlePath(meta)}
       description={meta.description}
       faq={faq}
-      lastUpdated="20 July 2026"
-      lastUpdatedIso="2026-07-20"
+      lastUpdated="31 December 2026"
+      lastUpdatedIso="2026-12-31"
       guideCluster={{ hub: "tax", segment: "hra-exemption-rules-explained" }}
     >
       <HraExemptionRulesBody />

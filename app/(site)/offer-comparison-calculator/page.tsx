@@ -1,5 +1,6 @@
 ﻿import { OfferComparisonCalculatorClient } from "@/components/calculators/clients/OfferComparisonCalculatorClient";
 import { AffiliateCta } from "@/components/monetization/AffiliateCta";
+import { NextStepLinks } from "@/components/content/NextStepLinks";
 import { calculatorMetadata } from "@/lib/calculator-metadata";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
@@ -11,6 +12,15 @@ export default function OfferComparisonCalculatorPage() {
   return (
     <>
       <OfferComparisonCalculatorClient />
+      <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
+        <NextStepLinks
+          links={[
+            { href: ROUTES.reverseSalaryCalculator, label: "What CTC do you need for a target in-hand?" },
+            { href: ROUTES.salaryNegotiation, label: "Prepare a negotiation with those numbers" },
+            { href: ROUTES.salaryCityComparison, label: "Is the offer in a different city?" },
+          ]}
+        />
+      </div>
       <div className="mx-auto max-w-3xl space-y-10 px-4 py-10 sm:px-6">
         <section className="space-y-4">
           <h2 className="text-xl font-semibold text-foreground">

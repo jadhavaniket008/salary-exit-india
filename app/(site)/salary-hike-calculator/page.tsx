@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { SalaryHikeCalculatorClient } from "@/components/calculators/clients/SalaryHikeCalculatorClient";
 import { calculatorMetadata } from "@/lib/calculator-metadata";
 
@@ -23,7 +23,8 @@ export default function SalaryHikeCalculatorPage() {
             A percentage increase is not a take-home-pay forecast. CTC can include
             employer PF, gratuity, insurance and variable compensation; gross pay
             is different again from cash received after employee PF, professional
-            tax and income tax. None of those components is calculated here.
+            tax and income tax. The quick Hike % mode ignores all of these; choose
+            Real in-hand hike above for an estimate that includes them.
           </p>
         </section>
 
@@ -40,7 +41,7 @@ export default function SalaryHikeCalculatorPage() {
           </p>
           <p className="text-foreground-secondary">
             Those figures do <strong>not</strong> establish a monthly in-hand
-            increase. To estimate it, run the{" "}
+            increase. To estimate it, use the Real in-hand hike mode above, or run the{" "}
             <Link href="/ctc-to-in-hand-calculator" className="underline underline-offset-2">
               CTC-to-in-hand calculator
             </Link>{" "}
@@ -89,9 +90,8 @@ export default function SalaryHikeCalculatorPage() {
             <li>Compare estimated monthly in-hand using the same tax and payroll assumptions for both cases.</li>
           </ul>
           <p className="text-foreground-secondary">
-            Use the hike percentage here for an apples-to-apples arithmetic
-            comparison, then check actual take-home using the dedicated salary
-            calculator and your written salary breakup.
+            Use the hike percentage for an apples-to-apples arithmetic comparison,
+            then check the in-hand estimate against your written salary breakup.
           </p>
         </section>
       </div>

@@ -56,14 +56,11 @@ export function HowRentChangesSavingsBody() {
       <h2 id="hra-offset">When rent reduces your tax: the HRA effect under old regime</h2>
       <p>
         Under the old tax regime, if you pay rent and your employer includes HRA in your salary structure,
-        a portion of your HRA can be exempt from income tax under Section 10(13A). The exempt amount is the
-        minimum of: (a) actual HRA received, (b) rent paid minus 10% of Basic salary, and (c) 50% of
-        Basic for metro cities (40% for non-metro).
+        a portion of your HRA can be exempt from income tax (Schedule III of the Income-tax Act, 2025; earlier Section 10(13A)). The exempt amount is the minimum of: (a) actual HRA received, (b) rent paid minus 10% of Basic+DA, and (c) 50% of Basic+DA in Mumbai, Delhi, Kolkata, Chennai, Hyderabad, Pune, Ahmedabad or Bengaluru (40% elsewhere), from Tax Year 2026–27.
       </p>
       <p>
         This creates an interesting dynamic: higher rent can reduce your taxable income if you are in
-        the old regime. At ₹18 LPA gross with ₹20,000/month rent in a metro, HRA exemption can be
-        ₹1.2–₹1.8L/year — offsetting some of the rent&apos;s impact on your effective cash position.
+        the old regime. At ₹18 LPA gross with ₹20,000/month rent, HRA exemption can be about ₹1.6L a year (Basic at 45% of gross) — offsetting some of the rent&apos;s impact on your effective cash position.
         Under the new regime, no HRA exemption is available.
       </p>
       <p>

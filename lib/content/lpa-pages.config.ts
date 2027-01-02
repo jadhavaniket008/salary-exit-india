@@ -97,7 +97,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     angleParagraph:
       "At ₹3 LPA, Basic+DA (45% of gross = ₹11,250/month) sits below the ₹25,000 PF wage ceiling, so PF is computed on actual Basic+DA — ₹1,350/month rather than the ₹3,000 that applies at higher bands. Income tax is zero. This makes the gross-to-in-hand conversion particularly clean.",
     bandInsights: [
-      "Zero income tax: taxable income after ₹75,000 standard deduction = ₹2.25L — no slab liability, full 87A rebate.",
+      "Zero income tax: taxable income after ₹75,000 standard deduction = ₹2.25L — no slab liability, full Section 156 rebate (earlier 87A).",
       "PF deduction is ~₹1,350/month here (not the ₹3,000 cap), because Basic+DA is below the ₹25,000 PF wage ceiling.",
       "Many small employers at this salary band don't deduct PF at all — check your offer letter for PF applicability.",
       "In-hand at ₹3 LPA covers basic expenses in tier-2/3 cities; metros require shared accommodation or supplements.",
@@ -106,7 +106,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "What is the in-hand salary for 3 LPA in India (FY 2026-27)?",
         answer:
-          `Approximately ${monthlyNet(3)}/month under the new tax regime. No income tax (Section 87A rebate applies). Deductions: employee PF ~₹1,350/month and professional tax ~₹208/month. Actual take-home varies if your employer has a different Basic+DA split or exempts PF.`,
+          `Approximately ${monthlyNet(3)}/month under the new tax regime. No income tax (Section 156 rebate (earlier 87A) applies). Deductions: employee PF ~₹1,350/month and professional tax ~₹208/month. Actual take-home varies if your employer has a different Basic+DA split or exempts PF.`,
       },
       {
         question: "Is 3 LPA a good fresher salary in India?",
@@ -131,7 +131,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     angleParagraph:
       "At ₹4 LPA, Basic+DA at 45% is ₹15,000/month, below the current ₹25,000 ceiling. Employee PF remains ₹1,800/month on actual Basic+DA. Income tax is nil in this new-regime example.",
     bandInsights: [
-      "Zero income tax: taxable income = ₹3.25L after standard deduction — covered by Section 87A rebate.",
+      "Zero income tax: taxable income = ₹3.25L after standard deduction — covered by Section 156 rebate (earlier 87A).",
       "Employee PF is ₹1,800/month (12% of actual Basic+DA), while higher PF wages can now produce capped PF up to ₹3,000/month.",
       "Variable pay, joining bonus, and quarterly components are not modelled here — add them on top for total CTC view.",
       "Old regime also yields zero tax at ₹4 LPA — no advantage over new regime at this band.",
@@ -140,7 +140,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "4 LPA in-hand per month India — how much is it?",
         answer:
-          `~${monthlyNet(4)}/month under the new tax regime (FY 2026-27). Zero income tax (Section 87A rebate). Deductions: employee PF ₹1,800/month + professional tax ~₹208/month. Adjust for your state's PT and Basic+DA split using the calculator above.`,
+          `~${monthlyNet(4)}/month under the new tax regime (FY 2026-27). Zero income tax (Section 156 rebate (earlier 87A)). Deductions: employee PF ₹1,800/month + professional tax ~₹208/month. Adjust for your state's PT and Basic+DA split using the calculator above.`,
       },
       {
         question: "Will my in-hand at 4 LPA change if I switch to the old tax regime?",
@@ -161,9 +161,9 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     scenario: baseScenario(5),
     scenarioNotes: ["₹5 LPA = ₹5,00,000 gross per year. New tax regime baseline for FY 2026-27."],
     angleParagraph:
-      "₹5 LPA is a common offer for IT graduates after 1–2 years of experience and non-tech professionals in mid-tier roles. At this gross, Section 87A rebate eliminates income tax entirely — only PF and professional tax reduce take-home.",
+      "₹5 LPA is a common offer for IT graduates after 1–2 years of experience and non-tech professionals in mid-tier roles. At this gross, Section 156 rebate (earlier 87A) eliminates income tax entirely — only PF and professional tax reduce take-home.",
     bandInsights: [
-      "Zero income tax: taxable income = ₹4.25L after standard deduction — well within 87A coverage.",
+      "Zero income tax: taxable income = ₹4.25L after standard deduction — well within the Section 156 (earlier 87A) rebate.",
       "Both old and new tax regimes produce zero tax at ₹5 LPA — new regime wins on simplicity.",
       "NPS Tier 1 at this band: ₹50,000 under 80CCD(1B) is still reachable and builds compounding even if tax saving is minimal now.",
       `${monthlyNet(5)}/month gives reasonable financial independence in tier-2 cities; metros typically require shared accommodation.`,
@@ -172,7 +172,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "What is the in-hand salary for 5 LPA in India (FY 2026-27)?",
         answer:
-          `~${monthlyNet(5)}/month under the new tax regime. Income tax is zero (Section 87A rebate covers full liability at ₹5L gross). Deductions: employee PF ${monthlyPf(5)}/month + professional tax ~₹208/month.`,
+          `~${monthlyNet(5)}/month under the new tax regime. Income tax is zero (Section 156 rebate (earlier 87A) covers full liability at ₹5L gross). Deductions: employee PF ${monthlyPf(5)}/month + professional tax ~₹208/month.`,
       },
       {
         question: "Is old or new regime better at 5 LPA?",
@@ -195,7 +195,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     angleParagraph:
       "₹6 LPA is a transition band where many professionals start encountering structured HRA and flexi-pay components in their CTC. These components affect how much of the CTC headline translates to gross salary — and thus in-hand. Tax remains zero at this gross under the new regime.",
     bandInsights: [
-      "Zero income tax: taxable income = ₹5.25L after standard deduction — fully within 87A rebate coverage.",
+      "Zero income tax: taxable income = ₹5.25L after standard deduction — fully within the Section 156 (earlier 87A) rebate.",
       "HRA exemption in old regime is irrelevant here — new regime already produces zero tax, so HRA saves nothing additional.",
       "If your CTC packs in employer PF and gratuity on top of gross, your actual gross is lower than the headline — enter gross (not CTC) in the calculator.",
       `${monthlyNet(6)}/month supports independent living in most tier-2 Indian cities with modest savings.`,
@@ -204,12 +204,12 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "6 LPA in-hand per month — exact amount?",
         answer:
-          `~${monthlyNet(6)}/month under the new regime (FY 2026-27). Zero income tax (87A rebate). Deductions: PF ${monthlyPf(6)}/month + professional tax ~₹208/month. Use the calculator above to adjust for your state PT and Basic+DA split.`,
+          `~${monthlyNet(6)}/month under the new regime (FY 2026-27). Zero income tax (Section 156 rebate, earlier 87A). Deductions: PF ${monthlyPf(6)}/month + professional tax ~₹208/month. Use the calculator above to adjust for your state PT and Basic+DA split.`,
       },
       {
         question: "Is 6 LPA gross or CTC — and does it matter?",
         answer:
-          "It matters significantly. If 6 LPA is CTC (includes employer PF ₹21,600/year, gratuity ~₹28,846/year, and insurance), your gross salary is closer to ₹5.4–5.5L — meaning monthly in-hand drops by ₹4,000–5,000. Always ask for a salary breakup before accepting, not just the CTC headline.",
+          "It matters. If ₹6 LPA is CTC, it may include employer PF (about ₹32,400/year at 12% of an illustrative ₹22,500 monthly Basic+DA), a gratuity provision (about ₹13,000–₹14,400/year) and insurance. Your gross salary would then be closer to ₹5.4–5.5L and monthly in-hand roughly ₹4,000–5,000 lower. Always ask for a salary breakup before accepting, not just the CTC headline.",
       },
     ],
   },
@@ -227,7 +227,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     angleParagraph:
       "₹7 LPA is a common milestone for engineers with 2–3 years of experience or first-job offers at product companies. Income tax is still zero under the new regime — salary engineering (Basic splits, flexi-pay) only affects PF, not tax.",
     bandInsights: [
-      "Zero income tax: taxable income = ₹6.25L after standard deduction — covered by Section 87A (new regime).",
+      "Zero income tax: taxable income = ₹6.25L after standard deduction — covered by the Section 156 (earlier 87A) rebate (new regime).",
       "Old regime with max 80C + basic HRA yields near-zero tax too — new regime wins on paperwork simplicity.",
       "Variable pay at this band (common in sales, banking) changes annual CTC materially — model fixed monthly pay separately.",
       "Delhi, Haryana, and some states don't levy professional tax — adjust the PT field to ₹0 if you're in a zero-PT state.",
@@ -236,7 +236,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "What is 7 LPA in-hand per month in India?",
         answer:
-          `~${monthlyNet(7)}/month under the new tax regime (FY 2026-27). Income tax is zero (Section 87A rebate). Deductions: PF ${monthlyPf(7)}/month + professional tax ~₹208/month. Verify your employer has your regime declaration on file to avoid unnecessary TDS.`,
+          `~${monthlyNet(7)}/month under the new tax regime (FY 2026-27). Income tax is zero (Section 156 rebate (earlier 87A)). Deductions: PF ${monthlyPf(7)}/month + professional tax ~₹208/month. Verify your employer has your regime declaration on file to avoid unnecessary TDS.`,
       },
       {
         question: "New vs old regime at ₹7 LPA — which is better?",
@@ -274,13 +274,13 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     realityCheckParagraphs: [
       "Eight LPA is a realistic first-job or early-career number in many Indian cities and sectors. After PF and a state PT placeholder, the in-hand estimate above is what typically hits your bank account before any rent, food, transport, or other fixed expenses. The gap between this and what your recruiter quoted as CTC is not hidden fees — it is statutory and policy-driven deductions.",
       "In this ₹8 LPA illustration, Basic+DA is assumed to be 45% of gross, or ₹30,000/month. With the current ₹25,000 wage ceiling applied, employee PF in the table is 12% × ₹25,000 = ₹3,000/month. If your employer instead deducts employee PF on the full ₹30,000 Basic+DA without applying that cap, PF is ₹3,600/month — a different scenario that reduces in-hand by ₹600/month compared with the table. Verify the PF contribution basis on your actual payslip.",
-      "Income tax at ₹8 LPA gross under the new regime is effectively zero after the Section 87A rebate (FY 2026-27) — so TDS should be minimal or nil if your employer has set it up correctly. If you are seeing unexpected TDS at this level, check whether your employer has your regime declaration on file.",
+      "Income tax at ₹8 LPA gross under the new regime is effectively zero after the Section 156 rebate (earlier 87A) (FY 2026-27) — so TDS should be minimal or nil if your employer has set it up correctly. If you are seeing unexpected TDS at this level, check whether your employer has your regime declaration on file.",
     ],
     faq: [
       {
         question: "Why is there no income tax deduction at ₹8 LPA?",
         answer:
-          "At ₹8L gross under the new regime, the Section 87A rebate (up to ₹60,000 under FY 2026-27) covers the full income tax liability at this gross — effective tax is nil. Your TDS should be minimal or zero if your employer has your regime declaration on file.",
+          "At ₹8L gross under the new regime, the Section 156 rebate (earlier 87A) (up to ₹60,000 under FY 2026-27) covers the full income tax liability at this gross — effective tax is nil. Your TDS should be minimal or zero if your employer has your regime declaration on file.",
       },
       {
         question: "How can I increase my in-hand at ₹8 LPA?",
@@ -304,12 +304,12 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       keywords: ["9 LPA in hand", "9 lakh salary in hand", "9 LPA monthly salary India", "CTC 9 LPA take home"],
     },
     scenario: baseScenario(9),
-    scenarioNotes: ["₹9 LPA = ₹9,00,000 gross per year. New tax regime; taxable income after standard deduction = ₹8.25L — below 87A threshold."],
+    scenarioNotes: ["₹9 LPA = ₹9,00,000 gross per year. New tax regime; taxable income after standard deduction = ₹8.25L — below rebate threshold."],
     angleParagraph:
-      "₹9 LPA sits in the middle of a zero-tax band — income tax remains nil under both old and new regimes. Many professionals at this band start accumulating meaningful PF balance and question whether to make VPF contributions. The short answer: VPF reduces in-hand by exactly as much as you contribute but delivers 8%+ compounding in a tax-free instrument.",
+      "₹9 LPA sits in the middle of a zero-tax band — income tax remains nil under both old and new regimes in this salary-only example. Many professionals at this band start accumulating a meaningful PF balance and ask whether to add VPF. VPF reduces in-hand by exactly what you contribute and earns the EPF interest rate declared for each year, which is not guaranteed.",
     bandInsights: [
-      "Zero income tax: taxable income = ₹8.25L after standard deduction — fully covered by Section 87A rebate (new regime).",
-      "VPF at ₹9 LPA: if you can spare ₹5,000–8,000/month, VPF offers guaranteed 8.25% (FY 2023-24 rate) compounding tax-free.",
+      "Zero income tax: taxable income = ₹8.25L after standard deduction — fully covered by Section 156 rebate (earlier 87A) (new regime).",
+      "VPF at ₹9 LPA: money you can spare can go into VPF at the declared EPF rate. The rate changes from year to year, and tax relief on interest has limits, so check the current rules before committing large amounts.",
       "Switching employers? Check whether your PF balance will be transferred (UAN-linked) or withdrawn — premature withdrawal under 5 years is taxable.",
       `Metro vs non-metro: ${monthlyNet(9)}/month can support independent living in most cities — see the Salary Reality Check for a city-specific view.`,
     ],
@@ -317,7 +317,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "What is the in-hand salary for 9 LPA in India (FY 2026-27)?",
         answer:
-          `~${monthlyNet(9)}/month under the new tax regime. Zero income tax (Section 87A rebate covers full liability at ₹9L gross). Deductions: employee PF ${monthlyPf(9)}/month + professional tax ~₹208/month.`,
+          `~${monthlyNet(9)}/month under the new tax regime. Zero income tax (Section 156 rebate (earlier 87A) covers full liability at ₹9L gross). Deductions: employee PF ${monthlyPf(9)}/month + professional tax ~₹208/month.`,
       },
       {
         question: "Is 9 LPA a good salary in India in 2026?",
@@ -332,7 +332,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     seo: {
       title: `10 LPA In-Hand Salary: ${monthlyNet(10)}/month (FY 2026-27)`,
       description:
-        `${monthlyNet(10)}/month in-hand on ₹10 LPA gross — zero income tax (Section 87A rebate, FY 2026-27). Tune Basic+DA and state PT for your exact take-home.`,
+        `${monthlyNet(10)}/month in-hand on ₹10 LPA gross — zero income tax (Section 156 rebate (earlier 87A), FY 2026-27). Tune Basic+DA and state PT for your exact take-home.`,
       keywords: ["10 LPA in hand", "10 lakh salary take home", "CTC 10 LPA India", "10 LPA monthly net"],
     },
     scenario: baseScenario(10),
@@ -346,7 +346,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       "If your employer caps PF wage below Basic+DA, rerun numbers in the CTC→in-hand calculator with payslip PF.",
     ],
     realityCheckParagraphs: [
-      "Ten LPA is the most commonly searched salary band in India — it represents a first significant job milestone for many and a comparison anchor for early-career switches. The illustrated in-hand above assumes a clean new-regime setup with no itemized deductions. Under the Section 87A rebate structure for FY 2026-27, income tax at this gross is nil, so the deductions you see are PF and professional tax only.",
+      "Ten LPA is the most commonly searched salary band in India — it represents a first significant job milestone for many and a comparison anchor for early-career switches. The illustrated in-hand above assumes a clean new-regime setup with no itemized deductions. Under the Section 156 (earlier 87A) rebate structure for FY 2026-27, income tax at this gross is nil, so the deductions you see are PF and professional tax only.",
       "If your actual Basic+DA is higher than 45% of gross (the assumed split here), your PF deduction will be higher and your in-hand slightly lower. If your employer uses a PF wage cap, the deduction will be lower. Use the CTC-to-in-hand calculator and enter your payslip’s Basic+DA for a number that matches your specific situation rather than this band illustration.",
       "The question people at ₹10 LPA most often ask is not about tax — it is about rent. This page shows gross-to-in-hand mechanics only. For a realistic monthly budget picture (rent, commute, lifestyle spend, and what is left), use the Salary Reality Check with your actual city and rent figure.",
     ],
@@ -354,7 +354,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "Is ₹10 LPA still tax-free under the new regime for FY 2026-27?",
         answer:
-          "Yes — the Section 87A rebate (up to ₹60,000 under FY 2026-27 new regime) covers the full income tax at ₹10L gross. Effective income tax is nil, so the deductions you see here are PF and professional tax only. Confirm your employer has your regime choice recorded to avoid unnecessary TDS.",
+          "Yes — the Section 156 rebate (earlier 87A) (up to ₹60,000 under FY 2026-27 new regime) covers the full income tax at ₹10L gross. Effective income tax is nil, so the deductions you see here are PF and professional tax only. Confirm your employer has your regime choice recorded to avoid unnecessary TDS.",
       },
       {
         question: "How much of my ₹10 LPA in-hand should go toward rent?",
@@ -364,7 +364,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "How much does my employer contribute to EPF at ₹10 LPA?",
         answer:
-          "Employer PF matches your 12% employee contribution on Basic+DA. At a 45% Basic assumption on ₹10L gross, that is roughly ₹3,600–₹4,500/month going into your EPF account from the employer side. This amount is part of your CTC but not part of in-hand — it builds your retirement corpus and is accessible after employment ends, subject to withdrawal rules.",
+          "Employer PF is normally 12% of PF wages. At a 45% Basic assumption on ₹10L gross that is about ₹3,000/month if the employer applies the ₹25,000 wage ceiling, or ₹4,500/month on full Basic+DA, split between EPF and the pension scheme (EPS). If it sits inside your CTC it is not part of in-hand — it builds retirement savings, subject to withdrawal rules.",
       },
     ],
   },
@@ -378,11 +378,11 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       keywords: ["11 LPA in hand", "11 lakh salary in hand", "11 LPA monthly salary India", "CTC 11 LPA take home"],
     },
     scenario: baseScenario(11),
-    scenarioNotes: ["₹11 LPA = ₹11,00,000 gross per year. Taxable income after standard deduction = ₹10.25L — below the 87A threshold for full rebate."],
+    scenarioNotes: ["₹11 LPA = ₹11,00,000 gross per year. Taxable income after standard deduction = ₹10.25L — below the rebate threshold for full rebate."],
     angleParagraph:
       "₹11L gross is below the new-regime rebate limit in this resident, salary-only example. ₹12L gross also qualifies: the ₹12L threshold is taxable income after the standard deduction, not gross salary.",
     bandInsights: [
-      "Zero income tax: taxable income = ₹10.25L after standard deduction — still within 87A full coverage (new regime).",
+      "Zero income tax: taxable income = ₹10.25L after standard deduction — still within the Section 156 (earlier 87A) full rebate (new regime).",
       "The jump from ₹11 to ₹13 LPA triggers progressive tax — see the 13 LPA page for how this changes in-hand.",
       "Negotiating ₹11 vs ₹12 LPA? The in-hand difference is ~₹8,300/month with zero tax at both levels. Worth pushing for.",
       "If your employer's Basic+DA is set very high (60%+), your PF deduction rises — but tax remains zero at this gross.",
@@ -391,12 +391,12 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "What is the in-hand salary for 11 LPA (FY 2026-27)?",
         answer:
-          `~${monthlyNet(11)}/month under the new tax regime. Zero income tax — Section 87A rebate covers the full liability at ₹11L gross (taxable income = ₹10.25L after standard deduction). Deductions: employee PF ${monthlyPf(11)}/month + professional tax ~₹208/month.`,
+          `~${monthlyNet(11)}/month under the new tax regime. Zero income tax — Section 156 rebate (earlier 87A) covers the full liability at ₹11L gross (taxable income = ₹10.25L after standard deduction). Deductions: employee PF ${monthlyPf(11)}/month + professional tax ~₹208/month.`,
       },
       {
         question: "Why is ₹11 LPA considered a sweet spot for in-hand salary?",
         answer:
-          "At ₹11 LPA, you cross ₹85,000+/month in-hand while paying zero income tax — the Section 87A rebate still covers the full tax liability. Cross into ₹13+ LPA and progressive tax starts, reducing the per-rupee take-home. The ₹10–12 LPA range gives the best gross-to-net conversion of any salary band in India right now.",
+          "At ₹11 LPA, you cross ₹85,000+/month in-hand while paying zero income tax — the Section 156 rebate (earlier 87A) still covers the full tax liability. Cross into ₹13+ LPA and progressive tax starts, reducing the per-rupee take-home. The ₹10–12 LPA range gives the best gross-to-net conversion of any salary band in India right now.",
       },
     ],
   },
@@ -420,7 +420,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       "Two offers with the same gross but different Basic+DA splits can produce different PF and slightly different take-home.",
     ],
     realityCheckParagraphs: [
-      "Twelve LPA is where many professionals make their first significant job switch, often moving from services to product companies or from tier-2 cities to metros. The in-hand illustration above uses the new regime and a 45% Basic+DA assumption. At this gross level, income tax under the new regime is zero (Section 87A rebate covers the full liability for FY 2026-27), meaning all your deductions are PF and professional tax.",
+      "Twelve LPA is where many professionals make their first significant job switch, often moving from services to product companies or from tier-2 cities to metros. The in-hand illustration above uses the new regime and a 45% Basic+DA assumption. At this gross level, income tax under the new regime is zero (Section 156 rebate (earlier 87A) covers the full liability for FY 2026-27), meaning all your deductions are PF and professional tax.",
       `Compare the capped and uncapped PF policies explicitly. At ₹12L annual gross, 35% Basic means ₹35,000/month and ₹4,200 employee PF at 12% if uncapped; 50% Basic means ₹50,000/month and ₹6,000 employee PF if uncapped. Under the ₹25,000 contribution wage ceiling used by this page, the employee PF shown is ${monthlyPf(12)}/month in either case. Confirm your employer's contribution basis.`,
       "For this resident, salary-only ₹12 LPA gross illustration, the ₹75,000 standard deduction leaves ₹11.25 lakh taxable income under the new regime and eligible income tax is reduced to ₹0 by the rebate. The old regime cannot beat zero tax in this same example. Recalculate if your income includes other sources, special-rate income or materially different inputs before choosing a regime.",
     ],
@@ -453,13 +453,13 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     },
     scenario: baseScenario(13),
     scenarioNotes: [
-      "₹13 LPA = ₹13,00,000 gross per year. Taxable income after standard deduction = ₹12.25L — marginally above the 87A threshold.",
+      "₹13 LPA = ₹13,00,000 gross per year. Taxable income after standard deduction = ₹12.25L — marginally above the rebate threshold.",
     ],
     angleParagraph:
       "₹13 LPA is the first band where income tax enters the picture under the new regime, but marginal relief provisions limit the effective liability. The tax at this level is small relative to income — the bigger practical question is old vs new regime and whether your deductions (HRA, 80C) change the calculation.",
     bandInsights: [
-      "Tax kicks in: taxable income = ₹12.25L (above 87A threshold). Marginal relief may cap liability near ₹25,000–30,000 annually.",
-      "Old regime comparison becomes worthwhile at ₹13 LPA if you pay metro rent + claim 80C — run the tax regime calculator.",
+      "Tax starts: taxable income = ₹12.25L. Marginal relief limits tax to the ₹25,000 by which taxable income exceeds ₹12L, so the annual bill is ₹26,000 including cess.",
+      "With new-regime tax of only ₹26,000, the old regime needs about ₹6.9L of deductions beyond its ₹50,000 standard deduction to match it — possible only with unusually large claims.",
       "The step from ₹12 to ₹13 LPA does not give you ₹8,300/month more in-hand; income tax shaves some of that increment.",
       "Home loan eligibility steps up meaningfully here: lenders typically offer ₹52L–₹65L at this gross (4–5× annual salary).",
     ],
@@ -472,7 +472,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "Why is my in-hand lower at ₹13 LPA than expected after ₹12 LPA zero-tax?",
         answer:
-          "At ₹12 LPA, Section 87A rebate eliminated all tax. At ₹13 LPA, taxable income crosses ₹12L and income tax applies on the incremental amount — marginal relief limits the pain, but it does reduce the per-rupee take-home increment. This is why offers in the ₹12–15 LPA range need a proper tax model, not just a headline comparison.",
+          "At ₹12 LPA, Section 156 rebate (earlier 87A) eliminated all tax. At ₹13 LPA, taxable income crosses ₹12L and income tax applies on the incremental amount — marginal relief limits the pain, but it does reduce the per-rupee take-home increment. This is why offers in the ₹12–15 LPA range need a proper tax model, not just a headline comparison.",
       },
     ],
   },
@@ -492,8 +492,8 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     angleParagraph:
       "At ₹14 LPA, income tax is a growing line item but still moderate under the new regime. This band is where the old-vs-new regime choice starts to matter if you have significant rent or 80C commitments — the break-even point on deductions is worth modelling explicitly before your employer's regime declaration deadline.",
     bandInsights: [
-      "Taxable income = ₹13.25L — annual tax under new regime approx ₹1,05,000–₹1,12,000 (inc. cess); ~₹9,000/month TDS.",
-      "Old regime may win if: HRA deduction ≥ ₹15,000/month + 80C of ₹1.5L + NPS ₹50k. Otherwise new regime is simpler.",
+      "Taxable income = ₹13.25L — annual tax under the new regime is ₹81,900 including cess, about ₹6,825/month of TDS.",
+      "The old regime matches the new regime only when deductions beyond its ₹50,000 standard deduction (HRA exemption, Section 123 / earlier 80C, NPS, home-loan interest, professional tax) reach about ₹5.19L.",
       "Notice period buyout at ₹14 LPA: ~₹1,16,700/month gross. Use the exit calculator to model your exact notice period cost.",
       "Two ₹14 LPA offers with different fixed-to-variable ratios are not equivalent — model only fixed monthly pay for in-hand comparison.",
     ],
@@ -501,12 +501,12 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "What is 14 LPA in-hand per month in India (FY 2026-27)?",
         answer:
-          `~${monthlyNet(14)}/month under the new tax regime. Annual income tax approx ₹1,05,000–₹1,12,000 (including 4% cess) on ₹13.25L taxable income. Deductions per month: PF ${monthlyPf(14)} + professional tax ~₹208 + TDS ~₹9,000. Enter your actual Basic+DA and regime in the calculator for your exact payslip figure.`,
+          `~${monthlyNet(14)}/month under the new tax regime. Annual income tax is ₹81,900 (including 4% cess) on ₹13.25L taxable income. Deductions per month: PF ${monthlyPf(14)} + professional tax ~₹208 + TDS ~₹6,825. Enter your actual Basic+DA and regime in the calculator for your exact payslip figure.`,
       },
       {
         question: "Is ₹14 LPA in the old or new tax regime better?",
         answer:
-          "Depends on your deductions. Old regime wins if you can combine: HRA exemption (rent ₹15k+/month in metro), 80C investments of ₹1.5L, and NPS 80CCD(1B) of ₹50k. The combined deduction of ~₹2.75L+ can pull taxable income below ₹10.5L, where old-regime slabs become competitive. Use the tax regime calculator with your actual numbers.",
+          "It depends on your deductions. At ₹14L gross the old regime only matches the new regime once deductions beyond its ₹50,000 standard deduction reach about ₹5.19L. HRA exemption on rent, ₹1.5L under Section 123 (earlier 80C) and ₹50,000 of NPS may together fall short of that. Run the tax regime calculator with your actual numbers.",
       },
     ],
   },
@@ -531,7 +531,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     ],
     realityCheckParagraphs: [
       "At ₹15L annual gross, the ₹75,000 salary standard deduction leaves ₹14.25L taxable income in this FY 2026-27 new-regime illustration. The full rebate for eligible taxable income up to ₹12L no longer applies. The usual progressive slab calculation on the taxable income gives ₹93,750 income tax plus ₹3,750 cess, or ₹97,500/year. The table spreads this as ₹8,125/month of estimated TDS; it also deducts capped PF and a professional-tax placeholder. Marginal relief can apply close to ₹12L taxable income, but not at ₹14.25L in this example.",
-      "At ₹15L, the old-vs-new regime comparison deserves explicit attention. If you pay significant rent and can claim HRA exemption, or if you max out 80C investments (₹1.5L) and NPS contributions, the old regime may produce lower annual tax than the new regime despite its higher slab rates. The crossover depends on your exact deduction profile — run the tax regime calculator to see your specific numbers.",
+      "At ₹15L, the old-vs-new regime comparison deserves explicit attention. If you pay significant rent and can claim HRA exemption, and also max out 80C investments (₹1.5L) and NPS contributions, the old regime may produce lower annual tax than the new regime despite its higher slab rates. The crossover depends on your exact deduction profile — run the tax regime calculator to see your specific numbers.",
       "People at ₹15 LPA are often evaluating their first significant city upgrade — moving to a premium flat, adding a vehicle, or building savings for a home down payment. These goals require the full budget picture, not just in-hand. Add your actual rent and spend tier in the Salary Reality Check to see how much is actually left after living costs at this income level.",
     ],
     faq: [
@@ -543,7 +543,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "Is the old tax regime worth switching to at ₹15 LPA?",
         answer:
-          "Potentially yes — if you can claim HRA exemption (metro rent of ₹40k–₹60k/month), ₹1.5L under 80C, and ₹50k under NPS Section 80CCD(1B), your old-regime taxable income drops enough to reduce annual tax meaningfully. Run the tax regime calculator with your exact deductions to see the crossover point.",
+          "Only with large deductions. At ₹15L gross the old regime matches the new-regime tax of ₹97,500 once deductions beyond its ₹50,000 standard deduction reach about ₹5.44L (HRA exemption, ₹1.5L under Section 123 / earlier 80C, ₹50,000 NPS, home-loan interest). Run the tax regime calculator with your exact figures.",
       },
       {
         question: "How much does Basic+DA percentage change in-hand at ₹15 LPA?",
@@ -564,10 +564,10 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     scenario: baseScenario(16),
     scenarioNotes: ["₹16 LPA = ₹16,00,000 gross per year. Taxable income after standard deduction = ₹15.25L."],
     angleParagraph:
-      "At ₹16 LPA, income tax becomes a genuine monthly line item. This is the band where building a focused regime comparison — old vs new — delivers real value. If you pay ₹20,000+/month in rent and maximize 80C, the old regime may outperform despite higher marginal rates.",
+      "At ₹16 LPA, income tax becomes a clear monthly line item. The old regime wins only if deductions beyond its ₹50,000 standard deduction exceed about ₹5.69L, so compare both with your real rent and investment figures.",
     bandInsights: [
-      "Annual tax under new regime: approx ₹1,55,000–₹1,65,000 (incl. cess) on ₹15.25L taxable; ~₹13,000–₹14,000 TDS/month.",
-      "Old regime worth modelling if: HRA deduction ≥ ₹18k/month + 80C ₹1.5L + NPS ₹50k.",
+      "Annual tax under the new regime: ₹1,13,100 including cess on ₹15.25L taxable; about ₹9,425 TDS a month.",
+      "Break-even for the old regime: about ₹5.69L of deductions beyond the ₹50,000 standard deduction.",
       "ESOP or RSU grants at this level? Perquisite tax on exercise and sale can dwarf salary tax — see the income tax calculator for a fuller picture.",
       "₹1.21L/month in-hand supports EMIs, savings, and rent simultaneously in most cities — use the Salary Reality Check for a city-specific breakdown.",
     ],
@@ -575,12 +575,12 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "What is 16 LPA in-hand per month (FY 2026-27)?",
         answer:
-          `~${monthlyNet(16)}/month under the new tax regime. Annual tax approx ₹1,60,000 on ₹15.25L taxable income. Monthly: PF ${monthlyPf(16)} + PT ~₹208 + TDS ~₹13,300. Use the calculator above with your actual Basic+DA for a payslip-accurate number.`,
+          `~${monthlyNet(16)}/month under the new tax regime. Annual tax is ₹1,13,100 on ₹15.25L taxable income. Monthly: PF ${monthlyPf(16)} + PT ~₹208 + TDS ~₹9,425. Use the calculator above with your actual Basic+DA for a payslip-accurate number.`,
       },
       {
         question: "How much more is 16 LPA take-home compared to 15 LPA?",
         answer:
-          `~₹6,800/month more in-hand (${monthlyNet(16)} vs ${monthlyNet(15)}). The ₹1L extra gross is partially consumed by incremental income tax in the 20% slab — your effective take-home per additional rupee of gross is about 82 paise at this band (new regime).`,
+          `~₹7,000/month more in-hand (${monthlyNet(16)} vs ${monthlyNet(15)}). The extra ₹1L of gross falls in the 15% new-regime slab, so you keep about 84 paise of each extra rupee.`,
       },
     ],
   },
@@ -596,23 +596,23 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     scenario: baseScenario(17),
     scenarioNotes: ["₹17 LPA = ₹17,00,000 gross per year. Taxable income after standard deduction = ₹16.25L."],
     angleParagraph:
-      "₹17 LPA sits in the 20% new-regime slab — effective tax rate is rising but still far from the 30% bracket that begins at ₹15L taxable. This is a useful anchor for professionals comparing mid-senior offers or evaluating whether a ₹2–3L hike is worth switching employers.",
+      "₹17 LPA reaches the 20% new-regime slab (taxable income ₹16–20L). The 30% rate applies only to taxable income above ₹24L. This is a useful anchor for comparing mid-senior offers or deciding whether a ₹2–3L hike is worth switching for.",
     bandInsights: [
-      "Annual tax under new regime: approx ₹1,80,000–₹1,92,000 (incl. cess) on ₹16.25L taxable; ~₹15,000–₹16,000 TDS/month.",
-      "At ₹17L, a ₹2L raise (to ₹19L) increases gross by 11% but in-hand by only ~₹1L (post-tax increment shrinks).",
+      "Annual tax under the new regime: ₹1,30,000 including cess on ₹16.25L taxable; about ₹10,833 TDS a month.",
+      "At ₹17L, a ₹2L raise (to ₹19L) adds ₹41,600 of tax, so in-hand rises by about ₹1.58L a year (₹13,200 a month) in this model.",
       "Appraisal negotiation: ask for the raise in gross, not CTC. Employer PF and gratuity embedded in CTC inflate the headline without changing your take-home.",
-      "Gratuity eligibility starts at 5 years of service — at ₹17L, gratuity accrual is ~₹81,700/year; model exit timing.",
+      "Gratuity normally needs 5 years of continuous service (1 year for fixed-term employees). At ₹17L, with wages at 45–50% of gross, each year of service is worth roughly ₹37,000–₹41,000 (15/26 × monthly wages).",
     ],
     faq: [
       {
         question: "What is 17 LPA in-hand per month in India?",
         answer:
-          `~${monthlyNet(17)}/month under the new tax regime (FY 2026-27). Annual income tax approx ₹1,86,000 on ₹16.25L taxable income. Monthly deductions: PF ${monthlyPf(17)} + PT ~₹208 + TDS ~₹15,500.`,
+          `~${monthlyNet(17)}/month under the new tax regime (FY 2026-27). Annual income tax is ₹1,30,000 on ₹16.25L taxable income. Monthly deductions: PF ${monthlyPf(17)} + PT ~₹208 + TDS ~₹10,833.`,
       },
       {
         question: "Is there a big jump from ₹15 LPA to ₹17 LPA in take-home?",
         answer:
-          `The gross jump is ₹2L/year (13%), but in-hand increases by ~₹13,700/month (${monthlyNet(17)} vs ${monthlyNet(15)}). After tax absorption, each additional LPA at this band adds roughly ₹6,800–₹7,000/month to your take-home. Worth negotiating for, but manage expectations — a ₹2L raise is not ₹16,667/month extra in-hand.`,
+          `The gross jump is ₹2L/year (13%), and in-hand rises by about ₹14,000/month (${monthlyNet(17)} vs ${monthlyNet(15)}). Each extra lakh in this range adds roughly ₹7,000/month to take-home — a ₹2L raise is not ₹16,667/month extra in hand.`,
       },
     ],
   },
@@ -675,10 +675,10 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     scenario: baseScenario(19),
     scenarioNotes: ["₹19 LPA = ₹19,00,000 gross per year. Taxable income after standard deduction = ₹18.25L."],
     angleParagraph:
-      "₹19 LPA is a common appraisal destination from ₹16–18 LPA. At this gross, the 20% and 30% slabs overlap at the margin — understanding your effective tax rate (not marginal rate) matters more than worrying about the slab number.",
+      "₹19 LPA is a common appraisal destination from ₹16–18 LPA. Here the top rupees fall in the 20% new-regime slab (taxable ₹16–20L); your effective tax rate is far lower than that marginal rate.",
     bandInsights: [
-      "Annual tax under new regime at ₹19L: approx ₹2,25,000–₹2,40,000 (incl. cess); TDS spread ~₹19,000/month.",
-      "The effective tax rate at ₹19L is roughly 14–15% of gross — not 30%, which is only the marginal rate on income above ₹15L.",
+      "Annual tax under the new regime at ₹19L: ₹1,71,600 including cess; TDS of about ₹14,300 a month.",
+      "The effective tax rate at ₹19L is about 9% of gross. The marginal rate at this level is 20%, not 30%.",
       "Appraisal jump from ₹18 to ₹19 LPA: in-hand rises ~₹6,600/month after tax — a meaningful but not dramatic change.",
       "Salary negotiation anchor: if counter-offering at ₹19 vs ₹18 LPA, the monthly cash difference is ~₹6,600 — factor this into your decision-making.",
     ],
@@ -686,12 +686,12 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "What is 19 LPA in-hand per month (FY 2026-27)?",
         answer:
-          `~${monthlyNet(19)}/month under the new tax regime. Annual income tax approx ₹2,32,500 on ₹18.25L taxable income. Monthly: PF ${monthlyPf(19)} + PT ~₹208 + TDS ~₹19,375.`,
+          `~${monthlyNet(19)}/month under the new tax regime. Annual income tax is ₹1,71,600 on ₹18.25L taxable income. Monthly: PF ${monthlyPf(19)} + PT ~₹208 + TDS ~₹14,300.`,
       },
       {
         question: "How much more is 19 LPA take-home vs 18 LPA?",
         answer:
-          `~₹6,600/month more in-hand (${monthlyNet(19)} vs ${monthlyNet(18)}). The ₹1L gross increment is partially absorbed by the 30% marginal slab applying to income above ₹15L taxable. Your effective per-rupee take-home at this band is ~79 paise on each extra rupee of gross.`,
+          `~₹6,600/month more in-hand (${monthlyNet(19)} vs ${monthlyNet(18)}). The extra ₹1L of gross is taxed at the 20% slab rate plus cess, so you keep about 79 paise of each extra rupee.`,
       },
     ],
   },
@@ -710,7 +710,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       "At twenty LPA gross, small changes in PF wage definition or PT still shift monthly cash. Treat the PT line as a placeholder until you align it with your state’s typical annual deduction.",
     bandInsights: [
       "At ₹20L, interview numbers are often “CTC” — ask for fixed monthly, employer PF, gratuity eligibility, and variable timing.",
-      "Surcharge is not modeled in this engine; if you are close to surcharge thresholds, treat this as directional only.",
+      "Surcharge does not apply to salary-only income at this level; it starts above ₹50L of taxable income.",
       "Senior IC and lead roles at this band may include allowances; if they are taxable and in gross, you are aligned — if not, adjust gross.",
       "Offer evaluation: compare notice period, insurance, and leave encashment rules — not only gross.",
     ],
@@ -728,7 +728,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: 'Does an NPS contribution improve my ₹20 LPA in-hand under the new regime?',
         answer:
-          "Under the new regime, an employee's own NPS deposits generally do not qualify under Sections 80CCD(1) or 80CCD(1B). An eligible employer contribution can be deducted under Section 80CCD(2), up to 14% of salary as defined for that section in the new regime. This can reduce taxable income; the impact on monthly bank credit depends on whether the employer contribution is included inside your quoted CTC. The simplified salary engine on this page does not model employer NPS. Confirm the actual contribution and CTC breakup with HR.",
+          "Under the new regime, an employee's own NPS deposits generally do not qualify under the own-contribution NPS provisions of Section 124 (earlier 80CCD(1) and 80CCD(1B)). An eligible employer contribution can be deducted under Section 124 (earlier 80CCD(2)), up to 14% of salary as defined for that section in the new regime. This can reduce taxable income; the impact on monthly bank credit depends on whether the employer contribution is included inside your quoted CTC. The simplified salary engine on this page does not model employer NPS. Confirm the actual contribution and CTC breakup with HR.",
       },
       {
         question: "Do I need to pay advance tax at ₹20 LPA?",
@@ -743,29 +743,29 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     seo: {
       title: `25 LPA In-Hand Salary: ${monthlyNet(25)}/month (FY 2026-27)`,
       description:
-        `${monthlyNet(25)}/month in-hand on ₹25 LPA gross (new regime, FY 2026-27). Transparent PF and TDS breakdown. Surcharge not modeled — directional planning only.`,
+        `${monthlyNet(25)}/month in-hand on ₹25 LPA gross (new regime, FY 2026-27). Transparent PF and TDS breakdown. No surcharge at this gross — salary-only estimate.`,
       keywords: ["25 LPA in hand", "25 lakh CTC monthly in hand", "25 LPA net salary"],
     },
     scenario: baseScenario(25),
     scenarioNotes: ["₹25 LPA is interpreted as ₹25,00,000 gross per year."],
     angleParagraph:
-      "Twenty-five LPA is often a switching target in tech and finance roles. This page keeps assumptions explicit: new regime baseline, statutory-style PF ceiling behaviour in code, and no surcharge — so you are not surprised when a payslip looks different.",
+      "Twenty-five LPA is often a switching target in tech and finance roles. This page keeps assumptions explicit: new regime baseline, the PF wage ceiling as coded, and salary-only income, so no surcharge applies.",
     bandInsights: [
-      "₹25L is firmly in “verify surcharge and perquisites” territory for many taxpayers — this simplified model may understate tax vs Form 16.",
+      "At ₹25L, perquisites, stock or other income can make your Form 130 (earlier Form 16) differ from this salary-only estimate. Surcharge applies only if total taxable income exceeds ₹50L.",
       "International remote or global pay components may have different withholding — this page assumes standard India salary-style gross.",
       "If you optimize for in-hand, structure (Basic vs allowances) and PF wage matter as much as headline CTC.",
       "When comparing offers, use one consistent method for in-hand (e.g. CTC→in-hand calculator) for each employer before ranking.",
     ],
     realityCheckParagraphs: [
-      "Twenty-five LPA is senior-career territory for most Indian industries — product engineering, management consulting, financial services, and senior public sector roles. The in-hand illustrated above is a simplified model: it does not include surcharge (which may apply depending on total income including bonuses and other sources), perquisites, or employer-specific allowances. Treat it as a directional estimate.",
-      "At this band, regime choice (old vs new) is genuinely non-trivial and depends on your full deduction profile: home loan interest (Section 24, up to ₹2L), HRA, NPS contributions (Section 80CCD), and 80C. For some employees, the old regime's deduction menu can reduce taxable income substantially enough to outperform the new regime's lower slab rates. Do the comparison explicitly before the financial year.",
+      "Twenty-five LPA is senior-career territory in many industries — product engineering, consulting, financial services and senior public sector roles. The in-hand illustrated above is a simplified model: it does not include perquisites or employer-specific allowances, and surcharge would apply only if total taxable income crossed ₹50L. Treat it as a directional estimate.",
+      "At this band, the old-vs-new choice depends on your full deduction profile: home-loan interest (earlier Section 24(b), up to ₹2L for a self-occupied house), HRA exemption, NPS (Section 124, earlier 80CCD) and Section 123 (earlier 80C). The old regime needs about ₹8L of deductions beyond its standard deduction to match the new regime at ₹25L gross.",
       "Beyond in-hand, ₹25L employees are often building significant net worth through EPF, NPS, ESOP vesting, or real estate. The monthly in-hand from salary is one input to a fuller financial picture. Use this page to understand the tax and PF mechanics on the salary side, and consult a financial planner or CA for the investment and tax optimisation side.",
     ],
     faq: [
       {
         question: 'Does surcharge apply at ₹25 LPA gross?',
         answer:
-          "Surcharge applies when total taxable income exceeds ₹50L. Salary alone at ₹25L gross does not trigger surcharge — but if bonuses, RSU vesting, capital gains, or rental income push your total income above ₹50L in a financial year, the 10% surcharge tier activates. This page's engine does not model surcharge; validate with your Form 16.",
+          "Surcharge applies when total taxable income exceeds ₹50L. Salary alone at ₹25L gross does not trigger it, but bonuses, stock vesting, capital gains or rental income can. The salary calculators add the 10% tier with marginal relief on salary income; they do not model capital gains or other special-rate income.",
       },
       {
         question: 'Should I negotiate a lower Basic+DA at ₹25 LPA to increase in-hand?',
@@ -775,7 +775,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "What is my effective income tax rate at ₹25 LPA under the new regime?",
         answer:
-          "At ₹25L gross under the new regime with salary-only income, the effective tax rate is roughly 12–14% of gross — approximately ₹3L–₹3.5L in annual income tax. The marginal rate on income above ₹20L is 30%, but slabs below that are taxed at lower rates, pulling the effective rate down. No surcharge applies until total taxable income from all sources exceeds ₹50L.",
+          "At ₹25L gross with salary-only income, annual new-regime tax is ₹3,19,800 including cess, about 13% of gross. The marginal rate is 25% on taxable income from ₹20L to ₹24L and 30% above ₹24L. No surcharge applies until total taxable income exceeds ₹50L.",
       },
     ],
   },
@@ -785,24 +785,24 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     seo: {
       title: `30 LPA In-Hand Salary: ${monthlyNet(30)}/month (FY 2026-27)`,
       description:
-        `${monthlyNet(30)}/month in-hand on ₹30 LPA gross (new regime, FY 2026-27). Directional estimate — surcharge and perquisites out of scope. Validate with Form 16.`,
+        `${monthlyNet(30)}/month in-hand on ₹30 LPA gross (new regime, FY 2026-27). Salary-only estimate — perquisites and other income out of scope.`,
       keywords: ["30 LPA in hand", "30 lakh salary take home India", "30 LPA monthly net"],
     },
     scenario: baseScenario(30),
     scenarioNotes: [
       "₹30 LPA is interpreted as ₹30,00,000 gross per year.",
-      "Surcharge and high-income nuances are not modeled in the engine used here.",
+      "Surcharge applies only above ₹50L of taxable income, so it is not part of this salary-only example.",
     ],
     angleParagraph:
-      "At thirty LPA gross, real-world tax can include surcharge and perquisites that this simplified engine does not model. Use the output as a directional split of gross into PF, PT, TDS spread, and cash in-hand — then validate with a professional for filing.",
+      "At thirty LPA gross, real-world tax can also reflect perquisites and other income that this salary-only engine does not model. Use the output as a split of gross into PF, PT, TDS and cash in hand, then check it against your payroll records.",
     bandInsights: [
       "₹30L salary-only gross does not trigger surcharge: taxable income after the standard deduction is ₹29.25L. Surcharge starts above ₹50L total taxable income.",
       "RSU/ESOP and large bonuses can dominate effective tax rate — annualize carefully before comparing to “LPA”.",
       "Metro housing and schooling may dominate cash flow; use this in-hand as one input to a full budget, not the whole story.",
-      "For filing and advance tax, rely on Form 16, AIS, and a qualified professional — not long-tail LPA pages.",
+      "For filing and advance tax, rely on Form 130 (earlier Form 16), AIS, and a qualified professional — not long-tail LPA pages.",
     ],
     realityCheckParagraphs: [
-      "Thirty LPA is a level where salary structure complexity and tax nuance both increase significantly. This page gives you a simplified gross-to-in-hand illustration using standard slab-based calculation — but real-world tax at this income level may include surcharge, marginal relief (which prevents a sharp tax spike at the threshold), and perquisite taxation on employer-provided benefits. These are not in this engine.",
+      "Thirty LPA is a level where salary-structure complexity and tax nuance both increase. This page illustrates gross-to-in-hand using slab calculation on salary only; employer benefits taxed as perquisites are not included, and surcharge would apply only if total taxable income exceeded ₹50L.",
       "If your ₹30 LPA package includes RSU vesting, annual bonuses, or any non-cash components, your actual effective tax rate will differ from this illustration. RSU vesting is taxed as perquisite income at the fair market value on vesting date — a large vest in one financial year can push effective tax significantly higher than the slab rates alone suggest. This requires advance tax planning and direct engagement with your chartered accountant.",
       "At ₹30 LPA, the monthly in-hand from salary is one piece of a larger financial picture. Home loan EMIs, children’s education fees, family insurance premiums, and wealth-building investments all compete for the same cash. Use the in-hand estimate here as the starting point for monthly budgeting, not a conclusion.",
     ],
@@ -810,12 +810,12 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: 'Is surcharge already deducted from my payslip at ₹30 LPA?',
         answer:
-          'If your total taxable income from all sources exceeds ₹50L in a financial year, your employer should compute TDS including the 10% surcharge. However, employers sometimes reconcile this at year-end rather than monthly. Cross-check your Form 16 Part A and consult a CA to confirm correct TDS treatment — underpaid TDS can result in advance tax interest.',
+          "Salary of ₹30L alone does not attract surcharge. If total taxable income exceeds ₹50L, a 10% surcharge with marginal relief applies; check how your employer's TDS and your Form 130 (earlier Form 16) treat other income you have declared.",
       },
       {
         question: 'How far off is this estimate from my real ₹30 LPA payslip?',
         answer:
-          'If surcharge applies, your RSU vests are large, or your pay structure differs from a simple gross assumption, the actual annual tax can be ₹80k–₹1.5L higher than the illustrated TDS spread. Use this page for the shape of deductions and validate the absolute numbers with Form 16 and a tax professional.',
+          "If stock vests or other income are large, or your pay structure differs from a simple gross assumption, actual annual tax can be materially higher than the illustrated TDS. Use this page for the shape of deductions and verify the amounts with your Form 130 (earlier Form 16) or a tax professional.",
       },
       {
         question: "Should I hire a CA for ITR filing at ₹30 LPA?",
@@ -836,7 +836,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     scenario: baseScenario(35),
     scenarioNotes: [
       "₹35 LPA is interpreted as ₹35,00,000 gross per year.",
-      "Surcharge and high-income nuances are not modeled in the engine used here.",
+      "Surcharge applies only above ₹50L of taxable income, so it is not part of this salary-only example.",
     ],
     angleParagraph:
       "If ₹35 lakh is CTC, first remove employer PF, gratuity accrual and other employer costs to find gross pay. The breakdown here assumes ₹35 lakh gross, all paid as salary. Bonuses, benefits and a different employee PF deduction can change the result.",
@@ -844,7 +844,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       "No surcharge applies in this salary-only example: ₹35L gross less ₹75,000 standard deduction gives ₹34.25L taxable income. Surcharge starts above ₹50L total taxable income.",
       "RSU vesting, large annual bonuses, and joining pay can push effective tax rate further — annualise carefully before comparing to “LPA”.",
       "At this band, PF wage definition and structure (Basic vs allowances) can shift in-hand by several thousand rupees monthly — ask HR for a pay breakdown.",
-      "For advance tax planning and filing, rely on Form 16, AIS, and a CA — not long-tail LPA pages.",
+      "For advance tax planning and filing, rely on Form 130 (earlier Form 16), AIS, and a CA — not long-tail LPA pages.",
     ],
     realityCheckParagraphs: [
       "The annual-to-monthly conversion is ₹35,00,000 ÷ 12, or about ₹2,91,667 before deductions. The in-hand example is lower because it subtracts employee PF, professional tax and estimated income tax spread over 12 months. It is not a promise about the monthly bank credit from a ₹35L CTC offer.",
@@ -885,7 +885,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     seo: {
       title: `40 LPA In-Hand Salary: ${monthlyNet(40)}/month (FY 2026-27)`,
       description:
-        `40 LPA का मतलब: ~${monthlyNet(40)}/month in-hand (FY 2026-27, नई regime). 40 lakh gross to take-home — PF, TDS, PT breakdown. Directional estimate; surcharge not modeled.`,
+        `40 LPA का मतलब: ~${monthlyNet(40)}/month in-hand (FY 2026-27, नई regime). 40 lakh gross to take-home — PF, TDS, PT breakdown. No surcharge at this gross.`,
       keywords: ["40 LPA in hand", "40 lakh salary take home India", "40 LPA monthly net India", "40lpa meaning"],
     },
     scenario: baseScenario(40),
@@ -894,16 +894,16 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       "No surcharge at this gross (below ₹50L taxable income threshold) — tax is computed at slab rates only.",
     ],
     angleParagraph:
-      "Forty LPA is a senior IC or early-leadership milestone in Indian tech and financial services. Unlike lower bands, the tax deduction here is substantial — roughly ₹7.9L annually (pre-cess) — making regime choice and deduction optimization genuinely meaningful rather than academic.",
+      "Forty LPA is a senior individual-contributor or early-leadership milestone in Indian tech and financial services. Annual new-regime tax is about ₹7.9L including cess, so the regime choice and your deductions deserve a proper check.",
     bandInsights: [
       "Annual tax under new regime: ~₹7,87,800 (including 4% cess). Monthly TDS spread: ~₹65,650.",
-      "Old regime comparison matters at ₹40L: HRA + home loan interest + NPS can together reduce taxable income by ₹5–8L, potentially saving ₹1.5–2L in annual tax.",
+      "Old regime comparison at ₹40L: it matches the new regime only when deductions beyond the ₹50,000 standard deduction reach about ₹8L. With ₹9L of such deductions it saves about ₹31,200 a year.",
       "RSU vests and joining bonuses are taxed as perquisites or salary income — they spike the effective TDS in the vesting/receipt month. Many employees at this band see uneven monthly in-hand for this reason.",
       "At ₹40 LPA, the question shifts from 'how much tax?' to 'which deductions am I missing?' — engage a CA or a structured regime comparison before your April declaration.",
     ],
     realityCheckParagraphs: [
       `Forty LPA is where monthly cash flow stops being the only financial concern. The illustrated in-hand of ~${monthlyNet(40)}/month is substantial for individual spend, but at this income level wealth accumulation — EPF, ESOP vesting schedules, NPS, real estate equity — typically contributes more to net worth over a career than monthly surplus alone.`,
-      "For most employees at ₹40 LPA, the most impactful salary optimization is the annual regime declaration, not payroll mechanics. If you claim HRA (metro rent ≥ ₹50,000/month), home loan interest (₹2L deduction), and full 80C (₹1.5L), the old regime can save ₹1.5–2.5L annually compared to new regime at this gross. The tax regime calculator can model this — but use actual rent receipts and home loan statements, not estimates.",
+      "At ₹40 LPA the regime declaration matters more than payroll mechanics. The old regime needs about ₹8L of deductions beyond its standard deduction (HRA exemption, home-loan interest, Section 123 / earlier 80C, NPS) just to match the new regime. Model it with actual rent receipts and loan statements, not estimates.",
       `The PF deduction shown here (${monthlyPf(40)}/month) is the statutory minimum calculation on capped PF wage. Many employees at ₹40 LPA negotiate lower Basic+DA explicitly to minimize PF deduction, trading long-term corpus for short-term cash. Neither choice is wrong — but be clear about the trade-off before accepting a salary structure.`,
     ],
     faq: [
@@ -920,7 +920,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "Should I choose old or new regime at ₹40 LPA?",
         answer:
-          "At ₹40L, the regime choice is not trivial. If you claim metro HRA (₹40,000–₹60,000/month rent), home loan interest (₹2L deduction), and full 80C (₹1.5L), the old regime can save ₹1.5–2.5L annually. If you have few deductions, the new regime is simpler. Use the tax regime calculator with your actual deductions — don't default without checking.",
+          "It depends on your deductions. At ₹40L gross the old regime matches the new regime at about ₹8L of deductions beyond the ₹50,000 standard deduction; below that the new regime is cheaper, and at ₹9L the old regime saves about ₹31,200 a year. Use the tax regime calculator with your actual figures.",
       },
     ],
   },
@@ -948,7 +948,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     ],
     realityCheckParagraphs: [
       "The model starts at ₹3,75,000/month gross and subtracts ₹78,650 averaged income tax, ₹3,000 employee PF and about ₹208.33 professional tax. That leaves approximately ₹2,93,142/month. This is not a household budget or a promise about take-home from a ₹45 lakh CTC offer. Compare your own recurring expenses and any additional payroll deductions.",
-      "Check your actual Form 16, employer payroll breakup, eligible exemptions and deductions before comparing tax regimes. A qualified tax professional may help with complex income or equity compensation, but any fee and possible savings depend on your situation; this salary-only model cannot predict either.",
+      "Check your actual Form 16 (Form 130 from Tax Year 2026-27), employer payroll breakup, eligible exemptions and deductions before comparing tax regimes. A qualified tax professional may help with complex income or equity compensation, but any fee and possible savings depend on your situation; this salary-only model cannot predict either.",
     ],
     faq: [
       {
@@ -974,33 +974,33 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
     seo: {
       title: `50 LPA In-Hand Salary: ${monthlyNet(50)}/month (FY 2026-27)`,
       description:
-        `50 LPA का मतलब: ~${monthlyNet(50)}/month in-hand (FY 2026-27, नई regime, no surcharge at this gross). 50 lakh salary take-home breakdown — TDS, PF, PT. Validate with Form 16.`,
+        `50 LPA का मतलब: ~${monthlyNet(50)}/month in-hand (FY 2026-27, नई regime, no surcharge at this gross). 50 lakh salary take-home breakdown — TDS, PF, PT. Validate with Form 130 (earlier Form 16).`,
       keywords: ["50 LPA in hand", "50 lakh salary take home India", "50 LPA monthly net", "50lpa meaning"],
     },
     scenario: baseScenario(50),
     scenarioNotes: [
       "₹50 LPA = ₹50,00,000 gross per year. Taxable income after standard deduction = ₹49.25L.",
       "Taxable income is below the ₹50L surcharge threshold — no surcharge in this illustration.",
-      "If total income (salary + other sources) exceeds ₹50L, surcharge of 10% applies on tax — this model does not capture that scenario.",
+      "If total income (salary plus other sources) takes taxable income above ₹50L, a 10% surcharge applies with marginal relief. This page shows salary-only income.",
     ],
     angleParagraph:
-      `Fifty LPA is a senior leadership or deep-specialist level that places you in approximately the top 0.5–1% of salaried earners in India's formal economy. The illustrated in-hand of ~${monthlyNet(50)}/month is after new-regime tax of roughly ₹11L annually — old regime with significant deductions may materially change this picture.`,
+      `Fifty LPA is a senior leadership or deep-specialist level. The illustrated in-hand of ~${monthlyNet(50)}/month is after new-regime tax of roughly ₹11L a year; large old-regime deductions can change the comparison.`,
     bandInsights: [
       "Annual tax under new regime: ~₹10,99,800 (including 4% cess). Monthly TDS spread: ~₹91,650.",
-      "Surcharge boundary: taxable income of ₹49.25L sits just below the ₹50L surcharge trigger. Additional income can take total taxable income above ₹50L. The first surcharge tier is 10% of income tax, with marginal relief near the threshold; this engine does not model either surcharge or its marginal relief.",
+      "Surcharge boundary: taxable income of ₹49.25L is just below the ₹50L trigger. Additional income can take it above ₹50L, where a 10% surcharge applies, limited by marginal relief.",
       "At ₹50 LPA, the salary structure negotiation (Basic+DA split, allowances, NPS employer contribution) has meaningful tax consequences — unlike lower bands where structure mainly affects PF, not tax.",
-      "Old regime evaluation: home loan deductions, NPS (employer 80CCD and Section 80CCD(1B) both available under old regime), and HRA can reduce taxable income significantly. With ₹5–10L of legitimate deductions, old regime can save ₹2–3.5L vs new regime annually.",
+      "Old regime at ₹50L: it matches the new regime at about ₹8L of deductions beyond the ₹50,000 standard deduction. With ₹10L it saves about ₹62,400 a year; with ₹5L it costs about ₹93,600 more.",
     ],
     realityCheckParagraphs: [
       "Fifty LPA produces a monthly in-hand that comfortably covers high-cost metro living, premium housing, and substantial discretionary spending. The financial challenges at this level shift from cash flow to complexity: multiple income streams (salary, ESOP vests, capital gains, interest), advance tax obligations, and the surcharge boundary all require active management rather than passive payroll reliance.",
-      "The SalaryExit engine used here is simplified and directional at this income level. It does not model surcharge, perquisite valuation (car, ESOP), non-salary income, or employer NPS contributions. For a filing-accurate picture, use Form 16 and a CA. Use this page for understanding the shape of your salary deductions — PF, PT, and approximate TDS — not for ITR planning.",
+      "The SalaryExit estimate is simplified at this income level. It does not model perquisite valuation (car, stock), non-salary income or employer NPS contributions. For a filing-accurate picture, use your Form 130 (earlier Form 16) and a tax professional.",
       "At ₹50 LPA, the most impactful monthly cash flow lever is often not the salary structure but the advance tax schedule. Many employees at this gross underestimate their TDS (especially if year includes ESOP vests) and face a large Q4 recovery deduction. If you have RSUs vesting or interest income, project full-year income by February and adjust employer TDS or pay advance tax before March 15.",
     ],
     faq: [
       {
         question: "What is the in-hand salary for 50 LPA in India (FY 2026-27)?",
         answer:
-          `~${monthlyNet(50)}/month under the new tax regime, assuming salary-only income stays below the ₹50L surcharge threshold. Annual income tax ~₹10,99,800 (including cess). Deductions: PF ${monthlyPf(50)}/month + PT ~₹208/month. Validate against your Form 16 — this is a directional estimate.`,
+          `~${monthlyNet(50)}/month under the new tax regime, assuming salary-only income stays below the ₹50L surcharge threshold. Annual income tax ~₹10,99,800 (including cess). Deductions: PF ${monthlyPf(50)}/month + PT ~₹208/month. Validate against your Form 130 (earlier Form 16) — this is a directional estimate.`,
       },
       {
         question: "50 LPA ka matlab kya hota hai? In-hand salary kitni hoti hai?",
@@ -1015,7 +1015,7 @@ export const LPA_LANDING_PAGES: readonly LpaLandingPageConfig[] = [
       {
         question: "Old regime vs new regime at ₹50 LPA — which is better?",
         answer:
-          "This depends heavily on your actual deductions. If you claim HRA (metro rent ≥ ₹60,000/month), home loan interest (₹2L), full 80C (₹1.5L), and NPS 80CCD(1B) (₹50,000), your deductions can total ₹5–8L, potentially saving ₹2–3.5L annually vs the new regime. At ₹50L, this calculation is worth a fee-only planner session. Don't default to new regime without running the numbers.",
+          "It depends on your deductions. At ₹50L gross the old regime matches the new regime at about ₹8L of deductions beyond the ₹50,000 standard deduction. With ₹10L it saves about ₹62,400 a year; with ₹5L the new regime is about ₹93,600 cheaper. Run both with your real figures.",
       },
     ],
   },

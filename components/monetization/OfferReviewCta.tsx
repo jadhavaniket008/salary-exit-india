@@ -4,23 +4,39 @@ import { useEffect, useId, useRef } from "react";
 import { Card } from "@/components/ui";
 import { trackOfferReviewCta, trackOfferReviewSample } from "@/lib/analytics/client";
 import { CONSENT_UPDATED_EVENT } from "@/lib/consent";
-
 import { OFFER_REVIEW_CHECKOUT_URL, OFFER_REVIEW_PRICE_INR } from "@/lib/content/offer-review";
+import {
+  isOfferReviewCapacityOpen,
+  isOfferReviewCtaEnabled,
+  type OfferReviewCtaPlacement,
+} from "@/lib/monetization/offer-review";
 import { ROUTES } from "@/lib/routes";
 
 const visibleFraction = 0.5;
 
-export function OfferReviewCta() {
+type Props = {
+  /** Categorical placement for consent-gated analytics. Never include offer payloads. */
+  placement?: OfferReviewCtaPlacement;
+};
+
+/** Optional paid review card. Hidden unless the env switch is on; never reads calculator inputs. */
+export function OfferReviewCta({ placement = "offer_comparison_result" }: Props) {
+  if (!isOfferReviewCtaEnabled()) return null;
+  return <OfferReviewCard placement={placement} />;
+}
+
+function OfferReviewCard({ placement }: Required<Props>) {
   const card = useRef<HTMLElement>(null);
   const impressionSent = useRef(false);
   const headingId = useId();
+  const bookingOpen = isOfferReviewCapacityOpen();
 
   useEffect(() => {
     const element = card.current;
     if (!element || typeof IntersectionObserver !== "function") return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.intersectionRatio < visibleFraction || impressionSent.current) return;
-      impressionSent.current = trackOfferReviewCta("impression");
+      impressionSent.current = trackOfferReviewCta("impression", placement);
       if (impressionSent.current) observer.disconnect();
     }, { threshold: visibleFraction });
 
@@ -36,7 +52,7 @@ export function OfferReviewCta() {
       observer.disconnect();
       window.removeEventListener(CONSENT_UPDATED_EVENT, observeVisibility);
     };
-  }, []);
+  }, [placement]);
 
   return (
     <section ref={card} aria-labelledby={headingId}>
@@ -55,19 +71,25 @@ export function OfferReviewCta() {
             <strong className="text-base text-foreground">₹{OFFER_REVIEW_PRICE_INR}</strong> + applicable platform fee
             <span className="block">Written response within 48 hours</span>
           </p>
-          <a
-            href={OFFER_REVIEW_CHECKOUT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Get my offer reviewed on Topmate (opens in a new tab)"
-            onClick={() => trackOfferReviewCta("click")}
-            onAuxClick={(event) => {
-              if (event.button === 1) trackOfferReviewCta("click");
-            }}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent-solid px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-accent-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-          >
-            Get my offer reviewed
-          </a>
+          {bookingOpen ? (
+            <a
+              href={OFFER_REVIEW_CHECKOUT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Get my offer reviewed on Topmate (opens in a new tab)"
+              onClick={() => trackOfferReviewCta("click", placement)}
+              onAuxClick={(event) => {
+                if (event.button === 1) trackOfferReviewCta("click", placement);
+              }}
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent-solid px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-accent-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            >
+              Get my offer reviewed
+            </a>
+          ) : (
+            <p role="status" className="rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground-secondary">
+              New review slots are temporarily closed. The free calculator still works.
+            </p>
+          )}
           <a
             href={ROUTES.offerReviewSampleReport}
             target="_blank"

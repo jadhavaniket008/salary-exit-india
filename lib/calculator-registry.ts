@@ -73,7 +73,7 @@ export const CALCULATOR_REGISTRY: Record<CalculatorSlug, CalculatorDefinition> =
     seo: {
       title: "Compare old vs new income tax (India salaried)",
       description:
-        "Side-by-side estimated tax after standard deduction: old regime (80C/HRA you enter) vs new regime — see which leaves more cash after tax. Simplified 87A; surcharge not modeled; not for filing.",
+        "Side-by-side estimated tax after standard deduction: old regime (80C/HRA you enter) vs new regime — see which leaves more cash after tax. Includes the Section 156 rebate and surcharge; an estimate, not for filing.",
       keywords: [
         ...baseKeywords,
         "115BAC",
@@ -90,7 +90,7 @@ export const CALCULATOR_REGISTRY: Record<CalculatorSlug, CalculatorDefinition> =
     label: "HRA exemption",
     shortLabel: "HRA",
     seo: {
-      title: "HRA exemption calculator (Section 10(13A))",
+      title: "HRA exemption calculator (earlier Section 10(13A))",
       description:
         "Estimate HRA exemption using the three-part test (rent, salary %, actual HRA). Old-regime context; estimates only.",
       keywords: [...baseKeywords, "HRA exemption", "rent"],
@@ -168,12 +168,12 @@ export const CALCULATOR_REGISTRY: Record<CalculatorSlug, CalculatorDefinition> =
     label: "Salary hike",
     shortLabel: "Hike %",
     seo: {
-      title: "Salary hike percentage calculator",
+      title: "Salary Hike Calculator — Real In-Hand Hike",
       description:
-        "Compute absolute and percentage change between old and new annual CTC or gross figures.",
-      keywords: [...baseKeywords, "salary hike", "increment"],
+        "Find your hike percentage and what it means after tax, PF, variable pay, expenses and inflation. Compare appraisal vs job switch and how much to ask.",
+      keywords: [...baseKeywords, "salary hike calculator", "salary increment calculator", "appraisal calculator", "hike percentage calculator", "salary hike after tax"],
     },
-    related: ["offerComparison", "ctcToInHand", "salary"],
+    related: ["offerComparison", "ctcToInHand", "salary", "reverseSalary"],
   },
   epf: {
     slug: "epf",

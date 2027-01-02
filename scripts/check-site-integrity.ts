@@ -53,6 +53,10 @@ const FY_ALLOWLIST_SUBSTRINGS = [
   "FY 2025-26 income tax return due",
   "individuals. From FY 2024-25, the new regime is",
   "new tax regime (FY 2025-26 and FY 2026-27)",
+  // Calendar-year 2026 spans two financial years (Salary Wrapped).
+  "January–March",
+  // Last declared EPF interest rate (salary updates).
+  "latest declared rate is 8.25% for FY",
 ];
 
 let htmlFiles: string[];

@@ -66,7 +66,7 @@ The optional Topmate review uses `offer_review_cta_impression` when at least hal
 of the card enters the viewport, once per mounted card. Reset and a successful
 comparison mount a new card. Activating the checkout link emits
 `offer_review_cta_click`. Both require explicit analytics opt-in and send only
-`cta_placement=offer_comparison_result`. The checkout link carries no calculator
+`cta_placement` (`offer_comparison_result` or `salary_hike_result`). The checkout link carries no calculator
 data or campaign parameters. Count paid orders using Topmate seller records.
 
 The free fictional sample uses three separate explicit-opt-in intent events:
@@ -109,6 +109,7 @@ unload vendor scripts or disable their automatic pageview collection.
 | `embed_code_copy` | Clipboard write succeeds on business page | `resource_id` | Successful copy; embedded table remains untracked |
 | `sign_up` | Newsletter endpoint returns success | `method=newsletter` | Provider accepted request; not proof of a new unique subscriber |
 | `offer_compare_click` | Existing offer comparison CTA | `cta_placement` | Navigation intent; no custom `source` parameter |
+| `offer_review_cta_click` | Optional Topmate Job Offer Review CTA | `cta_placement` | Booking intent only; never `purchase` / monetary value / `generate_lead` |
 
 GA4 Admin → Custom definitions → Create custom dimension → **Event** scope:
 `calculator_slug`, `cta_placement`, `partner_name`, `affiliate_context`, `offer_id`,

@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import { Card, FormField, Input } from "@/components/ui";
 import { GratuityExemptBar } from "@/components/charts/GratuityExemptBar";
 import { ResultReveal } from "@/components/motion/ResultReveal";
+import { ResultNextSteps } from "@/components/content/ResultNextSteps";
+import { ROUTES } from "@/lib/routes";
 import {
   AssumptionsBlock,
   CalculatorPageLayout,
@@ -28,6 +30,7 @@ export function GratuityCalculatorClient() {
   const [monthly, setMonthly] = useState("");
   const [years, setYears] = useState("");
   const [covered, setCovered] = useState(true);
+  const [government, setGovernment] = useState(false);
 
   const [errors, setErrors] = useState<string[]>([]);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -42,7 +45,7 @@ export function GratuityCalculatorClient() {
   const assumptionBullets = useMemo(
     () => [
       `Formula: (${DEFAULT_GRATUITY_ASSUMPTIONS.gratuityDaysPerYear}/${DEFAULT_GRATUITY_ASSUMPTIONS.daysInMonthBasis}) × last drawn monthly salary × years of service.`,
-      `Tax-exempt slice for covered employers is capped at ₹${formatInr(DEFAULT_GRATUITY_ASSUMPTIONS.taxExemptCapCoveredEmployer)} in this model.`,
+      `Tax-exempt slice for covered employers is capped at ${formatInr(DEFAULT_GRATUITY_ASSUMPTIONS.taxExemptCapCoveredEmployer)} in this model.`,
       `Five years is the usual threshold; qualifying fixed-term employment, death and disablement have different rules.`,
       `Enter last-drawn statutory wages after verifying the 50% allowance add-back; this calculator does not derive the wage base.`,
     ],
@@ -53,6 +56,7 @@ export function GratuityCalculatorClient() {
     setMonthly("");
     setYears("");
     setCovered(true);
+    setGovernment(false);
     setErrors([]);
     setFieldErrors({});
     setResult(null);
@@ -101,6 +105,7 @@ export function GratuityCalculatorClient() {
       lastDrawnMonthlySalary: m.ok ? m.value : 0,
       yearsOfService: y.ok ? y.value : 0,
       coveredUnderGratuityAct: covered,
+      governmentEmployee: government,
     });
     setResult(out);
     setShowResult(true);
@@ -111,7 +116,7 @@ export function GratuityCalculatorClient() {
     <CalculatorPageLayout
       slug="gratuity"
       title="Gratuity calculator"
-      intro="Estimate gratuity using the common statutory-style formula and a rough split between taxable and exempt amounts for covered employers."
+      intro="Estimate gratuity using the common statutory-style formula and a rough split between taxable and exempt amounts."
     >
       <p className="text-sm text-foreground-secondary">
         Legal/tax treatment can differ — this is a <strong>planning estimate</strong> (see accuracy card).
@@ -146,11 +151,15 @@ export function GratuityCalculatorClient() {
             </legend>
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={covered} onChange={(e) => setCovered(e.target.checked)} />
-              Covered by statutory gratuity provisions (rough ₹20L exemption model)
+              Covered by statutory gratuity provisions (changes rounding and the exemption limit)
             </label>
             <p className="text-xs text-foreground-muted">
               Employer coverage and income-tax exemption are separate; this checkbox is only a modeling assumption.
             </p>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={government} onChange={(e) => setGovernment(e.target.checked)} />
+              Central or State Government employee (gratuity treated as fully exempt)
+            </label>
           </fieldset>
 
           <ValidationSummary messages={errors} />
@@ -170,7 +179,7 @@ export function GratuityCalculatorClient() {
             <CollapsibleBreakdown>
               <dl className="grid gap-3 text-sm sm:grid-cols-2">
                 <div>
-                  <dt className="text-foreground-muted">Exempt (rough, covered)</dt>
+                  <dt className="text-foreground-muted">Exempt (rough)</dt>
                   <dd className="font-medium tabular-nums">{formatInr(result.exemptGratuityEstimate)}</dd>
                 </div>
                 <div>
@@ -184,6 +193,7 @@ export function GratuityCalculatorClient() {
                 ))}
               </ul>
             </CollapsibleBreakdown>
+            <ResultNextSteps path={ROUTES.gratuityCalculator} className="mt-4" />
           </ResultReveal>
         )}
       </section>

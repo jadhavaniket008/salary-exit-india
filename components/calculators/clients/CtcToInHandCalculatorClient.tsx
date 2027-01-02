@@ -3,6 +3,8 @@
 import { useMemo, useRef, useState } from "react";
 import { InHandBreakdownBars } from "@/components/charts/InHandBreakdownBars";
 import { ResultReveal } from "@/components/motion/ResultReveal";
+import { ResultNextSteps } from "@/components/content/ResultNextSteps";
+import { ROUTES } from "@/lib/routes";
 import { Button, Card, FormField, Input } from "@/components/ui";
 import {
   AssumptionsBlock,
@@ -16,7 +18,10 @@ import {
   WorkedExample,
 } from "@/components/calculators";
 import { trackCalculatorStarted, trackCalculatorUse, trackInputModeSelected, trackLpa12ExampleCompleted } from "@/lib/analytics/client";
+import { trackEvent } from "@/lib/analytics/events";
 import type { SalaryExamplePrefill } from "@/lib/growth/lpa12-entry";
+import { CalculatorShare } from "@/components/sharing/CalculatorShare";
+import { ctcCards } from "@/lib/sharing/calculator-cards";
 import {
   computeCtcToInHand,
   CTC_WORKED_EXAMPLE_INPUT,
@@ -24,6 +29,9 @@ import {
 } from "@/lib/calculators/ctc-to-inhand";
 import { DEFAULT_TAX_SETTINGS } from "@/lib/config";
 import { DEFAULT_PROFESSIONAL_TAX_ANNUAL_ESTIMATE } from "@/lib/config/professional-tax";
+import type { ProfessionalTaxGender, ProfessionalTaxStateCode } from "@/lib/config/professional-tax";
+import type { ResidentAgeBand } from "@/lib/config/financial-year";
+import { AgeBandField, ProfessionalTaxStateFields } from "@/components/calculators/ProfessionalTaxStateFields";
 import { formatInr, formatInrPlain } from "@/lib/format-inr";
 import { sanitizeNumber } from "@/lib/validation/sanitize";
 import { assertNonNegative } from "@/lib/validation/validators";
@@ -44,6 +52,9 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
   const [gross, setGross] = useState(initialPrefill?.annualGross ?? "");
   const [regime, setRegime] = useState<"old" | "new">("new");
   const [pt, setPt] = useState(String(DEFAULT_PROFESSIONAL_TAX_ANNUAL_ESTIMATE));
+  const [ptState, setPtState] = useState<ProfessionalTaxStateCode>("MH");
+  const [ptGender, setPtGender] = useState<ProfessionalTaxGender>("unspecified");
+  const [ageBand, setAgeBand] = useState<ResidentAgeBand>("under60");
   const [basicDaAnnual, setBasicDaAnnual] = useState(initialPrefill?.annualBasicDa ?? "");
   const [pfAnnual, setPfAnnual] = useState("");
 
@@ -59,6 +70,10 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
   const hasTrackedStart = useRef(false);
   const hasTrackedExampleCompletion = useRef(false);
   const [showExampleHint, setShowExampleHint] = useState(Boolean(initialPrefill));
+  // Example figures (guide prefill or preset) stay labelled until any field is edited.
+  const [exampleInputs, setExampleInputs] = useState(Boolean(initialPrefill));
+  const [presetLoaded, setPresetLoaded] = useState(false);
+  const [resultIsExample, setResultIsExample] = useState(false);
   function markStarted() {
     if (hasTrackedStart.current) return;
     hasTrackedStart.current = true;
@@ -83,6 +98,8 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
 
   function reset() {
     setShowExampleHint(false);
+    setExampleInputs(false);
+    setPresetLoaded(false);
     setMode("ctc");
     setCtcAnnual("");
     setEmployerPfAnnual("");
@@ -91,6 +108,9 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
     setGross("");
     setRegime("new");
     setPt(String(DEFAULT_PROFESSIONAL_TAX_ANNUAL_ESTIMATE));
+    setPtState("MH");
+    setPtGender("unspecified");
+    setAgeBand("under60");
     setBasicDaAnnual("");
     setPfAnnual("");
     setCompareGross("");
@@ -104,6 +124,9 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
   }
 
   function applyPreset(kind: "12l-bda" | "18l-bda" | "12l-pf") {
+    setExampleInputs(true);
+    setPresetLoaded(true);
+    trackEvent("scenario_loaded", { tool: "ctc-to-in-hand", scenario_id: `preset-${kind}` });
     setMode("gross");
     setCompareGross("");
     setCompareResult(null);
@@ -114,6 +137,9 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
       setGross("1200000");
       setRegime("new");
       setPt(String(DEFAULT_PROFESSIONAL_TAX_ANNUAL_ESTIMATE));
+      setPtState("MH");
+      setPtGender("unspecified");
+      setAgeBand("under60");
       setBasicDaAnnual("600000");
       setPfAnnual("");
       return;
@@ -283,6 +309,7 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
       regime,
       metroCity: false,
       professionalTaxAnnual: ptVal.ok ? ptVal.value : 0,
+      ageBand,
       basicAndDaAnnual: b.ok && b.value !== undefined ? b.value : undefined,
       employeePfAnnual: p.ok && p.value !== undefined ? p.value : undefined,
     };
@@ -298,6 +325,7 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
           }
         : rawOut;
     setResult(out);
+    setResultIsExample(exampleInputs);
     setDerivedGross(nextDerivedGross);
     setShowResult(true);
     trackCalculatorUse("ctcToInHand");
@@ -334,7 +362,7 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
       intro="Enter your offer-letter CTC and we'll strip out employer PF, gratuity, and insurance to find your real gross before computing tax and in-hand — or switch to gross mode if you already know your taxable gross."
     >
       <p className="text-sm text-foreground-secondary">
-        Output is a <strong>modeled estimate</strong> from FY slabs + PF rules in code — not your employer's payroll
+        Output is a <strong>modeled estimate</strong> from FY slabs + PF rules in code — not your employer&apos;s payroll
         system. Ambiguous inputs are blocked with an explicit message (see accuracy card).
       </p>
 
@@ -366,7 +394,7 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
       />
 
       <Card className="space-y-6 p-6">
-        <form className="space-y-5" onSubmit={onSubmit} noValidate>
+        <form className="space-y-5" onSubmit={onSubmit} onChange={() => setExampleInputs(false)} noValidate>
           <fieldset className="space-y-2">
             <legend className="text-sm font-medium text-foreground">What do you know?</legend>
             <div role="radiogroup" aria-label="What do you know?" className="flex flex-wrap gap-2">
@@ -405,6 +433,11 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
                   ₹12L — payslip PF ₹72k
                 </Button>
               </div>
+              {presetLoaded && exampleInputs ? (
+                <p role="status" className="w-full text-sm text-foreground-secondary">
+                  Illustrative example figures loaded. Replace them with your own.
+                </p>
+              ) : null}
             </div>
           ) : null}
 
@@ -504,10 +537,19 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
             </div>
           </fieldset>
 
+          <AgeBandField value={ageBand} onChange={setAgeBand} />
+          <ProfessionalTaxStateFields
+            state={ptState}
+            gender={ptGender}
+            monthlySalary={Number.isFinite(Number(gross)) && String(gross).trim() !== "" ? Number(gross) / 12 : null}
+            onState={setPtState}
+            onGender={setPtGender}
+            onApplyAnnual={(annual) => setPt(String(annual))}
+          />
           <FormField
             label="Professional tax (annual, ₹)"
             id="pt"
-            hint="Replace the default with your state's realistic annual PT if known."
+            hint="Default is Maharashtra's top salaried slab. Use the state schedule or type your payslip amount."
             error={fieldErrors.pt}
           >
             <Input id="pt" inputMode="decimal" value={pt} onChange={(e) => setPt(e.target.value)} />
@@ -689,6 +731,17 @@ export function CtcToInHandCalculatorClient({ initialPrefill = null }: { initial
                 />
               </>
             ) : null}
+            <CalculatorShare
+              tool="ctc-to-in-hand"
+              path={ROUTES.ctcToInHandCalculator}
+              cards={ctcCards({
+                inHandMonthly: result.inHandMonthly,
+                annualGross: result.annualGrossSalary,
+                annualCtc: derivedGross?.annualCtc ?? null,
+                illustrative: resultIsExample,
+              })}
+            />
+            <ResultNextSteps path={ROUTES.ctcToInHandCalculator} className="mt-4" />
           </ResultReveal>
         )}
       </section>

@@ -16,6 +16,13 @@ export type TaxSlab = {
   marginalRate: number;
 };
 
+/**
+ * Resident individual age bands for old-regime slabs.
+ * Source: Income Tax Department tax-rates page, Tax Year 2026-27.
+ * New-regime slabs do not change with age. Non-residents use under-60 slabs.
+ */
+export type ResidentAgeBand = "under60" | "senior" | "superSenior";
+
 export type FinancialYearId = "FY2024_25" | "FY2025_26" | "FY2026_27";
 
 export type FinancialYearConfig = {
@@ -27,7 +34,12 @@ export type FinancialYearConfig = {
   standardDeductionNewRegime: number;
   /** Health and education cess on income tax */
   cessRate: number;
+  /** Old regime, resident individual below 60 (also used for non-residents). */
   oldRegimeSlabs: readonly TaxSlab[];
+  /** Old regime, resident aged 60 or more but below 80 at any time in the tax year. */
+  oldRegimeSeniorSlabs: readonly TaxSlab[];
+  /** Old regime, resident aged 80 or more at any time in the tax year. */
+  oldRegimeSuperSeniorSlabs: readonly TaxSlab[];
   newRegimeSlabs: readonly TaxSlab[];
   /** Section 87A: max rebate for old regime when taxable income <= threshold */
   rebate87AOldRegimeMax: number;
@@ -51,6 +63,17 @@ export const FY2024_25: FinancialYearConfig = {
   oldRegimeSlabs: [
     { upperInclusive: 250_000, marginalRate: 0 },
     { upperInclusive: 500_000, marginalRate: 0.05 },
+    { upperInclusive: 1_000_000, marginalRate: 0.2 },
+    { upperInclusive: Number.POSITIVE_INFINITY, marginalRate: 0.3 },
+  ],
+  oldRegimeSeniorSlabs: [
+    { upperInclusive: 300_000, marginalRate: 0 },
+    { upperInclusive: 500_000, marginalRate: 0.05 },
+    { upperInclusive: 1_000_000, marginalRate: 0.2 },
+    { upperInclusive: Number.POSITIVE_INFINITY, marginalRate: 0.3 },
+  ],
+  oldRegimeSuperSeniorSlabs: [
+    { upperInclusive: 500_000, marginalRate: 0 },
     { upperInclusive: 1_000_000, marginalRate: 0.2 },
     { upperInclusive: Number.POSITIVE_INFINITY, marginalRate: 0.3 },
   ],
@@ -78,6 +101,8 @@ export const FY2025_26: FinancialYearConfig = {
   standardDeductionNewRegime: 75_000,
   cessRate: 0.04,
   oldRegimeSlabs: [...FY2024_25.oldRegimeSlabs],
+  oldRegimeSeniorSlabs: [...FY2024_25.oldRegimeSeniorSlabs],
+  oldRegimeSuperSeniorSlabs: [...FY2024_25.oldRegimeSuperSeniorSlabs],
   newRegimeSlabs: [
     { upperInclusive: 400_000, marginalRate: 0 },
     { upperInclusive: 800_000, marginalRate: 0.05 },
@@ -109,3 +134,12 @@ export const FY2026_27: FinancialYearConfig = {
 
 /** Default FY used by all calculators and tax estimates. */
 export const DEFAULT_FINANCIAL_YEAR: FinancialYearConfig = FY2026_27;
+
+export function oldRegimeSlabsForAge(
+  fy: FinancialYearConfig,
+  ageBand: ResidentAgeBand = "under60"
+): readonly TaxSlab[] {
+  if (ageBand === "senior") return fy.oldRegimeSeniorSlabs;
+  if (ageBand === "superSenior") return fy.oldRegimeSuperSeniorSlabs;
+  return fy.oldRegimeSlabs;
+}

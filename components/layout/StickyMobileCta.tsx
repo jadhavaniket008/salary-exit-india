@@ -6,10 +6,14 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ROUTES } from "@/lib/routes";
 import { CALCULATOR_REGISTRY } from "@/lib/calculator-registry";
+import { TOOL_REGISTRY } from "@/lib/tools/registry";
 
-const CALCULATOR_PATHS = new Set(
-  Object.values(CALCULATOR_REGISTRY).map((c) => c.path)
-);
+const CALCULATOR_PATHS = new Set<string>([
+  ...[...Object.values(CALCULATOR_REGISTRY), ...Object.values(TOOL_REGISTRY)].map((c) => c.path),
+  // Nothing may cover the pay or download buttons.
+  ROUTES.checkout,
+  ROUTES.checkoutOrder,
+]);
 
 /**
  * Lightweight sticky CTA on small screens after scroll — calculators hub.
@@ -24,10 +28,7 @@ export function StickyMobileCta() {
   const onCalculatorPage = CALCULATOR_PATHS.has(pathname);
 
   useEffect(() => {
-    if (onCalculatorPage) {
-      setVisible(false);
-      return;
-    }
+    if (onCalculatorPage) return;
     const onScroll = () => {
       setVisible(window.scrollY > 320 && window.innerWidth < 768);
     };

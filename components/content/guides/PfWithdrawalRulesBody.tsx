@@ -78,8 +78,7 @@ export function PfWithdrawalRulesBody() {
           <strong>₹50,000 or more</strong>. Without PAN, TDS is deducted at the maximum marginal rate.
         </li>
         <li>
-          <strong>No TDS</strong> if the amount is below ₹50,000, if you submit Form 15G/15H (declaring no
-          taxable income, where eligible), or if the exit was for reasons beyond your control — such as
+          <strong>No TDS</strong> if the amount is below ₹50,000, if you submit Form 121 (which replaced Forms 15G/15H from 1 April 2026; only where your estimated tax for the year is nil), or if the exit was for reasons beyond your control — such as
           ill health, discontinuation of the employer&apos;s business, or other causes specified by EPFO —
           rather than a voluntary resignation.
         </li>

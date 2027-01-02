@@ -7,6 +7,7 @@ import { GUIDE_ARTICLES, guideArticlePath } from "@/lib/content/guides-registry"
 import { ROUTES } from "@/lib/routes";
 import { getSiteOrigin } from "@/lib/seo/site-origin";
 import { SITE_CONTENT_LAST_UPDATED_ISO } from "@/lib/config/site-freshness";
+import { TOOL_REGISTRY, TOOLS_REVIEWED_ISO } from "@/lib/tools/registry";
 
 function url(path: string): string {
   const base = getSiteOrigin().origin.replace(/\/$/, "");
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ROUTES.contact,
     ROUTES.privacyPolicy,
     ROUTES.terms,
+    ROUTES.refundPolicy,
     ROUTES.disclaimer,
     ROUTES.salaryGuides,
     ROUTES.taxGuides,
@@ -42,7 +44,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...GUIDE_ARTICLES.map((a) => guideArticlePath(a)),
   ];
 
-  const unique = Array.from(new Set(staticPaths));
+  const toolsReviewed = new Date(`${TOOLS_REVIEWED_ISO}T00:00:00.000Z`);
+  const toolPaths = new Set<string>(
+    Object.values(TOOL_REGISTRY)
+      .filter((tool) => tool.indexable)
+      .map((tool) => tool.path)
+  );
+
+  const unique = Array.from(new Set([...staticPaths, ...toolPaths]));
 
   // Only these pages received substantive editorial changes on this date.
   const updatedPaths = new Set<string>([
@@ -62,7 +71,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return unique.map((path) => ({
     url: url(path),
-    lastModified: guideUpdatePaths.has(path) ? guideUpdate : updatedPaths.has(path) ? editorialUpdate : lastModified,
+    lastModified: toolPaths.has(path)
+      ? toolsReviewed
+      : guideUpdatePaths.has(path) ? guideUpdate : updatedPaths.has(path) ? editorialUpdate : lastModified,
     changeFrequency: "weekly",
     priority: path === ROUTES.home ? 1 : 0.7,
   }));

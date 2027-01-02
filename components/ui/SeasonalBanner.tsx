@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 type BannerConfig = {
   label: string;
@@ -55,27 +55,39 @@ function getSeasonalBanner(): BannerConfig | null {
   return null;
 }
 
+function subscribeBannerDismiss(onStoreChange: () => void): () => void {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener("salaryexit-banner-dismissed", onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener("salaryexit-banner-dismissed", onStoreChange);
+  };
+}
+
 export function SeasonalBanner() {
   const banner = getSeasonalBanner();
-  const [dismissed, setDismissed] = useState(false);
-
-  useEffect(() => {
-    if (!banner) return;
-    try {
-      if (localStorage.getItem(bannerDismissKey(banner)) === "1") {
-        setDismissed(true);
+  const storedDismissed = useSyncExternalStore(
+    subscribeBannerDismiss,
+    () => {
+      if (!banner) return false;
+      try {
+        return localStorage.getItem(bannerDismissKey(banner)) === "1";
+      } catch {
+        return false;
       }
-    } catch {
-      // localStorage unavailable (private browsing etc.) — just don't persist dismissal.
-    }
-  }, [banner]);
+    },
+    () => false
+  );
+  const [dismissedThisView, setDismissedThisView] = useState(false);
+  const dismissed = storedDismissed || dismissedThisView;
 
   if (!banner || dismissed) return null;
 
   function handleDismiss() {
-    setDismissed(true);
+    setDismissedThisView(true);
     try {
       if (banner) localStorage.setItem(bannerDismissKey(banner), "1");
+      window.dispatchEvent(new Event("salaryexit-banner-dismissed"));
     } catch {
       // ignore — dismissal still applies for this page view.
     }

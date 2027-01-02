@@ -77,3 +77,12 @@ graphify-out/graph.html
 *.xls
 /*.png
 !public/**/*.png
+# browser tests
+/test-results/
+/playwright-report/
+/e2e/payments-runtime.json
+
+# PDF and OCR runtime files copied from node_modules (scripts/copy-document-assets.mjs)
+/public/pdfjs/
+/public/ocr/
+

@@ -67,9 +67,20 @@ const nextConfig: NextConfig = {
           slug === "hike" ? "/salary-hike-calculator" : "/offer-comparison-calculator",
         permanent: false,
       })),
+      ...["offer", "compare", "review", "hike"].map((slug) => ({
+        source: `/${slug}((?:%EF%BF%BD|%20|%C2%A0|%0A|%0D|[.,!]){1,5})`,
+        destination: slug === "review" ? "/reports/job-offer-review-sample" :
+          slug === "hike" ? "/salary-hike-calculator" : "/offer-comparison-calculator",
+        permanent: false,
+      })),
       ...legacyLandingRedirects(),
       ...apexToWwwProduction(),
     ];
+  },
+  async rewrites() {
+    const key = process.env.INDEXNOW_KEY?.trim();
+    if (!key || !/^[A-Za-z0-9_-]+$/.test(key)) return [];
+    return [{ source: `/${key}.txt`, destination: "/api/indexnow-key" }];
   },
 };
 
