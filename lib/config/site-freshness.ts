@@ -38,4 +38,4 @@ export const TAX_RULESET_SOURCE_LABEL =
 /**
  * Longer reassurance line for methodology / trust components.
  */
-export const CALCULATIONS_POLICY_SYNC_LINE = `Calculator tax math was last aligned to ${TAX_RULESET_SOURCE_LABEL}. New-regime rebate / marginal relief is modeled; surcharge is not — validate Form 16 and CBDT circulars for filing.`;
+export const CALCULATIONS_POLICY_SYNC_LINE = `Calculator tax math was last aligned to ${TAX_RULESET_SOURCE_LABEL}. Rebate marginal relief and surcharge above ₹50 lakh are modeled; capital gains and other special-rate income are not — validate Form 16 and CBDT circulars for filing.`;

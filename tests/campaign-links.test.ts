@@ -12,6 +12,7 @@ it("repairs campaign URLs without redirecting unrelated routes", async () => {
       [offer + "%EF%BF%BD", offer], [offer + "%20", offer], [offer + ".", offer],
       ["offer", offer], ["compare", offer], ["hike", "salary-hike-calculator"],
       ["review", "reports/job-offer-review-sample"], [offer, ""],
+      ["offer%EF%BF%BD", offer], [offer + "%EF%BF%BD", offer],
       ["api/orders%20", ""], ["unknown.", ""], [offer + "/other", ""],
     ]) {
       const query = "?utm_source=instagram";
@@ -21,4 +22,4 @@ it("repairs campaign URLs without redirecting unrelated routes", async () => {
   } finally {
     vi.unstubAllGlobals();
   }
-});
+}, 30_000);

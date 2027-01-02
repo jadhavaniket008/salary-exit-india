@@ -51,3 +51,18 @@ describe("computeGratuity", () => {
     expect(out.taxableGratuityEstimate).toBeCloseTo(Math.max(0, expected - out.exemptGratuityEstimate), 5);
   });
 });
+
+describe("gratuity part-years and non-covered employers", () => {
+  const base = { lastDrawnMonthlySalary: 26_000, coveredUnderGratuityAct: true };
+
+  it("counts a part-year only when it exceeds six months", () => {
+    expect(computeGratuity({ ...base, yearsOfService: 7.5 }).gratuityAmount).toBeCloseTo(105_000, 5);
+    expect(computeGratuity({ ...base, yearsOfService: 7.6 }).gratuityAmount).toBeCloseTo(120_000, 5);
+  });
+
+  it("exempts half a month per completed year outside the Act", () => {
+    const out = computeGratuity({ ...base, yearsOfService: 10.8, coveredUnderGratuityAct: false });
+    expect(out.exemptGratuityEstimate).toBeCloseTo(130_000, 5);
+    expect(out.taxableGratuityEstimate).toBeCloseTo(out.gratuityAmount - 130_000, 5);
+  });
+});

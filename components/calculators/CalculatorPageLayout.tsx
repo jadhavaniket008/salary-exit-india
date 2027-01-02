@@ -12,6 +12,9 @@ import { CalculatorAccuracyCard } from "@/components/trust/CalculatorAccuracyCar
 import { CalculatorEstimateCaveats } from "@/components/trust/CalculatorEstimateCaveats";
 import { CalculatorEditorial } from "@/components/calculators/CalculatorEditorial";
 import { JsonLd } from "@/components/content/JsonLd";
+import { CalculatorInteraction } from "@/components/sharing/CalculatorInteraction";
+import { SharedVisitTracker } from "@/components/sharing/SharedVisitTracker";
+import { PartnerPlacement } from "@/components/business/PartnerPlacement";
 import { webApplicationJsonLd, breadcrumbJsonLd } from "@/lib/seo/structured-data";
 import { MethodologyLink } from "@/components/trust/MethodologyLink";
 import {
@@ -38,6 +41,7 @@ export function CalculatorPageLayout({
 
   return (
     <div className="flex flex-1 flex-col">
+      <SharedVisitTracker tool={slug} />
       <JsonLd data={webApplicationJsonLd({ name: title, description: intro, urlPath })} />
       <JsonLd
         data={breadcrumbJsonLd([
@@ -72,7 +76,7 @@ export function CalculatorPageLayout({
           <EzoicAdSlot id={101} />
 
           {/* THE FORM — above all disclaimers */}
-          {children}
+          <CalculatorInteraction slug={slug}>{children}</CalculatorInteraction>
 
           {/* Ad slot after result */}
           <AdSlot position="below-result" label="Advertisement" />
@@ -86,6 +90,7 @@ export function CalculatorPageLayout({
               <CalculatorEstimateCaveats slug={slug} />
               <CalculatorEditorial slug={slug} />
               <CalculatorEducationLinks slug={slug} />
+              <PartnerPlacement placement={slug} />
               <RelatedCalculators currentSlug={slug} />
               <ReportCalculationErrorLink toolName={title} />
               <DisclaimerBlock />

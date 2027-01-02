@@ -61,7 +61,7 @@ export const CALCULATOR_TRUST: Record<CalculatorSlug, CalculatorTrustProfile> = 
     ],
     assumptions: [
       "Single salary head; limited old-regime deductions vs a dedicated HRA flow.",
-      "No surcharge (₹50L+ taxable) or perquisite valuation; Section 156 / earlier-87A marginal relief is modeled.",
+      "Surcharge above ₹50 lakh taxable income and Section 156 marginal relief are included; perquisite valuation is not.",
     ],
     realWorldFactors: [
       "Bonuses, arrears, FBP, and one-off pay.",
@@ -99,7 +99,7 @@ export const CALCULATOR_TRUST: Record<CalculatorSlug, CalculatorTrustProfile> = 
     caveatsBullets: [
       "Variable pay and joining bonuses not in gross.",
       "Employer-specific PF wage and state PT.",
-      "High income: surcharge not modeled.",
+      "High income: capital gains and other special-rate income are not modeled.",
     ],
   },
   taxRegime: {
@@ -115,7 +115,7 @@ export const CALCULATOR_TRUST: Record<CalculatorSlug, CalculatorTrustProfile> = 
       "Old-regime 80C/HRA as annual numbers you type — not full schedule.",
     ],
     assumptions: [
-      "No surcharge, AMT, or capital gains.",
+      "No AMT, capital gains or other special-rate income.",
       "Single salary source; no loss set-off.",
     ],
     realWorldFactors: [
@@ -269,20 +269,21 @@ export const CALCULATOR_TRUST: Record<CalculatorSlug, CalculatorTrustProfile> = 
     ],
   },
   salaryHike: {
-    confidence: "high",
+    confidence: "medium",
     headline:
-      "Percentage and absolute change between two annual figures — pure arithmetic.",
+      "Hike percentage is arithmetic; in-hand, first-year and required-hike figures are estimates.",
     direct: [
       "New − old, and (new − old) ÷ old when old is greater than zero.",
     ],
     estimated: [
-      "None — but interpretation of “CTC” vs “fixed” is on you.",
+      "Monthly take-home, tax, PF, variable pay, real growth and the salary needed for a savings target.",
     ],
     assumptions: [
-      "Both numbers use the same definition (gross vs net vs CTC).",
+      "Both numbers use the same definition (gross vs CTC).",
+      "Tax Year 2026–27 slabs; Basic assumed at 40% of CTC unless you enter it.",
     ],
     realWorldFactors: [
-      "In-hand impact depends on tax, PF, and structure — use CTC or salary calculators.",
+      "Payroll timing, employer structure, variable payout and exemptions can change actual bank credit.",
     ],
     caveatsTitle: "When % hike misleads",
     caveatsBullets: [

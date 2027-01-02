@@ -1,0 +1,42 @@
+{
+  "reviewedOn": "2027-01-01",
+  "publicationRule": "Only verified records with permitted reuse and reviewStatus approved are published.",
+  "datasets": [
+    {
+      "id": "mospi-plfs-2025-table-38",
+      "path": "mospi/plfs-2025-table-38.json",
+      "records": 330,
+      "publish": true
+    },
+    {
+      "id": "mospi-plfs-2025-table-51",
+      "path": "mospi/plfs-2025-table-51.json",
+      "records": 90,
+      "publish": true
+    },
+    {
+      "id": "mospi-plfs-statement-11",
+      "path": "mospi/plfs-statement-11-historical.json",
+      "records": 36,
+      "publish": true
+    },
+    {
+      "id": "itd-ay-2023-24-table-2-2",
+      "path": "income-tax/ay-2023-24-table-2-2.json",
+      "records": 22,
+      "publish": true
+    },
+    {
+      "id": "ilostat-ear-emta-india",
+      "path": "ilostat/india-employee-earnings.json",
+      "records": 12,
+      "publish": true
+    },
+    {
+      "id": "technology-excluded",
+      "path": "technology/excluded.json",
+      "records": 0,
+      "publish": false
+    }
+  ]
+}

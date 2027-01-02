@@ -16,6 +16,9 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { ROUTES } from "@/lib/routes";
 import { lpaLandingPath } from "@/lib/routes/landing-routes";
 import { SiteSearchClient } from "@/components/home/SiteSearchClient";
+import { JourneyChooser } from "@/components/home/JourneyChooser";
+import { getSiteSearchIndex } from "@/lib/content/site-search-index";
+import { getJourney } from "@/lib/journeys";
 import { FeaturedCalcVideoPreview } from "@/components/home/FeaturedCalcVideoPreview";
 import { EmailCapture } from "@/components/monetization/EmailCapture";
 import { HOME_SALARY_EXAMPLE } from "@/lib/content/salary-examples";
@@ -39,18 +42,9 @@ export const metadata: Metadata = buildPageMetadata(
 );
 
 const calculatorGroups = [
-  {
-    heading: "Understand my offer",
-    slugs: ["offerComparison", "reverseSalary"],
-  },
-  {
-    heading: "Understand tax and deductions",
-    slugs: ["taxRegime", "hra"],
-  },
-  {
-    heading: "Plan a resignation",
-    slugs: ["finalSettlement", "noticeBuyout"],
-  },
+  { journey: "compare-offers", slugs: ["offerComparison", "reverseSalary"] },
+  { journey: "plan-taxes", slugs: ["taxRegime", "hra"] },
+  { journey: "plan-resignation", slugs: ["finalSettlement", "noticeBuyout"] },
 ] as const;
 
 const realQuestions = [
@@ -121,6 +115,8 @@ export default function Home() {
 
         <Container className="space-y-14 py-10 sm:py-14">
 
+          <JourneyChooser />
+
           {/* ── Flagship modeled dataset (content value; not survey data) ─ */}
           <InHandModelReportPromo />
 
@@ -170,9 +166,9 @@ export default function Home() {
             {/* Secondary calculators, grouped by what you're actually trying to do */}
             <div className="space-y-5">
               {calculatorGroups.map((group) => (
-                <div key={group.heading}>
+                <div key={group.journey}>
                   <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-foreground-muted">
-                    {group.heading}
+                    {getJourney(group.journey).title}
                   </h3>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {group.slugs.map((slug) => {
@@ -326,7 +322,7 @@ export default function Home() {
             <h2 id="site-search-heading" className="mb-4 text-xl font-bold text-foreground">
               Search calculators and guides
             </h2>
-            <SiteSearchClient />
+            <SiteSearchClient index={getSiteSearchIndex()} />
           </section>
         </Container>
       </div>

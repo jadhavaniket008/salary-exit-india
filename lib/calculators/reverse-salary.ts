@@ -1,6 +1,6 @@
 /**
- * Reverse salary: given a target monthly in-hand, find the required annual
- * gross (via binary search against the CTC→in-hand engine) and convert that
+ * Reverse salary: given a target monthly in-hand, find the smallest annual
+ * gross that reaches it (searching the CTC→in-hand engine) and convert that
  * to a required CTC range using an employer-cost-share assumption.
  */
 
@@ -8,14 +8,13 @@ import type { TaxRegime } from "@/types/salary";
 import type { ReverseSalaryInput, ReverseSalaryOutput } from "@/types/reverse-salary";
 import { clampNonNegative } from "@/lib/validation/sanitize";
 import { computeCtcToInHand } from "./ctc-to-inhand";
+import { smallestAmountMeeting } from "./search";
 
 const EMPLOYER_COST_SHARE_LOW = 0.08;
 const EMPLOYER_COST_SHARE_HIGH = 0.18;
 const DEFAULT_EMPLOYER_COST_SHARE = 0.1;
 
 const MAX_SEARCH_GROSS = 10_00_00_000; // 10 crore search ceiling
-const SEARCH_ITERATIONS = 60;
-const TOLERANCE_RUPEES = 25;
 
 function inHandForGross(
   gross: number,
@@ -33,7 +32,10 @@ function inHandForGross(
   return out.inHandMonthly;
 }
 
-/** In-hand is monotonically non-decreasing in gross, so binary search converges. */
+/**
+ * Smallest gross that meets the target. In-hand dips in places as gross rises,
+ * so a plain binary search can overshoot; see smallestAmountMeeting.
+ */
 function solveGrossForInHand(
   target: number,
   regime: TaxRegime,
@@ -42,20 +44,11 @@ function solveGrossForInHand(
 ): { gross: number; achieved: number } {
   if (target <= 0) return { gross: 0, achieved: 0 };
 
-  let low = 0;
-  let high = MAX_SEARCH_GROSS;
-  let mid = 0;
-  let achieved = 0;
+  const inHand = (gross: number) =>
+    inHandForGross(gross, regime, professionalTaxAnnual, basicDaShareOfGross);
+  const gross = smallestAmountMeeting(inHand, target, MAX_SEARCH_GROSS) ?? MAX_SEARCH_GROSS;
 
-  for (let i = 0; i < SEARCH_ITERATIONS; i++) {
-    mid = (low + high) / 2;
-    achieved = inHandForGross(mid, regime, professionalTaxAnnual, basicDaShareOfGross);
-    if (Math.abs(achieved - target) < TOLERANCE_RUPEES) break;
-    if (achieved < target) low = mid;
-    else high = mid;
-  }
-
-  return { gross: mid, achieved };
+  return { gross, achieved: inHand(gross) };
 }
 
 function grossToCtc(gross: number, employerCostShare: number): number {

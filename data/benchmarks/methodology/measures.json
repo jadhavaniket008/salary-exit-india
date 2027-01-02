@@ -1,0 +1,50 @@
+{
+  "measures": [
+    {
+      "id": "monthly-reported-earnings",
+      "label": "Monthly reported earnings",
+      "compatibleWith": ["monthly-reported-earnings"]
+    },
+    {
+      "id": "annual-gross-salary",
+      "label": "Annual gross salary",
+      "compatibleWith": ["annual-gross-salary"]
+    },
+    {
+      "id": "fixed-salary",
+      "label": "Fixed salary",
+      "compatibleWith": ["fixed-salary"]
+    },
+    {
+      "id": "annual-total-compensation",
+      "label": "Annual total compensation",
+      "compatibleWith": ["annual-total-compensation"]
+    },
+    {
+      "id": "tax-return-salary-income",
+      "label": "Salary income reported in tax returns",
+      "compatibleWith": ["tax-return-salary-income"]
+    },
+    {
+      "id": "monthly-take-home",
+      "label": "Monthly take-home",
+      "compatibleWith": ["monthly-take-home"]
+    },
+    {
+      "id": "monthly-employee-earnings-ilostat",
+      "label": "ILOSTAT employee monthly earnings",
+      "compatibleWith": ["monthly-employee-earnings-ilostat"]
+    },
+    {
+      "id": "salaryexit-contributor-bands",
+      "label": "SalaryExit contributor salary bands",
+      "compatibleWith": ["salaryexit-contributor-bands"]
+    }
+  ],
+  "rules": [
+    "Never compare incompatible measures silently.",
+    "Never estimate a percentile from an average or an assumed distribution.",
+    "Do not present tax-filer statistics as statistics of the entire Indian population.",
+    "Do not present voluntary SalaryExit submissions as representative national estimates."
+  ]
+}

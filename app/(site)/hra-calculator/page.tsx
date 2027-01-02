@@ -15,8 +15,8 @@ export default function HraCalculatorPage() {
           </h2>
           <p className="text-foreground-secondary">
             House Rent Allowance (HRA) is a salary component that partially offsets your rent expense.
-            Section 10(13A) of the Income Tax Act allows a portion of HRA to be exempt from tax — but only
-            if you are actually paying rent, and only under the old tax regime. If you opt for the new
+            Schedule III (Table Sl. 11) of the Income-tax Act, 2025 — earlier Section 10(13A) — allows a portion of HRA to be
+            exempt from tax, but only if you are actually paying rent, and only under the old tax regime. If you opt for the new
             regime, HRA exemption is not available regardless of what your payslip shows.
           </p>
           <p className="text-foreground-secondary">
@@ -42,9 +42,10 @@ export default function HraCalculatorPage() {
               and your annual Basic+DA is ₹6,00,000, this figure is (₹2,40,000 − ₹60,000) = ₹1,80,000.
             </li>
             <li>
-              <strong>50% of Basic+DA (metro) or 40% of Basic+DA (non-metro)</strong> — metro cities are
-              Delhi, Mumbai, Kolkata, and Chennai. All other cities — including Bengaluru, Hyderabad,
-              Pune, and Ahmedabad — are classified as non-metro for HRA purposes under current rules.
+              <strong>50% or 40% of Basic+DA</strong> — from Tax Year 2026–27 (Rule 279, Income-tax
+              Rules 2026) the 50% limit applies to Mumbai, Delhi, Kolkata, Chennai, Hyderabad, Pune,
+              Ahmedabad and Bengaluru. All other places get 40%. For years up to FY 2025–26 the 50%
+              limit covered only Mumbai, Delhi, Kolkata and Chennai.
             </li>
           </ol>
           <p className="text-foreground-secondary">
@@ -73,7 +74,7 @@ export default function HraCalculatorPage() {
             </li>
             <li>
               <strong>Choosing new regime but expecting HRA:</strong> The new tax regime does not allow
-              HRA exemption under Section 10(13A). Employees who choose or default to the new regime
+              HRA exemption (earlier Section 10(13A)). Employees who choose or default to the new regime
               should not expect this benefit.
             </li>
           </ul>
@@ -87,8 +88,8 @@ export default function HraCalculatorPage() {
             (1 + 4% cess) = roughly ₹46,800. At the 20% slab, the same exemption saves around ₹31,200/year.
           </p>
           <p className="text-foreground-secondary">
-            This is why the old regime can still make sense for employees paying significant rent in
-            metro cities, particularly above ₹15,000/month, even though the new regime&apos;s slabs are lower.
+            This is why the old regime can still make sense for employees paying significant rent,
+            particularly in the eight 50% cities, even though the new regime&apos;s slabs are lower.
           </p>
         </CollapsibleArticleSection>
       </div>

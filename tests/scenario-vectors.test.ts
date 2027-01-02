@@ -84,7 +84,8 @@ describe("scenario vectors (India)", () => {
       yearsOfService: 6.5,
       coveredUnderGratuityAct: true,
     });
-    expect(out.gratuityAmount).toBeCloseTo((15 / 26) * 85_000 * 6.5, 2);
+    // Exactly six months is not "in excess of six months", so six years count.
+    expect(out.gratuityAmount).toBeCloseTo((15 / 26) * 85_000 * 6, 2);
     expect(out.warnings.some((w) => w.includes("Tax on gratuity"))).toBe(true);
   });
 

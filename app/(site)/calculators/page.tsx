@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Container } from "@/components/ui";
 import { CALCULATOR_REGISTRY } from "@/lib/calculator-registry";
 import { ROUTES } from "@/lib/routes";
+import { TOOL_REGISTRY } from "@/lib/tools/registry";
+import { JOURNEYS, GUIDE_JOURNEYS } from "@/lib/journeys";
+import { GUIDE_ARTICLES, guideArticlePath } from "@/lib/content/guides-registry";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { SITE_CONTENT_LAST_UPDATED, ENGINE_FY_LABEL } from "@/lib/config/site-freshness";
 import { MethodologyLink } from "@/components/trust/MethodologyLink";
@@ -22,89 +25,107 @@ export const metadata = buildPageMetadata(
   { canonicalPath: ROUTES.calculators }
 );
 
-export default function CalculatorsHubPage() {
-  const items = Object.values(CALCULATOR_REGISTRY).sort((a, b) =>
-    a.label.localeCompare(b.label)
-  );
+/** Card descriptions come from the registries so the directory cannot drift from the pages. */
+const descriptions = new Map<string, string>([
+  ...Object.values(TOOL_REGISTRY).map((tool) => [tool.path, tool.intro] as const),
+  ...Object.values(CALCULATOR_REGISTRY).map((c) => [c.path, c.seo.description] as const),
+]);
 
+export default function CalculatorsHubPage() {
   return (
     <div className="flex flex-1 flex-col">
       {/* ── Full-width page header ──────────────────────────────────────── */}
       <div className="border-b border-border bg-surface">
-        <Container className="py-10 sm:py-14">
-          <div className="flex flex-wrap items-start justify-between gap-6">
-            <div className="min-w-0 flex-1">
-              <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Calculators
-              </h1>
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-foreground-secondary">
-                Each page uses the same core calculation code with explicit
-                assumptions, validation, and estimate labeling.
-              </p>
-              <p className="mt-4 text-sm text-foreground-secondary">
-                Prefer reading first?{" "}
-                <Link
-                  className="font-medium text-accent underline-offset-2 hover:underline"
-                  href={ROUTES.salaryGuides}
-                >
-                  Salary guides
-                </Link>
-                {", "}
-                <Link
-                  className="font-medium text-accent underline-offset-2 hover:underline"
-                  href={ROUTES.taxGuides}
-                >
-                  tax guides
-                </Link>
-                {", or "}
-                <Link
-                  className="font-medium text-accent underline-offset-2 hover:underline"
-                  href={ROUTES.jobSwitchGuides}
-                >
-                  job switch guides
-                </Link>
-                . Formula scope: <MethodologyLink inline />.
-              </p>
-            </div>
-            <div className="shrink-0 rounded-xl border border-border bg-surface-subtle px-4 py-3 text-right text-xs">
-              <p className="font-semibold text-foreground-secondary">
-                {ENGINE_FY_LABEL}
-              </p>
-              <p className="mt-0.5 text-foreground-muted">
-                Reviewed {SITE_CONTENT_LAST_UPDATED}
-              </p>
-            </div>
-          </div>
+        <Container className="max-w-5xl py-8 sm:py-12">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Calculators
+          </h1>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-foreground-secondary">
+            Pick what you are trying to do. Results are estimates, with assumptions stated on each page.
+          </p>
+          <p className="mt-3 text-sm text-foreground-secondary">
+            Prefer reading first?{" "}
+            <Link className="font-medium text-accent underline-offset-2 hover:underline" href={ROUTES.salaryGuides}>
+              Salary guides
+            </Link>
+            {", "}
+            <Link className="font-medium text-accent underline-offset-2 hover:underline" href={ROUTES.taxGuides}>
+              tax guides
+            </Link>
+            {", or "}
+            <Link className="font-medium text-accent underline-offset-2 hover:underline" href={ROUTES.jobSwitchGuides}>
+              job switch guides
+            </Link>
+            . Formula scope: <MethodologyLink inline />.
+          </p>
+          <p className="mt-3 text-xs text-foreground-muted">
+            {ENGINE_FY_LABEL} · Reviewed {SITE_CONTENT_LAST_UPDATED}
+          </p>
+          <nav aria-label="Jump to a goal" className="mt-5">
+            <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+              {JOURNEYS.map((journey) => (
+                <li key={journey.id}>
+                  <a
+                    href={`#${journey.id}`}
+                    className="flex h-full min-h-11 items-center rounded-lg border border-border bg-surface px-3 text-sm text-foreground hover:bg-surface-subtle"
+                  >
+                    {journey.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </Container>
       </div>
 
-      {/* ── Calculator card grid ────────────────────────────────────────── */}
-      <div className="py-10 sm:py-14">
-        <Container className="max-w-5xl">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((c, i) => (
-              <li
-                key={c.slug}
-                className="animate-in"
-                style={{ animationDelay: `${i * 45}ms` }}
-              >
-                <Link
-                  href={c.path}
-                  className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg"
-                >
-                  <p className="text-sm font-bold text-foreground transition-colors group-hover:text-accent">
-                    {c.label}
-                  </p>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-foreground-secondary line-clamp-3">
-                    {c.seo.description}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-accent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                    Open calculator →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      {/* ── One section per goal ────────────────────────────────────────── */}
+      <div className="py-8 sm:py-12">
+        <Container className="max-w-5xl space-y-12">
+          {JOURNEYS.map((journey) => {
+            const guides = GUIDE_ARTICLES.filter(
+              (article) => GUIDE_JOURNEYS[guideArticlePath(article)]?.journey === journey.id
+            );
+            return (
+              <section key={journey.id} id={journey.id} aria-labelledby={`${journey.id}-heading`} className="scroll-mt-20">
+                <h2 id={`${journey.id}-heading`} className="text-xl font-bold text-foreground sm:text-2xl">
+                  {journey.title}
+                </h2>
+                <p className="mt-1 text-sm text-foreground-secondary">{journey.summary}</p>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {journey.steps.map((s) => (
+                    <li key={s.href}>
+                      <Link
+                        href={s.href}
+                        className="group flex h-full flex-col rounded-xl border border-border bg-surface p-5 shadow-sm transition-colors hover:border-accent/40 hover:shadow-md"
+                      >
+                        <span className="text-sm font-bold text-foreground group-hover:text-accent">{s.label}</span>
+                        <span className="mt-2 line-clamp-3 text-sm leading-relaxed text-foreground-secondary">
+                          {descriptions.get(s.href)}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                {guides.length > 0 ? (
+                  <div className="mt-4">
+                    <h3 className="text-sm font-semibold text-foreground">Guides for this goal</h3>
+                    <ul className="mt-1 grid gap-x-6 sm:grid-cols-2">
+                      {guides.map((article) => (
+                        <li key={article.segment}>
+                          <Link
+                            href={guideArticlePath(article)}
+                            className="flex min-h-11 items-center py-1 text-sm text-accent underline-offset-2 hover:underline"
+                          >
+                            {article.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+              </section>
+            );
+          })}
         </Container>
       </div>
     </div>

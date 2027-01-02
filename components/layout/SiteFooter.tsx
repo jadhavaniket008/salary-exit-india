@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui";
 import { ROUTES } from "@/lib/routes";
 import { SupportLink } from "@/components/monetization/SupportLink";
+import { JOURNEYS, journeyPath } from "@/lib/journeys";
 
 /**
  * Curated subset, not the full 13-calculator directory — keeps the footer
@@ -18,6 +19,9 @@ const popularCalculatorLinks = [
   { href: ROUTES.salaryRealityCheck, label: "Salary Reality Check" },
   { href: ROUTES.leaveEncashmentCalculator, label: "Leave encashment" },
   { href: ROUTES.salaryHikeCalculator, label: "Salary hike" },
+  { href: ROUTES.jobSwitchTaxCalculator, label: "Job switch tax" },
+  { href: ROUTES.salaryCityComparison, label: "Salary vs city" },
+  { href: ROUTES.salaryUpdates, label: "Salary & tax updates" },
 ];
 
 const guideLinks = [
@@ -36,6 +40,7 @@ const companyLinks = [
 const legalLinks = [
   { href: ROUTES.privacyPolicy, label: "Privacy policy" },
   { href: ROUTES.terms, label: "Terms of use" },
+  { href: ROUTES.refundPolicy, label: "Refund policy" },
   { href: ROUTES.disclaimer, label: "Disclaimer" },
 ];
 
@@ -43,7 +48,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-16 border-t border-border bg-surface">
       <Container className="py-12">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2 mb-3">
@@ -58,6 +63,25 @@ export function SiteFooter() {
               FY 2026–27 engine · Estimates only
             </p>
           </div>
+
+          {/* Goals */}
+          <nav aria-labelledby="footer-goals-heading" className="sm:col-span-2 lg:col-span-1">
+            <h3 id="footer-goals-heading" className="mb-3 text-xs font-semibold uppercase tracking-wider text-foreground-muted">
+              By goal
+            </h3>
+            <ul className="grid grid-cols-2 gap-x-4 lg:block lg:space-y-2">
+              {JOURNEYS.map((journey) => (
+                <li key={journey.id}>
+                  <Link
+                    href={journeyPath(journey.id)}
+                    className="flex min-h-11 items-center text-sm text-foreground-secondary transition-colors hover:text-foreground lg:min-h-0"
+                  >
+                    {journey.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           {/* Calculators */}
           <div>

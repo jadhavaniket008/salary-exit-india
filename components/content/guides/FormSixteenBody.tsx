@@ -14,6 +14,13 @@ export function FormSixteenBody() {
         through it section by section.
       </p>
 
+      <p>
+        <strong>Which year are you looking at?</strong> Form 16 covers salary paid up to 31 March 2026
+        (FY 2025–26 and earlier). For Tax Year 2026–27 onwards the employer&apos;s certificate is Form 130
+        under the Income-tax Rules, 2026. The reconciliation ideas below apply to both; section numbers
+        differ under the Income-tax Act, 2025.
+      </p>
+
       <h2 id="what-it-is">What Form 16 actually certifies</h2>
       <p>
         Form 16 is a TDS certificate your employer is required to issue for every financial year in which
@@ -92,7 +99,7 @@ export function FormSixteenBody() {
       <p>
         Since the new regime became the default, your employer applies it to your monthly TDS unless you
         explicitly declared the old regime (typically at the start of the financial year, via an internal
-        payroll portal or Form 12BB). Form 16 reflects whichever regime was actually used for TDS — check
+        payroll portal). Form 16 reflects whichever regime was actually used for TDS — check
         the Chapter VI-A section: if it is populated with 80C/80D figures, you were on the old regime for
         TDS purposes. You are allowed to choose a <em>different</em> regime at the time of filing your
         return than what your employer used for TDS, and settle the difference as additional tax or refund

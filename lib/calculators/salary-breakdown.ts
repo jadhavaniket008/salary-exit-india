@@ -32,7 +32,7 @@ export function computeSalaryBreakdown(
   fy = DEFAULT_TAX_SETTINGS.financialYear
 ): SalaryOutput {
   const warnings: string[] = [
-    "Figures are indicative. Surcharge, bonus, and perquisites are not modeled; 87A marginal relief is.",
+    "Figures are indicative. Surcharge above ₹50 lakh and rebate marginal relief are included; bonus and perquisites are not modeled.",
     "Monthly in-hand uses annual tax ÷ 12 for a smooth TDS estimate — actual employer TDS can differ month to month.",
   ];
 
@@ -43,6 +43,7 @@ export function computeSalaryBreakdown(
   const {
     taxableIncomeAnnual,
     taxAfterRebateBeforeCess,
+    surchargeAnnual,
     cessAnnual,
     totalTaxAnnual,
   } = estimateAnnualIncomeTax(
@@ -53,6 +54,8 @@ export function computeSalaryBreakdown(
     {
       otherChapterVIADeductionsAnnual: input.otherChapterVIADeductionsAnnual,
       hraExemptionAnnual: input.hraExemptionAnnual,
+      professionalTaxAnnual: ptAnnual,
+      ageBand: input.ageBand,
     }
   );
 
@@ -70,6 +73,7 @@ export function computeSalaryBreakdown(
     line("Employee PF (deducted)", employeePfAnnual),
     line("Professional tax", ptAnnual),
     line("Income tax after rebate (before cess)", taxAfterRebateBeforeCess),
+    ...(surchargeAnnual > 0 ? [line("Surcharge (before cess)", surchargeAnnual)] : []),
     line("Health and education cess", cessAnnual),
     line("Total tax + cess (TDS estimate)", totalTaxAnnual),
   ];

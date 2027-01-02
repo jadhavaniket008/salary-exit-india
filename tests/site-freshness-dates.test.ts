@@ -8,6 +8,7 @@ import {
   SITE_CONTENT_LAST_UPDATED_ISO,
 } from "@/lib/config/site-freshness";
 import { ROUTES } from "@/lib/routes";
+import { TOOL_REGISTRY, TOOLS_REVIEWED_ISO } from "@/lib/tools/registry";
 import { generateInHandSalaryModel } from "@/lib/growth/in-hand-salary-model";
 
 describe("site freshness date separation", () => {
@@ -36,8 +37,13 @@ describe("site freshness date separation", () => {
     ]);
     const updatedGuides = entries.filter((entry) => entry.lastModified instanceof Date && entry.lastModified.toISOString().slice(0, 10) === "2026-12-22");
     expect(new Set(updatedGuides.map((entry) => new URL(entry.url).pathname))).toEqual(guidePaths);
-    for (const entry of entries.filter((entry) => !expected.has(new URL(entry.url).pathname) && !guidePaths.has(new URL(entry.url).pathname))) {
-      expect(entry.lastModified).toEqual(new Date(`${SITE_CONTENT_LAST_UPDATED_ISO}T00:00:00.000Z`));
+    const toolPaths = new Set<string>(
+      Object.values(TOOL_REGISTRY).filter((tool) => tool.indexable).map((tool) => tool.path));
+    for (const entry of entries) {
+      const path = new URL(entry.url).pathname;
+      if (expected.has(path) || guidePaths.has(path)) continue;
+      const iso = toolPaths.has(path) ? TOOLS_REVIEWED_ISO : SITE_CONTENT_LAST_UPDATED_ISO;
+      expect(entry.lastModified).toEqual(new Date(`${iso}T00:00:00.000Z`));
     }
   });
 

@@ -83,7 +83,7 @@ export default function AboutPage() {
         Each tool runs on the same core calculation layer (TypeScript, with unit tests): you supply inputs,
         the engine applies published formulas and config — tax slabs for the configured financial year, PF
         rules under the Employees&apos; Provident Funds Act, gratuity estimates under the current social-security wage framework, HRA exemption
-        under Section 10(13A). Results are labeled as estimates where the real world introduces variation
+        (Schedule III of the Income-tax Act, 2025; earlier Section 10(13A)). Results are labeled as estimates where the real world introduces variation
         (TDS timing, state professional tax tables, employer-specific PF wage definitions, bonuses).
       </p>
       <p>

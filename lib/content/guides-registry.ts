@@ -257,7 +257,7 @@ export const GUIDE_ARTICLES: readonly GuideArticleMeta[] = [
     segment: "hra-exemption-rules-explained",
     title: "HRA exemption rules explained (the actual formula, not just the theory)",
     description:
-      "The least-of-three HRA formula, metro vs non-metro city classification, paying rent to parents correctly, and why this exemption only exists under the old regime.",
+      "The least-of-three HRA formula, which cities get 50% from Tax Year 2026–27, paying rent to parents correctly, and why this exemption only exists under the old regime.",
     keywords: [
       "HRA exemption rules",
       "HRA exemption formula",

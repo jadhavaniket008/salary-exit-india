@@ -48,8 +48,7 @@ export function WhatAffectsInHandBody() {
       <h2 id="professional-tax">3. Professional tax: small but state-specific</h2>
       <p>
         Professional tax is levied by state governments and applies to salaried employees in most (not all)
-        states. Common deduction structures: Maharashtra deducts ₹200/month (₹300 in February, total ₹2,400/year)
-        for employees earning above ₹10,000/month. Karnataka deducts ₹200/month above a threshold. Some states
+        states. Common deduction structures: Maharashtra deducts ₹200/month (₹300 in February, total ₹2,500/year) from men earning above ₹10,000/month and women earning above ₹25,000/month. Karnataka deducts ₹200/month (₹300 in February) from ₹25,000/month. Some states
         — Rajasthan, Delhi, and others — do not levy professional tax at all.
       </p>
       <p>
@@ -60,15 +59,12 @@ export function WhatAffectsInHandBody() {
       <h2 id="tax-regime">4. Tax regime and deductions: the largest swing for most people</h2>
       <p>
         For a ₹15 LPA gross employee in FY 2026-27, choosing the new tax regime vs the old tax regime can
-        produce different annual tax liabilities — sometimes by ₹20,000–₹60,000/year depending on HRA
-        exemption, 80C investments, and home loan interest. Monthly TDS differences of ₹1,500–₹5,000 are
-        common in the mid-income bands where this choice is most contested.
+        produce very different annual tax. With only ₹1.5L of 80C investments, the old regime costs about ₹1.13 lakh more a year; the two match only at about ₹5.4 lakh of deductions beyond the old regime&apos;s standard deduction.
       </p>
       <p>
         The new regime has a standard deduction of ₹75,000 (FY 2026-27) and lower slab rates but disallows
         most Chapter VI-A deductions. The old regime has a standard deduction of ₹50,000 but allows HRA
-        exemption, 80C (up to ₹1.5L), 80D, NPS (80CCD(1B)), and home loan interest. For someone paying
-        significant rent and maximizing 80C, the old regime often wins. For someone with no major deductions,
+        exemption, 80C (up to ₹1.5L), 80D, NPS (80CCD(1B)), and home loan interest (these are Sections 123, 126 and 124 of the Income-tax Act, 2025). The old regime wins only when these add up to a large amount. For someone with no major deductions,
         the new regime is usually simpler and equally or more favorable.
       </p>
       <p>
@@ -118,8 +114,7 @@ export function WhatAffectsInHandBody() {
       <h2 id="what-to-do">What you can actually control</h2>
       <ul>
         <li>
-          <strong>Regime declaration:</strong> Do this early and revisit annually. Form 12BB at the start of
-          the financial year tells your employer which regime to apply for TDS.
+          <strong>Regime declaration:</strong> Do this early and revisit annually. Tell payroll at the start of the financial year which regime to apply for TDS; deduction claims go on Form 124 (earlier Form 12BB).
         </li>
         <li>
           <strong>PF / VPF:</strong> Voluntary Provident Fund (VPF) can raise your employee contribution

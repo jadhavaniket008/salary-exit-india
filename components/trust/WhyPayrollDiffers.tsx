@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Reusable explainer — same copy everywhere calculators can diverge from payslips.
  */
 export function WhyPayrollDiffers({ className = "" }: { className?: string }) {
@@ -18,10 +18,10 @@ export function WhyPayrollDiffers({ className = "" }: { className?: string }) {
           <strong>PF wage definition</strong> — Basic+DA vs full gross varies; we use your inputs or defaults.
         </li>
         <li>
-          <strong>Professional tax</strong> — state slabs; replace placeholders with your state's typical annual PT.
+          <strong>Professional tax</strong> — state slabs; replace placeholders with your state&apos;s typical annual PT.
         </li>
         <li>
-          <strong>High income</strong> — surcharge and marginal relief are not in this engine.
+          <strong>High income</strong> — surcharge above ₹50 lakh is included, but capital gains, perquisites and other special-rate income are not.
         </li>
       </ul>
     </aside>

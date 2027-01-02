@@ -26,17 +26,12 @@ export function useCountUp(
       return;
     }
 
-    if (!active) {
-      setValue(0);
-      return;
-    }
-    if (!Number.isFinite(target)) {
-      setValue(0);
+    if (!active || !Number.isFinite(target)) {
       return;
     }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setValue(target);
-      return;
+      const id = requestAnimationFrame(() => setValue(target));
+      return () => cancelAnimationFrame(id);
     }
 
     let cancelled = false;
@@ -59,5 +54,6 @@ export function useCountUp(
     };
   }, [target, active, durationMs]);
 
-  return active ? value : 0;
+  if (!active || !Number.isFinite(target)) return 0;
+  return value;
 }

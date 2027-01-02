@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPageLayout, legalBreadcrumbs } from "@/components/legal/LegalPageLayout";
 import { FreshnessBadges } from "@/components/trust/FreshnessBadges";
@@ -35,8 +35,8 @@ export default function MethodologyPage() {
         Income tax slabs, standard deductions, and Section 156 rebates under the Income Tax Act, 2025
         (earlier Section 87A framework), including new-regime marginal relief just above
         the rebate threshold) follow the configured financial year ({ENGINE_FY_LABEL}). Values are defined in code and
-        should be reviewed after each Union Budget. <strong>Surcharge</strong> (₹50L+ taxable) and its marginal relief
-        are not modeled.
+        should be reviewed after each Union Budget. <strong>Surcharge</strong> above ₹50 lakh taxable income, with its
+        marginal relief, is included. Capital gains and other special-rate income are not modeled.
       </p>
       <p className="rounded-lg border border-emerald-200/80 bg-emerald-50/70 p-3 text-sm text-emerald-950 dark:border-emerald-900/40 dark:bg-emerald-950/30 dark:text-emerald-50">
         <strong className="font-semibold">Policy sync for visitors:</strong> {CALCULATIONS_POLICY_SYNC_LINE}{" "}
@@ -46,7 +46,7 @@ export default function MethodologyPage() {
         <em>model update</em>, not a claim that every page of site prose was re-reviewed then.
       </p>
 
-      <h2>What is "exact" in math terms</h2>
+      <h2>What is &quot;exact&quot; in math terms</h2>
       <p>
         Given the same inputs and assumptions, the engine applies the same formulas every time: slab tax, cess on tax
         after rebate, PF on wage (with optional ceiling), and simple aggregations (e.g. final settlement sums).

@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
+  CONSENT_UPDATED_EVENT,
   dispatchConsentUpdated,
   readConsentFromStorage,
   SALARYEXIT_CONSENT_STORAGE_KEY,
@@ -11,23 +12,31 @@ import {
 } from "@/lib/consent";
 import { ROUTES } from "@/lib/routes";
 
+function subscribeConsent(onStoreChange: () => void): () => void {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(CONSENT_UPDATED_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(CONSENT_UPDATED_EVENT, onStoreChange);
+  };
+}
+
+function consentAlreadyStored(): boolean {
+  return readConsentFromStorage() !== null;
+}
+
 /**
  * Consent UI: stores preferences in localStorage and fires CONSENT_UPDATED_EVENT for ThirdPartyRootScripts.
  * Enable with NEXT_PUBLIC_ENABLE_CONSENT_BANNER=true.
  */
 export function ConsentBannerShell() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    if (process.env.NEXT_PUBLIC_ENABLE_CONSENT_BANNER !== "true") return;
-    const existing = readConsentFromStorage();
-    if (!existing) setVisible(true);
-  }, []);
+  const stored = useSyncExternalStore(subscribeConsent, consentAlreadyStored, () => true);
+  const bannerEnabled = process.env.NEXT_PUBLIC_ENABLE_CONSENT_BANNER === "true";
+  const visible = bannerEnabled && !stored;
 
   function saveAll(consent: SalaryExitConsent) {
     localStorage.setItem(SALARYEXIT_CONSENT_STORAGE_KEY, JSON.stringify(consent));
     dispatchConsentUpdated();
-    setVisible(false);
   }
 
   function acceptAll() {
@@ -48,7 +57,7 @@ export function ConsentBannerShell() {
     });
   }
 
-  if (process.env.NEXT_PUBLIC_ENABLE_CONSENT_BANNER !== "true") {
+  if (!bannerEnabled) {
     return null;
   }
 

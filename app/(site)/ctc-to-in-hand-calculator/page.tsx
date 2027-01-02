@@ -1,21 +1,18 @@
-﻿import { CtcToInHandCalculatorClient } from "@/components/calculators/clients/CtcToInHandCalculatorClient";
+﻿import { Suspense } from "react";
+import { CtcToInHandCalculatorClient } from "@/components/calculators/clients/CtcToInHandCalculatorClient";
+import { CtcToInHandCalculatorFromQuery } from "@/components/calculators/clients/CtcToInHandCalculatorFromQuery";
 import { AffiliateCta } from "@/components/monetization/AffiliateCta";
 import { CollapsibleArticleSection } from "@/components/content/CollapsibleArticleSection";
 import { calculatorMetadata } from "@/lib/calculator-metadata";
-import { resolveSalaryExamplePrefill } from "@/lib/growth/lpa12-entry";
 
 export const metadata = calculatorMetadata("ctcToInHand");
 
-export default async function CtcToInHandCalculatorPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ example?: string | string[] }>;
-}) {
-  const { example } = await searchParams;
-  const initialPrefill = resolveSalaryExamplePrefill(example);
+export default function CtcToInHandCalculatorPage() {
   return (
     <>
-      <CtcToInHandCalculatorClient initialPrefill={initialPrefill} />
+      <Suspense fallback={<CtcToInHandCalculatorClient />}>
+        <CtcToInHandCalculatorFromQuery />
+      </Suspense>
       <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
         <AffiliateCta context="investing" />
       </div>
@@ -46,8 +43,7 @@ export default async function CtcToInHandCalculatorPage({
             <li>
               <strong>Income tax (TDS):</strong> Your employer deducts tax at source monthly, spreading the
               annual liability across 12 instalments. The amount depends on your declared regime (old or new),
-              investment proofs you submit, and HRA claims. This is often the largest single deduction above
-              ₹7 LPA.
+              investment proofs you submit, and HRA claims. At higher salaries it is usually the largest single deduction; in the new regime a salary-only gross up to ₹12.75 lakh has no income tax.
             </li>
             <li>
               <strong>Employee PF (provident fund):</strong> Mandatory at 12% of PF wage. SalaryExit models
@@ -57,8 +53,7 @@ export default async function CtcToInHandCalculatorPage({
               ₹6,000/month; statutory-capped PF is ₹3,000/month.
             </li>
             <li>
-              <strong>Professional tax:</strong> A state levy, typically ₹200–250/month in most states.
-              Maharashtra levies up to ₹2,500/year. Some states do not levy PT at all (Delhi, Haryana).
+              <strong>Professional tax:</strong> A state levy, capped by the Constitution at ₹2,500 a year. Rates and salary thresholds differ by state, and some do not levy it at all (for example Delhi and Haryana).
             </li>
             <li>
               <strong>ESI (Employee State Insurance):</strong> Applicable only if gross salary is ₹21,000/month
@@ -69,19 +64,15 @@ export default async function CtcToInHandCalculatorPage({
 
         <CollapsibleArticleSection title="Why the old and new tax regime produce different in-hand amounts">
           <p className="text-foreground-secondary">
-            Under the <strong>new tax regime</strong> (default from FY 2024-25 onwards), the slabs are lower
+            Under the <strong>new tax regime</strong> (the default since FY 2023-24), the slabs are lower
             but most deductions are not available. Standard deduction is ₹75,000. No 80C, no HRA exemption,
             no home loan interest deduction.
           </p>
           <p className="text-foreground-secondary">
-            Under the <strong>old tax regime</strong>, slabs are higher but you can claim 80C (up to
-            ₹1.5 lakh), HRA exemption (if renting), home loan interest, and several other deductions. If
-            your total deductions exceed roughly ₹4–5 lakh, the old regime often saves more tax.
+            Under the <strong>old tax regime</strong>, slabs are higher but you can claim Section 123 (earlier 80C, up to ₹1.5 lakh), HRA exemption (if renting), home loan interest, and several other deductions. The old regime saves tax only when deductions beyond its ₹50,000 standard deduction pass a break-even of about ₹5.4 lakh at ₹15 LPA and ₹8 lakh at ₹25 LPA and above.
           </p>
           <p className="text-foreground-secondary">
-            For most employees earning below ₹12–15 LPA with no active investment claims, the new regime
-            now typically produces a higher or equal in-hand figure. Above ₹20 LPA with aggressive 80C
-            and HRA claims, the old regime often still wins.
+            With no large deduction claims, the new regime typically gives a higher or equal in-hand figure. Above ₹20 LPA the old regime needs about ₹7–8 lakh of deductions to match it, so check with your own figures.
           </p>
         </CollapsibleArticleSection>
 

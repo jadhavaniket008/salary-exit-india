@@ -1,7 +1,8 @@
+import { ROUTES } from "@/lib/routes";
+
 /** Explicit gross-salary EXAMPLE only; never treat a quoted CTC as gross. */
 export const LPA_12_GROSS_EXAMPLE_KEY = "12l-gross";
-export const LPA_12_GROSS_EXAMPLE_HREF =
-  "/ctc-to-in-hand-calculator?example=12l-gross";
+export const LPA_12_GROSS_EXAMPLE_HREF = `${ROUTES.ctcToInHandCalculator}?example=${LPA_12_GROSS_EXAMPLE_KEY}`;
 
 export type SalaryExamplePrefill = Readonly<{
   annualGross: string;

@@ -6,14 +6,15 @@ import {
   DEFAULT_TAX_SETTINGS,
   type FinancialYearConfig,
 } from "@/lib/config";
+import { oldRegimeSlabsForAge, type ResidentAgeBand } from "@/lib/config/financial-year";
 import type { TaxComparisonInput, TaxComparisonOutput, RegimeTaxBreakdown } from "@/types/tax";
 import {
   addCess,
   progressiveTax,
   rebate87ANewRegime,
   rebate87AOldRegime,
-  totalTaxWithCess,
 } from "./income-tax";
+import { computeSurcharge, SURCHARGE_BANDS } from "./surcharge";
 
 /** Worked example aligned with the tax regime comparison calculator page. */
 export const TAX_REGIME_WORKED_EXAMPLE_INPUT: TaxComparisonInput = {
@@ -25,19 +26,28 @@ export const TAX_REGIME_WORKED_EXAMPLE_INPUT: TaxComparisonInput = {
 
 function buildBreakdownOld(
   taxableIncome: number,
-  fy: FinancialYearConfig
+  fy: FinancialYearConfig,
+  ageBand: ResidentAgeBand = "under60"
 ): RegimeTaxBreakdown {
-  const incomeTaxBeforeRebate = progressiveTax(taxableIncome, fy.oldRegimeSlabs);
+  const slabs = oldRegimeSlabsForAge(fy, ageBand);
+  const incomeTaxBeforeRebate = progressiveTax(taxableIncome, slabs);
   const rebate87A = rebate87AOldRegime(taxableIncome, incomeTaxBeforeRebate, fy);
   const incomeTaxAfterRebate = Math.max(0, incomeTaxBeforeRebate - rebate87A);
-  const cess = addCess(incomeTaxAfterRebate, fy);
+  const surcharge = computeSurcharge(
+    taxableIncome,
+    incomeTaxAfterRebate,
+    slabs,
+    SURCHARGE_BANDS.old
+  );
+  const cess = addCess(incomeTaxAfterRebate + surcharge, fy);
   return {
     taxableIncomeAnnual: taxableIncome,
     incomeTaxBeforeRebate,
     rebate87A,
     incomeTaxAfterRebate,
+    surcharge,
     cess,
-    totalTaxAnnual: totalTaxWithCess(incomeTaxAfterRebate, fy),
+    totalTaxAnnual: incomeTaxAfterRebate + surcharge + cess,
   };
 }
 
@@ -48,14 +58,21 @@ function buildBreakdownNew(
   const incomeTaxBeforeRebate = progressiveTax(taxableIncome, fy.newRegimeSlabs);
   const rebate87A = rebate87ANewRegime(taxableIncome, incomeTaxBeforeRebate, fy);
   const incomeTaxAfterRebate = Math.max(0, incomeTaxBeforeRebate - rebate87A);
-  const cess = addCess(incomeTaxAfterRebate, fy);
+  const surcharge = computeSurcharge(
+    taxableIncome,
+    incomeTaxAfterRebate,
+    fy.newRegimeSlabs,
+    SURCHARGE_BANDS.new
+  );
+  const cess = addCess(incomeTaxAfterRebate + surcharge, fy);
   return {
     taxableIncomeAnnual: taxableIncome,
     incomeTaxBeforeRebate,
     rebate87A,
     incomeTaxAfterRebate,
+    surcharge,
     cess,
-    totalTaxAnnual: totalTaxWithCess(incomeTaxAfterRebate, fy),
+    totalTaxAnnual: incomeTaxAfterRebate + surcharge + cess,
   };
 }
 
@@ -64,7 +81,7 @@ export function compareTaxRegimes(
   fy: FinancialYearConfig = DEFAULT_TAX_SETTINGS.financialYear
 ): TaxComparisonOutput {
   const warnings: string[] = [
-    "Surcharge and perquisites are not modeled; 87A marginal relief is. Values are estimates only.",
+    "Surcharge above ₹50 lakh and rebate marginal relief are included; perquisites and special-rate income are not. Values are estimates only.",
   ];
 
   const gross = Math.max(0, input.annualGrossSalary);
@@ -75,18 +92,20 @@ export function compareTaxRegimes(
     DEFAULT_TAX_SETTINGS.section80CCap
   );
   const hraExempt = Math.max(0, input.hraExemptionAnnual ?? 0);
+  const professionalTax = Math.max(0, input.professionalTaxAnnual ?? 0);
 
   const taxableOld = Math.max(
     0,
     gross -
       fy.standardDeductionOldRegime -
+      professionalTax -
       chapter80C -
       hraExempt
   );
 
   const taxableNew = Math.max(0, gross - fy.standardDeductionNewRegime);
 
-  const oldRegime = buildBreakdownOld(taxableOld, fy);
+  const oldRegime = buildBreakdownOld(taxableOld, fy, input.ageBand ?? "under60");
   const newRegime = buildBreakdownNew(taxableNew, fy);
 
   const lowerRegime =

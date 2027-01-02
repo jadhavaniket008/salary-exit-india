@@ -28,9 +28,28 @@ Copy `.env.example` to `.env.local` for local development. In Vercel, add the sa
 | `NEXT_PUBLIC_ADSENSE_CLIENT_ID` | Optional; set **after** AdSense approval. Do not commit real IDs in the repo. |
 | `NEXT_PUBLIC_ENABLE_AD_SLOTS` | `true` (default) shows placeholder slots; `false` hides them. |
 | `NEXT_PUBLIC_ENABLE_CONSENT_BANNER` | `true` shows the placeholder banner; wire a CMP before real consent in EU/UK. |
+| `NEXT_PUBLIC_ENABLE_OFFER_REVIEW_CTA` | `true` shows the optional Topmate Job Offer Review card under offer-comparison results. Fail closed when unset. |
+| `NEXT_PUBLIC_OFFER_REVIEW_CAPACITY_REACHED` | `true` keeps the card visible (when enabled) but disables the outbound booking CTA. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Email displayed on `/contact`. |
 | `NEXT_PUBLIC_UPI_ID` | Optional. Your UPI ID (e.g. `you@okhdfcbank`) — shows a footer "Support via UPI" link when set. Buy Me a Coffee/Ko-fi don't pay out to India, so this is a direct UPI deep link instead. |
 | `NEXT_PUBLIC_UPI_PAYEE_NAME` | Optional. Display name shown in the payer's UPI app. Defaults to "SalaryExit India". |
+| `NEXT_PUBLIC_ENABLE_PAID_REPORTS` | `true` enables **new** checkout orders. Existing buyers can still use status/download when this is `false`. |
+| `DATABASE_URL` | `postgres://…` to a database with migrations applied (`npx tsx scripts/db-migrate.ts up`). Required for payments; no in-memory store. |
+| `PAYMENTS_PROVIDER` | `razorpay` (default) or `test` (local loopback simulator only). |
+| `RAZORPAY_KEY_ID` | Test key (`rzp_test_…`) until you deliberately enable live mode. |
+| `RAZORPAY_KEY_SECRET` | Server secret. |
+| `RAZORPAY_WEBHOOK_SECRET` | Webhook signature secret from the Razorpay dashboard. |
+| `PAYMENTS_TEST_WEBHOOK_SECRET` | ≥32 chars when `PAYMENTS_PROVIDER=test`. |
+| `REPORT_TOKEN_SECRET` | ≥32 random characters; signs short-lived PDF download tokens. |
+| `PAYMENTS_LIVE_MODE_ENABLED` | Must be `true` for `rzp_live_` keys; keep `false` until legal and refund copy are ready. |
+| `PAYMENTS_LOCAL_E2E` | `true` + loopback host only — for local `next start` with the simulator (not production). |
+| `PAYMENTS_ALLOW_TEST_CHECKOUT` | Optional `true` on Vercel **preview** to use Razorpay test keys; never enables the simulator on Vercel. |
+| `NEXT_PUBLIC_ENABLE_SALARY_SURVEY` | Keep `false`. Collection also needs migrated Postgres (`0002` and `0003`) and `SURVEY_TOKEN_SECRET`. Do not enable until privacy review is complete. |
+| `SURVEY_TOKEN_SECRET` | ≥32 random characters. Required before the survey can accept a contribution. |
+| `SURVEY_RETENTION_MONTHS` | Optional. Default `24`. |
+| `NEXT_PUBLIC_ENABLE_RECRUITER_PILOT` | `true` enables `POST /api/v1/salary-breakdown` when `SALARY_API_KEYS` is set. Rate limiting is per server instance. |
+| `SALARY_API_KEYS` | Comma-separated SHA-256 hashes of issued API keys. Remove a hash to revoke it. |
+| `NEXT_PUBLIC_ENABLE_PARTNERSHIPS` | Keep `false` until an approved partner is added to the registry. |
 
 Redeploy after changing env vars.
 
@@ -68,7 +87,17 @@ Third-party scripts load **only** when `ThirdPartyRootScripts` has a matching en
 
 Update your **Privacy policy** if you change what you collect.
 
-## 8. Local production check
+## 8. Paid reports (Postgres + migrations)
+
+When you enable checkout in production:
+
+1. Provision Postgres and set `DATABASE_URL` on Vercel.
+2. From a machine that can reach the database: `npx tsx scripts/db-migrate.ts up`.
+3. Wire the PDF renderer in `lib/payments/renderer.ts` (see `docs/salaryexit-v2/15-payment-activation.md`).
+4. Set Razorpay test keys and `NEXT_PUBLIC_ENABLE_PAID_REPORTS=true` only after the above.
+5. Schedule `npx tsx scripts/payments-reconcile.ts --days 7` (exit code `2` = mismatches).
+
+## 9. Local production check
 
 ```bash
 npm run build

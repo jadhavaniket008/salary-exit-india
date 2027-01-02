@@ -57,7 +57,7 @@ export function computeCtcToInHand(
   fy = DEFAULT_TAX_SETTINGS.financialYear
 ): CtcToInHandOutput {
   const warnings: string[] = [
-    "In-hand is an estimate: actual TDS may differ due to proofs, perquisites, arrears, and surcharges.",
+    "In-hand is an estimate: actual TDS may differ due to proofs, perquisites, arrears and other income.",
     "The monthly TDS line is annual tax ÷ 12 for planning — not a payslip TDS schedule.",
   ];
 
@@ -114,18 +114,23 @@ export function computeCtcToInHand(
 
   if (input.regime === "old") {
     warnings.push(
-      "Old regime on this screen: only employee PF is included in the Section 123 deduction bucket (corresponding to the earlier Section 80C framework). Other Section 123 items and HRA are not captured — use the salary breakdown calculator for a fuller old-regime estimate."
+      "Old regime on this screen: professional tax is deducted and only employee PF is included in the Section 123 deduction bucket (corresponding to the earlier Section 80C framework). Other Section 123 items and HRA are not captured — use the salary breakdown calculator for a fuller old-regime estimate."
     );
   }
 
-  const { totalTaxAnnual } = estimateAnnualIncomeTax(
+  const { totalTaxAnnual, surchargeAnnual } = estimateAnnualIncomeTax(
     input.regime,
     gross,
     // New regime ignores PF for tax; old regime uses Tax Year PF (C), not annualized current (B).
     employeePfTaxYearAnnual,
     fy,
-    {}
+    { professionalTaxAnnual: ptAnnual, ageBand: input.ageBand }
   );
+  if (surchargeAnnual > 0) {
+    warnings.push(
+      `Tax includes surcharge of about ₹${Math.round(surchargeAnnual)} a year (taxable income above ₹50 lakh), before cess.`
+    );
+  }
 
   const grossMonthly = gross / 12;
   const employeePfMonthly = employeePfMonthlyCash;

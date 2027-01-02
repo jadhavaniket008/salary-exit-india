@@ -143,7 +143,7 @@ const MAP = new Map<string, GuideClusterLinkSpec>([
       calculatorHref: ROUTES.hraCalculator,
       calculatorLabel: "HRA exemption calculator",
       intro:
-        "Metro classification changes your HRA cap, and it changes what “enough” means too — compare a Mumbai (metro) and Bengaluru (non-metro, for this rule) scenario, then run your own rent through the calculator.",
+        "Your city changes the HRA cap (50% in eight listed cities from Tax Year 2026–27, 40% elsewhere) and it changes what “enough” means too — compare a Mumbai and a Gurugram scenario, then run your own rent through the calculator.",
     },
   ],
   [

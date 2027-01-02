@@ -26,10 +26,10 @@ Monetization: Google AdSense slots, optional GA4/Plausible analytics, consent-ga
 | Calculator registry | `lib/calculator-registry.ts` |
 | Ads | `components/ads/AdSlot.tsx`, `components/ads/ThirdPartyRootScripts.tsx` |
 | Consent | `lib/consent.ts`, `components/privacy/ConsentBannerShell.tsx` |
-| IndexNow | `lib/indexnow.ts`, `app/api/indexnow/route.ts`, `app/[indexnowKey]/route.ts` |
+| IndexNow | `lib/indexnow.ts`, `app/api/indexnow/route.ts`, `app/api/indexnow-key/route.ts` |
 | Redirects + domain | `next.config.ts` |
 
-Rendering: nearly everything is statically prerendered. Only `ads.txt`, `api/indexnow`, and `[indexnowKey]` are dynamic route handlers.
+Rendering: nearly everything is statically prerendered. Only `ads.txt`, `api/indexnow`, and `api/indexnow-key` are dynamic route handlers. The public IndexNow file remains `/{INDEXNOW_KEY}.txt` via a rewrite so unknown URLs still use `app/not-found.tsx`.
 
 State: React `useState` in client calculator components; `localStorage` for consent. No Redux, no Zustand, no database.
 
@@ -115,7 +115,7 @@ Run before marking any task complete:
 
 **AdSense approval flow:** Add `NEXT_PUBLIC_ADSENSE_CLIENT_ID` first (triggers `ads.txt` and the AdSense script), then set `NEXT_PUBLIC_ENABLE_AD_SLOTS=true` after Google approves the site. Enabling slots before approval serves placeholder divs to real users.
 
-**IndexNow:** `INDEXNOW_KEY` must match the filename served at `/{key}.txt`. The key is served by `app/[indexnowKey]/route.ts` using the same env var — they stay in sync automatically. If the key is rotated in the env, re-submit the key file URL to search engines.
+**IndexNow:** `INDEXNOW_KEY` must match the filename served at `/{key}.txt`. `next.config.ts` rewrites that file to `app/api/indexnow-key/route.ts` using the same env var. If the key is rotated, redeploy so the rewrite updates, then re-submit the key file URL to search engines. Do not restore a root `[param]` route handler; it swallows unknown public URLs.
 
 **Post-deploy smoke checks:**
 - `/robots.txt` — contains correct sitemap URL with `https://www.` host

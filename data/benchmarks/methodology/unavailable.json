@@ -1,0 +1,10 @@
+{
+  "ageCohorts": {
+    "status": "unavailable",
+    "reason": "PLFS 2025 published earnings tables reviewed for this release do not include a regular-salaried earnings-by-age table."
+  },
+  "regularSalariedIndustryEarnings": {
+    "status": "unavailable",
+    "reason": "Table 52 publishes casual-labour daily wages by industry, not regular wage/salaried monthly earnings."
+  }
+}

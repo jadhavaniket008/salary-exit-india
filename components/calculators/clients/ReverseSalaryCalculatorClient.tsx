@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import { Button, Card, FormField, Input } from "@/components/ui";
+import { Card, FormField, Input } from "@/components/ui";
 import { ResultReveal } from "@/components/motion/ResultReveal";
+import { ResultNextSteps } from "@/components/content/ResultNextSteps";
 import {
   AssumptionsBlock,
   CalculatorPageLayout,
@@ -16,6 +17,8 @@ import {
   WorkedExample,
 } from "@/components/calculators";
 import { trackCalculatorStarted, trackCalculatorUse } from "@/lib/analytics/client";
+import { CalculatorShare } from "@/components/sharing/CalculatorShare";
+import { reverseSalaryCards } from "@/lib/sharing/calculator-cards";
 import { computeRequiredCtcForInHand } from "@/lib/calculators/reverse-salary";
 import { DEFAULT_BASIC_DA_SHARE_OF_GROSS } from "@/lib/config/salary-reality-heuristics";
 import { DEFAULT_PROFESSIONAL_TAX_ANNUAL_ESTIMATE } from "@/lib/config/professional-tax";
@@ -272,6 +275,12 @@ export function ReverseSalaryCalculatorClient() {
                 ))}
               </ul>
             </CollapsibleBreakdown>
+            <CalculatorShare
+              tool="reverse-salary"
+              path={ROUTES.reverseSalaryCalculator}
+              cards={reverseSalaryCards({ inHandMonthly: result.achievedMonthlyInHand, requiredAnnualCtc: result.requiredAnnualCtc })}
+            />
+            <ResultNextSteps path={ROUTES.reverseSalaryCalculator} className="mt-4" />
           </ResultReveal>
         )}
       </section>

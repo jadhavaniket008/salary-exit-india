@@ -3,6 +3,8 @@ import { Lpa12CalculatorLink } from "@/components/content/Lpa12CalculatorLink";
 import { Lpa45ToolLinks } from "@/components/content/Lpa45ToolLinks";
 import Link from "next/link";
 import { Container, Section } from "@/components/ui";
+import { NextStepLinks } from "@/components/content/NextStepLinks";
+import { journeyPath } from "@/lib/journeys";
 import { BreadcrumbNav } from "@/components/content/BreadcrumbNav";
 import { JsonLd } from "@/components/content/JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
@@ -203,6 +205,21 @@ export function LpaLandingTemplate({ config }: Props) {
               <strong>{formatInr(result.estimatedTotalTaxAnnual)}</strong>.
             </p>
           </section>
+
+          <NextStepLinks
+            links={[
+              {
+                href:
+                  config.lpa === 12
+                    ? `${ROUTES.salaryHikeCalculator}?scenario=hike-12l-20pct`
+                    : ROUTES.salaryHikeCalculator,
+                label: config.lpa === 12 ? "What does a 20% hike on ₹12 LPA change?" : `What would a hike from ₹${config.lpa} LPA change?`,
+              },
+              { href: ROUTES.salaryCityComparison, label: "Compare this salary across two cities" },
+              { href: ROUTES.salaryNegotiation, label: `Work out what to ask for above ₹${config.lpa} LPA` },
+              { href: journeyPath("compare-offers"), label: "All tools for comparing job offers" },
+            ]}
+          />
 
           <section className="rounded-xl border border-border bg-surface p-4">
             <h2 className="text-base font-semibold text-foreground">

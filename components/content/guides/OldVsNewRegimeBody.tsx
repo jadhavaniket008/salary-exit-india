@@ -8,8 +8,7 @@ export function OldVsNewRegimeBody() {
       <p>
         Choosing between the old and new tax regimes is the single biggest tax decision most salaried employees
         in India make each year — and most people make it without running the numbers. The difference in annual
-        tax liability can range from negligible to ₹40,000–₹80,000/year at mid-level incomes, entirely
-        depending on your specific deduction profile. This guide explains the structural difference and gives
+        tax liability can range from nothing to more than ₹1 lakh a year, depending on your income and deductions. This guide explains the structural difference and gives
         you a framework for deciding — not a blanket recommendation.
       </p>
       <p>
@@ -49,8 +48,7 @@ export function OldVsNewRegimeBody() {
       <ul>
         <li>
           You pay significant rent and qualify for HRA exemption. For a ₹18 LPA gross employee paying
-          ₹20,000/month rent in a metro, HRA exemption can reduce taxable income by ₹1.5–2L, which is
-          substantial enough to swing the comparison.
+          ₹20,000/month rent, HRA exemption can reduce taxable income by about ₹1.5L. That helps, but at this income it is not enough on its own.
         </li>
         <li>
           You have a home loan with significant interest outgo (Section 24(b) deduction up to ₹2L for
@@ -58,8 +56,7 @@ export function OldVsNewRegimeBody() {
         </li>
         <li>
           You maximize the Section 123 / earlier-80C bucket (₹1.5L), contribute ₹50,000 to NPS
-          (80CCD(1B)-style), and pay health insurance premiums. If total deductions exceed ₹4–5L, old
-          regime often wins at ₹15–25 LPA gross.
+          (Section 124, earlier 80CCD(1B)), and pay health insurance premiums. The old regime only wins once deductions beyond its ₹50,000 standard deduction pass the break-even: about ₹5.4L at ₹15 LPA, ₹6.4L at ₹18 LPA and ₹8L at ₹25 LPA and above.
         </li>
       </ul>
 
@@ -100,18 +97,15 @@ export function OldVsNewRegimeBody() {
       <h2 id="worked-example">A worked example: ₹18 LPA gross</h2>
       <p>
         New regime (Tax Year 2026–27 / FY 2026–27): Gross ₹18L, standard deduction ₹75,000 → taxable
-        income ₹17.25L. Tax on ₹17.25L under new regime slabs (approx.) = ~₹2.2L before cess, ~₹2.29L
-        after 4% cess. Monthly TDS ≈ ₹19,100.
+        income ₹17.25L. Slab tax on ₹17.25L is ₹1,45,000, or ₹1,50,800 after 4% cess. Monthly TDS ≈ ₹12,567.
       </p>
       <p>
         Old regime: Same ₹18L gross, standard deduction ₹50,000, HRA exemption ₹1.4L (typical metro),
         Section 123 / earlier-80C ₹1.5L, health-insurance style ₹25,000, NPS additional ₹50,000 →
-        taxable income ≈ ₹14.1L. Old regime tax ≈ ₹2.45L after cess. Monthly TDS ≈ ₹20,400.
+        taxable income ₹13.85L. Old regime tax is ₹2,37,120 after cess. Monthly TDS ≈ ₹19,760.
       </p>
       <p>
-        In this case, new regime produces slightly lower tax. But add a home loan with ₹2L interest
-        deduction and the old regime flips ahead. The numbers depend heavily on individual deduction
-        profiles — which is why there is no universal answer.
+        In this case the new regime is ₹86,320 cheaper. Adding ₹2L of home-loan interest brings old-regime tax down to ₹1,74,720, which is still ₹23,920 more than the new regime. The answer depends on your own deductions, so compare both.
       </p>
       <p>
         Run your exact numbers in the{" "}
@@ -123,9 +117,7 @@ export function OldVsNewRegimeBody() {
 
       <h2 id="telling-employer">How to tell your employer your regime choice</h2>
       <p>
-        You communicate your regime choice to your employer via Form 12BB (Declaration by Employee). Most
-        large companies have an internal payroll portal where you declare regime at the start of the tax /
-        financial year (April) and submit investment proofs in January–February. For the old regime, you
+        You tell your employer your regime choice, usually through the payroll portal, at the start of the tax / financial year (April). Claims such as HRA and Section 123 investments go on Form 124 (earlier Form 12BB), with proofs submitted when payroll asks for them, often in January–February. For the old regime, you
         will also need to provide proof of rent paid (for HRA) and investment details for Section 123 /
         earlier-80C and related deductions. Keep documents ready for your employer&apos;s verification
         process.

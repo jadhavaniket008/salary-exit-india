@@ -15,7 +15,11 @@ import {
   ValidationSummary,
   WorkedExample,
 } from "@/components/calculators";
-import { trackOfferCompareSubmit } from "@/lib/analytics/client";
+import { trackCalculatorUse, trackOfferCompareSubmit } from "@/lib/analytics/client";
+import { trackEvent } from "@/lib/analytics/events";
+import { CalculatorShare } from "@/components/sharing/CalculatorShare";
+import { offerCards } from "@/lib/sharing/calculator-cards";
+import { ROUTES } from "@/lib/routes";
 import { compareOffers } from "@/lib/calculators/offer-comparison";
 import { formatInr } from "@/lib/format-inr";
 import { sanitizeNumber } from "@/lib/validation/sanitize";
@@ -155,6 +159,8 @@ export function OfferComparisonCalculatorClient() {
     setResult(out);
     setShowResult(true);
     trackOfferCompareSubmit();
+    trackCalculatorUse("offerComparison");
+    trackEvent("scenario_compared", { tool: "offer-comparison" });
   }
 
   function updateRow(id: string, patch: Partial<Row>) {
@@ -268,7 +274,7 @@ export function OfferComparisonCalculatorClient() {
             Enter at least two comparable offers. The ranking is only as good as your in-hand estimates.
           </div>
         ) : (
-          <ResultReveal show={showResult && !!result}>
+          <ResultReveal show={showResult && !!result} className="space-y-4">
             <OfferInHandBars
               rows={result.rows.map((r) => ({
                 label: r.label,
@@ -323,13 +329,13 @@ export function OfferComparisonCalculatorClient() {
               ))}
             </ul>
           </CollapsibleBreakdown>
+            <CalculatorShare tool="offer-comparison" path={ROUTES.offerComparisonCalculator} cards={offerCards(result.rows)} />
           </ResultReveal>
         )}
       </section>
 
-      {showResult && result && process.env.NEXT_PUBLIC_ENABLE_OFFER_REVIEW_CTA === "true" && (
-        <OfferReviewCta />
-      )}
+      {/* Optional paid review, gated by env; it never receives calculator inputs. */}
+      {showResult && result && <OfferReviewCta />}
 
       <AssumptionsBlock bullets={assumptionBullets} />
 

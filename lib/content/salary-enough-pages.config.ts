@@ -1,4 +1,4 @@
-﻿/**
+/**
  * “Is ₹X LPA enough in [city]?” — decision-intent SEO layer.
  * Add rows here to scale; scenario fields drive Salary Reality Check prefill + server-side preview.
  */
@@ -115,11 +115,11 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "Should I use this page for tax filing?",
         answer:
-          "No. It’s a planning and decision view. Use Form 16, AIS, and a qualified professional for filing.",
+          "No. It’s a planning and decision view. Use Form 130 (earlier Form 16), AIS, and a qualified professional for filing.",
       },
     ],
     realityCheckParagraphs: [
-      "At ₹10 LPA, Bengaluru’s new-regime take-home is approximately ₹82,000–₹85,000/month. After ₹28,000 rent and moderate lifestyle spend, the savings line is thin — near zero or marginally positive for a solo renter. The model does not flatter: this gross in this city at this rent leaves very little buffer for unexpected costs, and any lifestyle upgrade to even a mild premium tier produces a negative month. The numbers are not broken — they are honest about how difficult a solo ₹28k lease is at ₹10 LPA gross.",
+      "At ₹10 LPA, Bengaluru’s new-regime take-home is about ₹80,100/month. After ₹28,000 rent and moderate lifestyle spend, the savings line is thin, at about ₹11,100 a month for a solo renter. The model does not flatter: this gross in this city at this rent leaves very little buffer for unexpected costs, and any lifestyle upgrade to even a mild premium tier produces a negative month. The numbers are not broken — they are honest about how difficult a solo ₹28k lease is at ₹10 LPA gross.",
       "Bengaluru’s rental corridors near ₹10 LPA employment hubs — Whitefield, Electronic City, Outer Ring Road IT parks — frequently quote ₹25k–₹35k for a 1BHK in mid-tier societies. The ₹28k anchor is not an outlier; it is the realistic floor for a private solo flat in many of these areas. The common workaround is a shared flat, which halves the individual rent line and changes the savings story entirely — but shared leases require a known and stable co-tenant, which is non-trivial to arrange quickly when relocating to a new city. Factor search time, deposit advance, and brokerage into your move-in liquidity separately.",
       "This page is most useful if you are evaluating whether to accept a ₹10 LPA Bengaluru offer early in your career, or deciding whether to hold for a higher gross before relocating. The model’s answer is: doable with sharing and discipline, tight without. If the role has clear ₹14L–₹18L growth in two to three years, the early compromise may be worth it. If the gross is likely to plateau near this band for an extended period, the math supports either a lower-rent city or a higher offer floor as a starting condition.",
     ],
@@ -158,7 +158,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     whoThisWorksFor:
       "Campus hires and early switches evaluating Bengaluru offers, or anyone comparing ₹12L here vs another city — especially if you can optimize rent or don’t need a solo premium flat.",
     whenEnoughVsNot:
-      "Looks enough on this model when two people share the ₹27k anchor (bringing individual cost to ₹13k–₹14k) or when your real rent comes in below ₹22k. The move-in cash trap — brokerage plus 2–3 months deposit often requires ₹80k–₹108k upfront on a ₹92k take-home — hits before the first month's rent does. Breaks the moment you require solo occupancy in a core Bengaluru corridor at ₹27k+ while carrying any outstanding loan on the same gross.",
+      "Looks enough on this model when two people share the ₹27k anchor (bringing individual cost to ₹13k–₹14k) or when your real rent comes in below ₹22k. The move-in cash trap — brokerage plus 2–3 months deposit often requires ₹80k–₹108k upfront on a ₹96.8k take-home — hits before the first month's rent does. Breaks the moment you require solo occupancy in a core Bengaluru corridor at ₹27k+ while carrying any outstanding loan on the same gross.",
     majorTradeoffs: [
       "PG/shared vs solo: same CTC, totally different monthly pressure.",
       "Core micro-markets vs commute: rent drops with distance — time cost isn’t priced in rupees here.",
@@ -185,12 +185,12 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "Should I use this for tax filing?",
         answer:
-          "No. Planning and education only — use Form 16 and a qualified professional for filing.",
+          "No. Planning and education only — use Form 130 (earlier Form 16) and a qualified professional for filing.",
       },
     ],
     realityCheckParagraphs: [
-      "At ₹12 LPA, Bengaluru's new-regime take-home is approximately ₹92,000–₹95,000/month. After ₹27,000 rent and moderate lifestyle spend, savings land near ₹8,000–₹18,000/month for a single earner — marginally positive but fragile. The buffer evaporates with one large unexpected expense, and any upgrade toward premium discretionary spend produces a near-zero month. The model is calibrated at the lower-middle of the solo-rent range for this city; your actual listing determines which side of this estimate you land on.",
-      "Bengaluru's move-in cash requirement is where ₹12 LPA first feels real. Standard brokerage of one month's rent (₹27,000) plus a two-to-three month deposit means ₹81,000–₹108,000 required before first month's payslip. On a ₹92,000 take-home arriving from zero savings in a new city, assembling that corpus takes three to four months of deferred spending or family support. Many ₹12 LPA earners manage this via prior savings or a family bridge; if you are starting from scratch, budget the liquidity gap separately and do not underestimate it.",
+      "At ₹12 LPA, Bengaluru's new-regime take-home is about ₹96,800/month. After ₹27,000 rent and moderate lifestyle spend, about ₹28,800/month is left for a single earner. The buffer evaporates with one large unexpected expense, and moving to the premium spend tier turns the month slightly negative. The model is calibrated at the lower-middle of the solo-rent range for this city; your actual listing determines which side of this estimate you land on.",
+      "Bengaluru's move-in cash requirement is where ₹12 LPA first feels real. Standard brokerage of one month's rent (₹27,000) plus a two-to-three month deposit means ₹81,000–₹108,000 required before first month's payslip. On a ₹96,800 take-home arriving from zero savings in a new city, assembling that corpus takes three to four months of deferred spending or family support. Many ₹12 LPA earners manage this via prior savings or a family bridge; if you are starting from scratch, budget the liquidity gap separately and do not underestimate it.",
       "This page is most useful if you are comparing a ₹12 LPA Bengaluru offer with another city or trying to understand the roommate-vs-solo trade-off. With a known co-tenant, the rent line halves and savings roughly double — the model is structurally different on shared rent. The 'depends' verdict means exactly this: with a ₹13k–₹14k individual rent share, ₹12 LPA in Bengaluru is fine; for a solo ₹27k lease, it is tight and leaves almost no margin for goal-based savings.",
     ],
   },
@@ -258,7 +258,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹15 LPA, Pune’s new-regime take-home is approximately ₹1,05,000–₹1,08,000/month. After ₹20,000 rent and moderate lifestyle spend, modeled savings sit near ₹25,000–₹32,000/month for a single earner. That is meaningfully stronger than Bengaluru at the same gross and similar rent — Pune’s lower rent floor is a real financial advantage at this band, not just a city-folklore claim.",
+      "At ₹15 LPA, Pune’s new-regime take-home is about ₹1,13,700/month. After ₹20,000 rent and moderate lifestyle spend, modeled savings sit near ₹52,700/month for a single earner. That is meaningfully stronger than Bengaluru at the same gross and similar rent — Pune’s lower rent floor is a real financial advantage at this band, not just a city-folklore claim.",
       "Pune’s micro-market bifurcation is the variable that most affects whether this model’s answer is your answer. The Hinjewadi-Baner-Wakad-Kothrud belt — where most IT jobs cluster — keeps decent 1BHK rents in the ₹17k–₹24k range, and the ₹20k anchor in this model is realistic for that corridor. The inner-city premium zone (Koregaon Park, Kalyani Nagar, Viman Nagar) quotes ₹30k–₹45k for comparable quality. Where you rent determines your version of ‘is ₹15 LPA enough in Pune’ more than the gross itself — if your job is in Hinjewadi, renting in Koregaon Park for the lifestyle is a ₹12k–₹20k monthly penalty with no cash-flow benefit.",
       "This page is most useful for people evaluating a ₹15 LPA Pune offer against a Bengaluru or Hyderabad counter-offer at the same gross, or for professionals benchmarking Pune before their first or second switch. At this band, Pune’s numbers compare favourably on paper. The question the model cannot answer is long-term career trajectory — Bengaluru’s product company density creates more optionality at senior IC levels, but at ₹15 LPA and earlier career stages, Pune’s employer market is broad enough that it is not a material constraint.",
     ],
@@ -327,7 +327,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹20 LPA, Bengaluru’s new-regime take-home is approximately ₹1,37,000–₹1,42,000/month. After ₹35,000 rent and moderate lifestyle spend, modeled savings sit near ₹30,000–₹42,000/month for a single earner. That is a meaningful surplus — materially more than ₹15 LPA at similar rent, and enough for visible progress toward financial goals if spend stays disciplined.",
+      "At ₹20 LPA, Bengaluru’s new-regime take-home is about ₹1,47,400/month. After ₹35,000 rent and moderate lifestyle spend, modeled savings sit near ₹71,400/month for a single earner. That is a meaningful surplus — materially more than ₹15 LPA at similar rent, and enough for visible progress toward financial goals if spend stays disciplined.",
       "At ₹20 LPA, Bengaluru lifestyle inflation is the primary risk rather than the rent itself. People at this gross often cohabit social circles with ₹30L–₹40L peers — restaurant norms, weekend travel expectations, and living standards differ, and ‘moderate’ in this model can feel like ‘basic’ in practice. The embedded calculator makes this visible: switch to premium tier and see how much the savings number drops. The rent line and the tier are both choices; the model prices them honestly so the decision is made consciously rather than by drift.",
       "This page is most useful for ICs at mid-senior levels evaluating a Bengaluru offer before negotiating or accepting. At ₹20 LPA with ₹35k rent, the verdict is genuinely positive — savings exist and goals are reachable. The three decisions that most commonly erode this: adding a car EMI (₹12k–₹18k/month fixed), upgrading to premium lifestyle (₹15k–₹25k higher than moderate), or upgrading rent to ₹50k+ for a better address. All three are visible in the embedded tool before you sign a lease or take delivery on a vehicle."
     ],
@@ -396,7 +396,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹25 LPA, Hyderabad’s new-regime take-home is approximately ₹1,68,000–₹1,72,000/month. After ₹28,000 rent and moderate lifestyle spend, modeled savings sit near ₹55,000–₹68,000/month for a single earner. That is one of the strongest savings positions on this site at ₹25 LPA, reflecting Hyderabad’s genuine rent advantage relative to Bengaluru or Mumbai at this gross.",
+      "At ₹25 LPA, Hyderabad’s new-regime take-home is about ₹1,78,500/month. After ₹28,000 rent and moderate lifestyle spend, modeled savings sit near ₹1,09,500/month for a single earner. That is one of the strongest savings positions on this site at ₹25 LPA, reflecting Hyderabad’s genuine rent advantage relative to Bengaluru or Mumbai at this gross.",
       "Hyderabad’s employer shuttle network is a meaningful financial differentiator at ₹25 LPA. Large tech and GCC campuses in HITEC City, Raheja Mindspace, and the Financial District run free or subsidised buses from major residential hubs — Kondapur, Madhapur, Manikonda. If your employer covers commute, the model’s metro-band estimate overstates your actual transport spend by ₹3,000–₹6,000/month. At ₹25 LPA this is a secondary variable — not the primary driver — but it is worth confirming before finalising a budget.",
       "This page is most useful for experienced professionals cross-shopping Hyderabad against Bengaluru or Pune at a similar gross, or for those returning from abroad and benchmarking rupee cost of living. At ₹25 LPA in Hyderabad, the savings picture is clearly positive without heroic discipline. What the model cannot answer is whether ₹25 LPA is the right market benchmark for your role in Hyderabad’s GCC or product ecosystem — for that, cross-reference Levels.fyi or Glassdoor for your specific company and stack before accepting."
     ],
@@ -466,7 +466,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹12 LPA, Hyderabad's new-regime take-home is approximately ₹92,000–₹95,000/month. After ₹22,000 rent and moderate lifestyle spend, modeled savings sit near ₹12,000–₹22,000/month for a single earner. The model is positive but thinner than it looks because Hyderabad's IT corridor rents have risen: ₹22k is at the lower end of what a decent solo flat in Madhapur or Kondapur costs in 2025–26, and many early-career professionals share a flat specifically because the ₹22k anchor is hard to hit solo in those micro-markets.",
+      "At ₹12 LPA, Hyderabad's new-regime take-home is about ₹96,800/month. After ₹22,000 rent and moderate lifestyle spend, modeled savings sit near ₹33,800/month for a single earner. The margin can be thinner than it looks because Hyderabad's IT corridor rents have risen: ₹22k is at the lower end of what a decent solo flat in Madhapur or Kondapur costs in 2025–26, and many early-career professionals share a flat specifically because the ₹22k anchor is hard to hit solo in those micro-markets.",
       "Hyderabad's Gachibowli-Madhapur-Kondapur belt is where most ₹12 LPA IT and GCC roles are physically located, and it is also where rent appreciation has been most aggressive in recent years. A ₹22k anchor was realistic for much of 2022–23; by 2025–26, solo listings in those corridors frequently quote ₹25k–₹32k for a 1BHK. If your role is in the older HITEC City edge or a company that runs shuttles from Manikonda or Narsingi, you may still reach the ₹22k anchor — but verify before banking on it. The rent field in the embedded calculator is the first dial to change if your shortlist reads higher.",
       "This page is most useful for early-career hires comparing a Hyderabad offer with Bengaluru or Pune options at the same gross. Hyderabad's structural rent advantage at ₹12 LPA is real but smaller than many people assume once you price the Gachibowli belt accurately. The model is honest at the ₹22k anchor; if your actual shortlist starts at ₹27k, adjust the rent input and re-read the savings line before forming a view on whether the offer is viable.",
     ],
@@ -536,7 +536,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹15 LPA, Hyderabad’s new-regime take-home is approximately ₹1,05,000–₹1,08,000/month. After deducting ₹24,000 in rent and moderate lifestyle spend, modeled savings sit in the ₹18,000–₹25,000/month range for a disciplined single earner. That is a real surplus — but only if rent stays at the ₹24k anchor. Bump rent to ₹35k for a premium society flat in Gachibowli or Jubilee Hills, and the surplus nearly halves. The model is honest at the stated rent; the challenge is finding that rent in the IT corridor without significant compromise on flat quality.",
+      "At ₹15 LPA, Hyderabad’s new-regime take-home is about ₹1,13,700/month. After deducting ₹24,000 in rent and moderate lifestyle spend, modeled savings sit at about ₹48,700/month for a disciplined single earner. That is a real surplus — but only if rent stays at the ₹24k anchor. Bump rent to ₹35k for a premium society flat in Gachibowli or Jubilee Hills, and the surplus falls by ₹11,000 a month. The model is honest at the stated rent; the challenge is finding that rent in the IT corridor without significant compromise on flat quality.",
       "Hyderabad’s employer shuttle network is a genuine financial differentiator at this gross. Several large IT campuses in HITEC City, Raheja Mindspace, and the Financial District run free or subsidised buses from major residential hubs — Kondapur, Madhapur, Manikonda. If your employer operates one of these routes, your commute cost drops from ₹3,000–₹6,000/month to near zero. This single variable can shift monthly savings by more than a full tax regime switch. The calculator’s default commute band does not account for employer shuttles — verify before comparing city models or accepting an offer.",
       "This page is most useful if you are answering one decision: is ₹15 LPA enough to rent a reasonable flat in Hyderabad and still save? The answer is yes, if you stay in the ₹20k–₹28k rent corridor and avoid car EMIs on top. It does not help you judge if ₹15 LPA is a fair market offer for your experience level in Hyderabad’s GCC or product ecosystem — for that, cross-check role-specific salary bands on Levels.fyi or Glassdoor before negotiating. The cash-flow picture is clear; the market benchmarking question requires a different source.",
     ],
@@ -606,7 +606,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹18 LPA, Pune's new-regime take-home is approximately ₹1,23,000–₹1,27,000/month. After ₹24,000 rent and moderate lifestyle spend, modeled savings sit near ₹28,000–₹38,000/month for a single earner. That is a workable position — better than Bengaluru at similar rent, though not as wide as Hyderabad where the ₹22k–₹24k rent band anchors lower.",
+      "At ₹18 LPA, Pune's new-regime take-home is about ₹1,34,200/month. After ₹24,000 rent and moderate lifestyle spend, modeled savings sit near ₹69,200/month for a single earner. That is a workable position — better than Bengaluru at similar rent, though not as wide as Hyderabad where the ₹22k–₹24k rent band anchors lower.",
       "Pune at ₹18 LPA has a specific tension around vehicle ownership. Unlike Bengaluru or Mumbai where metro connectivity is a genuine alternative for much of the IT belt, Pune's metro is still expanding and large employment zones — Hinjewadi Phase 2–3, Magarpatta, and Kharadi — are not uniformly connected. Car or two-wheeler ownership is common among mid-level professionals, and the combined fuel, maintenance, and insurance cost runs ₹5,000–₹10,000/month for a car — costs that sit in 'discretionary' in this model but feel non-discretionary in practice. If you own a vehicle, mentally shift ₹5k–₹8k from optional to fixed before reading the savings line.",
       "This page is most useful for mid-level professionals deciding between Pune stability and a Bengaluru offer at similar gross, or for people who have outgrown the ₹12L–₹15L band and want a clear picture of what ₹18 LPA feels like in Pune's rental market. The ₹24k rent anchor is honest for shared 2BHKs in Baner, Pashan, and Wakad — it is on the aggressive side for solo living in Koregaon Park or Kalyani Nagar. The 'depends' verdict is accurate: it depends primarily on whether you can rent at or below the anchor and avoid stacking a large vehicle EMI on top.",
     ],
@@ -676,7 +676,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹20 LPA, Pune’s new-regime take-home is approximately ₹1,37,000–₹1,42,000/month. After ₹28,000 rent and moderate lifestyle spend, modeled savings sit near ₹38,000–₹50,000/month for a single earner. That is one of the stronger savings outcomes on this site at ₹20 LPA — the combination of a solid gross and Pune’s rent floor produces genuine headroom that the same gross struggles to deliver in Bengaluru at equivalent rent.",
+      "At ₹20 LPA, Pune’s new-regime take-home is about ₹1,47,400/month. After ₹28,000 rent and moderate lifestyle spend, modeled savings sit near ₹78,400/month for a single earner. That is one of the stronger savings outcomes on this site at ₹20 LPA — the combination of a solid gross and Pune’s rent floor produces genuine headroom that the same gross struggles to deliver in Bengaluru at equivalent rent.",
       "Pune’s rent elasticity is the city-specific variable that most improves this scenario relative to Bengaluru. While Bengaluru’s desirable IT corridors price ₹35k–₹55k for comparable flats, Pune’s mid-senior professional zone — Baner, Aundh, Kothrud, Wakad — keeps 2BHK rents in the ₹22k–₹32k range for decent quality. The ₹28k anchor in this model reflects the upper end of that band for a solo lease. If you negotiate a ₹24k or ₹25k lease instead, monthly savings increase by ₹3,000–₹4,000 directly — a meaningful difference over a year.",
       "This page is most useful for senior ICs and leads comparing a ₹20 LPA Pune offer to Bengaluru packages at the same or slightly higher gross, or for remote workers considering Pune as a base for a better monthly savings rate. The ‘yes’ verdict is earned at this gross and rent combination. The main risks to that verdict: upgrading lifestyle to premium without a gross upgrade (reduces savings by ₹15k–₹25k), adding a car EMI (₹12k–₹18k/month), or chasing rent in the Koregaon Park belt (adds ₹10k–₹20k to fixed costs). Use the embedded calculator to run each scenario before committing.",
     ],
@@ -692,7 +692,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     seo: {
       title: "Is 15 LPA Good in Bangalore? ₹1.14L In-Hand vs ₹30K Rent",
       description:
-        "15 LPA in Bangalore: ₹1,13,700/month in-hand, ₹30k rent, ~₹42.8k savings/month (moderate lifestyle). Edit the model for your actual rent and spend — see if it's enough.",
+        "15 LPA in Bangalore: ₹1,13,700/month in-hand, ₹30k rent, ~₹42.7k savings/month (moderate lifestyle). Edit the model for your actual rent and spend — see if it's enough.",
       keywords: [
         "is 15 lpa enough in bangalore",
         "is 15 lpa good in bangalore",
@@ -703,7 +703,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       ],
     },
     answerHeadline:
-      "On this model, ₹15 LPA gross is workable in Bengaluru — about ₹43,867/month left after tax, PF, ₹30k rent, and a moderate lifestyle. Solo renters in pricier corridors or premium-tier spend will feel it tighter than this default.",
+      "On this model, ₹15 LPA gross is workable in Bengaluru — about ₹42,700/month left after tax, PF, ₹30k rent, and a moderate lifestyle. Solo renters in pricier corridors or premium-tier spend will feel it tighter than this default.",
     leadParagraph:
       "If you’re asking whether ₹15 LPA is “enough” in Bengaluru, the straight answer is: it depends almost entirely on rent and whether you’ll share a flat or commute from farther out. Fifteen LPA is a crowded campus-to-first-switch band — we stress-test ₹30,000/month rent with moderate spend so you can see cash flow after tax and PF, not vibes.",
     whyParagraph:
@@ -764,7 +764,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     seo: {
       title: "Is 25 LPA Good in Bangalore? ₹40K Rent Reality Check",
       description:
-        "25 LPA in Bangalore: ~₹1.82L/month in-hand, ₹40k rent. Comfortable but Bangalore expenses add up — see the real savings model for 2026. Fully editable.",
+        "25 LPA in Bangalore: ~₹1.78L/month in-hand, ₹40k rent. Comfortable but Bangalore expenses add up — see the real savings model for 2026. Fully editable.",
       keywords: [
         "is 25 lpa good in bangalore",
         "25 lakh salary bangalore",
@@ -818,7 +818,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹25 LPA, Bengaluru’s new-regime take-home is approximately ₹1,68,000–₹1,72,000/month. After ₹40,000 rent and moderate lifestyle spend, modeled savings sit near ₹35,000–₹48,000/month. The ₹40k rent anchor is a deliberate stress test — if your actual lease is closer to ₹28k–₹32k, the surplus is materially higher. The model assumes you are renting a decent solo or small-family flat in a mid-tier corridor, not a budget PG or a premium tower.",
+      "At ₹25 LPA, Bengaluru’s new-regime take-home is about ₹1,78,500/month. After ₹40,000 rent and moderate lifestyle spend, modeled savings sit near ₹97,500/month. The ₹40k rent anchor is a deliberate stress test — if your actual lease is closer to ₹28k–₹32k, the surplus is materially higher. The model assumes you are renting a decent solo or small-family flat in a mid-tier corridor, not a budget PG or a premium tower.",
       "Bengaluru at ₹25 LPA has a rent segmentation problem: the same gross on two different rent lines produces radically different financial outcomes. Premium tower clusters near Whitefield, Sarjapur Road, and ORR frequently quote ₹45k–₹65k for 2BHKs with amenities, while older stock or slightly outer pockets can be ₹28k–₹35k for comparable floor area. The ₹40k anchor is already at the high end of sensible choices for this gross. The financial risk at ₹25 LPA is not affordability — it is the tendency to anchor rent to peer social circles rather than to the savings goals the gross actually supports.",
       "This page is most useful for senior ICs and tech leads benchmarking a Bengaluru package before negotiating or deciding between offers. At ₹25 LPA, Bengaluru works financially — the ‘yes’ verdict is defensible at ₹40k rent and moderate spend. The three decisions that most commonly erode it: upgrading rent to ORR prestige buildings (adds ₹8k–₹20k to fixed costs), adding a car EMI (₹12k–₹18k/month), or drifting to premium lifestyle spend (₹15k–₹25k higher than moderate). All three are visible in the embedded calculator before you commit.",
     ],
@@ -834,7 +834,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     seo: {
       title: "Is ₹20 LPA Good in Mumbai? ₹1.4L in-hand vs ₹42k rent — honest check",
       description:
-        "20 LPA Mumbai reality: ₹1,47,633/month in-hand, ₹42k rent, ~₹66k savings/month (moderate lifestyle). Fully editable Salary Reality Check with actual Mumbai rent bands.",
+        "20 LPA Mumbai reality: ₹1,47,425/month in-hand, ₹42k rent, ~₹64k savings/month (moderate lifestyle). Fully editable Salary Reality Check with actual Mumbai rent bands.",
       keywords: [
         "is 20 lpa enough in mumbai",
         "is 20 lpa good in mumbai",
@@ -844,7 +844,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       ],
     },
     answerHeadline:
-      "On this model, ₹20 LPA gross is workable in Mumbai — about ₹65,625/month left after tax, PF, ₹42k rent, and a moderate lifestyle. It gets tight fast with premium rent, solo luxury pockets, or heavy EMIs outside this model.",
+      "On this model, ₹20 LPA gross is workable in Mumbai — about ₹64,400/month left after tax, PF, ₹42k rent, and a moderate lifestyle. It gets tight fast with premium rent, solo luxury pockets, or heavy EMIs outside this model.",
     leadParagraph:
       "Twenty LPA sounds strong on LinkedIn until you price Mumbai rent. We line up ₹42,000/month — plausible for many connected suburbs in a compact or shared setup, not for every sea-facing dream — then show where salary goes after tax, PF, and moderate day-to-day spend.",
     whyParagraph:
@@ -905,7 +905,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     seo: {
       title: "Is 30 LPA Good in Mumbai? ₹52K Rent, Full Savings Model",
       description:
-        "30 LPA in Mumbai: ~₹2.1L/month in-hand vs ₹52k rent. Mumbai is expensive — see what actually saves after rent, commute, and expenses in 2026.",
+        "30 LPA in Mumbai: ~₹2.07L/month in-hand vs ₹52k rent. Mumbai is expensive — see what actually saves after rent, commute, and expenses in 2026.",
       keywords: [
         "is 30 lpa good in mumbai",
         "30 lakh salary mumbai",
@@ -918,7 +918,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     leadParagraph:
       "Thirty LPA is a serious gross, yet Mumbai can make it feel ordinary once you price a family-sized flat or a sea-adjacent dream. We use ₹52,000/month rent — think upgraded solo or young family flat in many suburbs, not every sea-view listing — then stack moderate lifestyle spend on top.",
     whyParagraph:
-      "SalaryExit’s engine doesn’t model surcharge or every high-income tax wrinkle — treat outputs as directional. Even so, you’ll see how rent dominates the story: lower rent or leaner tier beats a slightly higher gross in another city if savings are the goal.",
+      "No surcharge applies at ₹30L salary-only income, but perquisites and other income can change the bill — treat outputs as directional. Even so, you’ll see how rent dominates the story: lower rent or leaner tier beats a slightly higher gross in another city if savings are the goal.",
     typicalSpendNotes: [
       "At ₹30L, tax complexity rises — compare with CTC→in-hand for your exact structure.",
       "₹52k may be low for premium island micro-markets — raise rent if that’s your hunt.",
@@ -948,9 +948,9 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
           "It’s strong nationally; in Mumbai it buys comfort, not automatic luxury — rent decides.",
       },
       {
-        question: "Why mention surcharge?",
+        question: "Does surcharge apply at ₹30 LPA?",
         answer:
-          "At ₹30L gross, real tax can exceed this simplified engine — validate with a tax advisor for filing.",
+          "Not on salary alone: surcharge starts above ₹50L of total taxable income. Perquisites or other income can still change your tax, so check before filing.",
       },
       {
         question: "Can I afford two kids’ schools on this model?",
@@ -959,7 +959,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹30 LPA, estimated take-home under simplified new-regime assumptions is approximately ₹1,95,000–₹2,05,000/month — note that surcharge begins to apply at this gross level, making the effective rate more complex than this model captures. After ₹52,000 rent and moderate lifestyle spend, modeled savings sit near ₹40,000–₹55,000/month for a single earner. That range is positive but compresses rapidly with a second earner, family spend, or any upgrade to premium lifestyle — and Mumbai’s social context makes ‘moderate’ harder to sustain at ₹30 LPA than the tier label implies.",
+      "At ₹30 LPA, estimated take-home under simplified new-regime assumptions is about ₹2,07,100/month; surcharge does not apply, because it starts above ₹50L of taxable income. After ₹52,000 rent and moderate lifestyle spend, modeled savings sit near ₹1,14,000/month for a single earner. That range is positive but compresses rapidly with a second earner, family spend, or any upgrade to premium lifestyle — and Mumbai’s social context makes ‘moderate’ harder to sustain at ₹30 LPA than the tier label implies.",
       "Mumbai’s train versus cab cost differential is the most location-dependent financial variable at ₹30 LPA. A professional living in Thane or Navi Mumbai with a BKC or Bandra Kurla office, commuting by local train, spends ₹800–₹1,500/month on commute. The same professional taking daily Ola or Uber because their Andheri flat requires it spends ₹5,000–₹10,000/month. This is not a quality-of-life judgment — it is a monthly cash variable that the model’s generic metro-band line cannot capture accurately. Where you sleep and how you commute changes the savings outcome by more than most salary negotiations.",
       "This page is most useful for senior professionals benchmarking a ₹30 LPA Mumbai offer against Bengaluru or Pune packages, or evaluating a promotion that brings gross into this range. At ₹30 LPA, Mumbai becomes financially viable rather than just famous for being hard. The ₹52k rent anchor captures a decent mid-suburb lifestyle — not island-adjacent luxury, but not a distant outer commute either. The ‘depends’ verdict reflects the real story: it depends on whether you choose train-accessible rent or cab-dependent premium corridors, and whether lifestyle tracks peer circles at this gross or is deliberately managed.",
     ],
@@ -1029,7 +1029,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹12 LPA, Noida's new-regime take-home is approximately ₹92,000–₹95,000/month. After ₹20,000 rent and moderate lifestyle spend, modeled savings sit near ₹12,000–₹22,000/month for a single earner in Noida — positive but thin. The model holds if your office is in Noida Sector 62, Sector 125, or the expressway belt and your rent is genuinely near the ₹20k anchor. Both conditions are specific: Noida's expressway sectors have pushed some listings well above ₹20k, and many professionals with Noida addresses actually commute cross-city.",
+      "At ₹12 LPA, Noida's new-regime take-home is about ₹97,000/month (no professional tax). After ₹20,000 rent and moderate lifestyle spend, modeled savings sit near ₹36,000/month for a single earner in Noida. The model holds if your office is in Noida Sector 62, Sector 125, or the expressway belt and your rent is genuinely near the ₹20k anchor. Both conditions are specific: Noida's expressway sectors have pushed some listings well above ₹20k, and many professionals with Noida addresses actually commute cross-city.",
       "Noida's distinctive financial challenge at ₹12 LPA is the cross-NCR commute cost. Greater Noida and Noida expressway sectors host growing IT and GCC employers, but many ₹12 LPA professionals commute to Gurugram, South Delhi, or central Delhi offices because NCR functions as one unified job market despite administrative boundaries. A Sector 62 Noida office to Sector 62 home is straightforward and low-cost. A Cyber City Gurugram office to Noida Sector 100 home can mean ₹6,000–₹10,000/month in Uber and cab spend plus two to three hours daily. The ₹20k rent anchor assumes your office and home are both in Noida's eastern or expressway belt — if that is not your situation, adjust commute significantly in the calculator before reading the verdict.",
       "This page is most useful for early-career professionals comparing a Noida-based offer with Bengaluru or Pune alternatives at the same gross, or for people with personal reasons to stay in NCR who want to understand the cash-flow reality at ₹12 LPA. The model is honest: ₹12 LPA works in Noida at ₹20k rent with no cross-city commute and no car EMI. It does not work well if you add both — use the embed to test your actual rent quote and commute cost estimate before forming a view.",
     ],
@@ -1099,7 +1099,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹18 LPA, estimated take-home under the new tax regime runs approximately ₹1,22,000–₹1,26,000/month. Against a ₹26,000 rent anchor and moderate spend, modeled savings land near ₹25,000–₹32,000/month for a single earner without outstanding loans. That margin exists — but it is more fragile than it looks in Noida specifically, because the city prices its best residential sectors at ₹35k–₹50k for a decent 2BHK, and the ₹26k anchor only holds in older sectors or shared arrangements in mid-range societies.",
+      "At ₹18 LPA, estimated take-home under the new tax regime runs about ₹1,34,400/month. Against a ₹26,000 rent anchor and moderate spend, modeled savings land near ₹67,000/month for a single earner without outstanding loans. That margin narrows quickly in Noida, because the city prices its best residential sectors at ₹35k–₹50k for a decent 2BHK, and the ₹26k anchor only holds in older sectors or shared arrangements in mid-range societies.",
       "Noida’s hidden cost at ₹18 LPA is not rent — it is cross-city commute. If your office is in Gurugram’s Cyber City or Golf Course Road belt and you live in Noida sectors 50–137, the daily logistics are punishing: either 1.5–2 hours each way by metro with a line change, or ₹5,000–₹8,000/month in cab and toll spend if you drive. NCR looks like one job market but moves like three separate cities. The ₹26k rent anchor assumes your office is in Noida, Greater Noida, or the expressway belt — if it is not, add the real commute cost to the calculator before trusting the savings line.",
       "This model works best for mid-level professionals whose office is in Sector 62, Sector 125, or the Greater Noida expressway corridor, renting in comparable sectors, and not carrying a car loan or school fees simultaneously. If that matches your profile, ₹18 LPA is genuinely workable in Noida — not lavish, but stable with visible savings. If you are commuting cross-city or managing a household with school-age children on one salary, treat this scenario as a starting point in the calculator, not a verdict. Raise rent, add school fees as a custom expense, and see what the savings line shows before deciding.",
     ],
@@ -1165,11 +1165,11 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "Is this tax filing advice?",
         answer:
-          "No. Educational planning only — use Form 16 and a qualified professional for filing.",
+          "No. Educational planning only — use Form 130 (earlier Form 16) and a qualified professional for filing.",
       },
     ],
     realityCheckParagraphs: [
-      "At ₹12 LPA, Chennai's new-regime take-home is approximately ₹92,000–₹95,000/month. After ₹16,000 rent and moderate lifestyle spend, modeled savings sit near ₹20,000–₹30,000/month for a single earner. That is a better savings position than Bengaluru or Hyderabad at the same gross and reflects Chennai's genuine rent advantage in the OMR-Velachery-Sholinganallur belt — the corridor where most IT and GCC professionals at this gross rent.",
+      "At ₹12 LPA, Chennai's new-regime take-home is about ₹96,800/month. After ₹16,000 rent and moderate lifestyle spend, modeled savings sit near ₹39,800/month for a single earner. That is a better savings position than Bengaluru or Hyderabad at the same gross and reflects Chennai's genuine rent advantage in the OMR-Velachery-Sholinganallur belt — the corridor where most IT and GCC professionals at this gross rent.",
       "Chennai's GCC and IT services market has a pay compression dynamic that matters specifically at ₹12 LPA. Many mid-sized GCC roles in Chennai pay ₹10L–₹15L for profiles that command ₹15L–₹20L in Bengaluru or Hyderabad for equivalent technical depth. Chennai's lower rent partially compensates for this compression, and the lifestyle spend culture in IT belts is generally less aggressive than Bengaluru's startup-adjacent social norms — which benefits savings rates even when the gross looks similar. The practical implication: a ₹12 LPA Chennai offer versus a ₹14 LPA Bengaluru offer may produce comparable or slightly better net monthly savings, but the long-term gross growth trajectory in Chennai's GCC market is a separate question to verify.",
       "This page is most useful for campus hires evaluating their first Chennai IT offer, or for professionals comparing Chennai to another city at the same gross. The ₹16k rent anchor is realistic for OMR-Perungudi, shared setups in Velachery, or parts of Sholinganallur. Where it breaks: Adyar, Besant Nagar, or T.Nagar residential markets quote ₹24k–₹35k for comparable flats, bringing a different city experience but a materially different savings line. Verify your specific shortlist before treating this model's answer as your answer.",
     ],
@@ -1235,11 +1235,11 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "Does SalaryExit model surcharge?",
         answer:
-          "No — read methodology; validate high-income tax with a professional.",
+          "Yes — the salary calculators add surcharge with marginal relief above ₹50L of taxable income. It does not apply to the salary on this page.",
       },
     ],
     realityCheckParagraphs: [
-      "At ₹15 LPA, Chennai's new-regime take-home sits near ₹1,05,000–₹1,08,000/month. Against the ₹22,000 rent anchor modeled here — realistic for a decent 1BHK in Perungudi, Sholinganallur, or parts of Velachery — modeled savings for a single earner with moderate lifestyle spend come out to roughly ₹20,000–₹28,000/month. That range is achievable but sensitive to micro-market: the corridor between Sholinganallur and OMR hub is cheaper than Adyar or Mylapore, and your actual rent shortlist will determine which side of this estimate you land on.",
+      "At ₹15 LPA, Chennai's new-regime take-home sits near ₹1,13,700/month. Against the ₹22,000 rent anchor modeled here — realistic for a decent 1BHK in Perungudi, Sholinganallur, or parts of Velachery — modeled savings for a single earner with moderate lifestyle spend come out to roughly ₹50,700/month. That range is achievable but sensitive to micro-market: the corridor between Sholinganallur and OMR hub is cheaper than Adyar or Mylapore, and your actual rent shortlist will determine which side of this estimate you land on.",
       "Chennai's GCC and captive hiring market has a specific dynamic that affects how ₹15 LPA reads locally. Many GCC roles in Chennai pay in a compressed band — ₹12L–₹18L for profiles that would command ₹20L–₹25L in Bengaluru or Hyderabad for equivalent work. The city's lower rent partially compensates for this compression, but not fully at senior IC levels. For roles in traditional manufacturing or BFSI, the peer lifestyle reference point also differs — discretionary spend culture is less aggressive than Bengaluru's startup belt, which benefits savings rates in practice even when the gross looks similar.",
       "This page is most useful if you are deciding between a Chennai GCC or IT offer and another metro offer at similar gross, or renegotiating within a Chennai role and want a clear cash-flow picture. The ₹22k rent anchor is honest for much of the OMR and Perungudi belt. Where it breaks is when you prioritise Adyar, Besant Nagar, or T.Nagar for location quality — those markets regularly quote ₹30k–₹40k for a comparable flat, and at ₹15 LPA that shift materially compresses savings. Model your actual shortlist before forming a view.",
     ],
@@ -1309,7 +1309,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹12 LPA, Kolkata's new-regime take-home is approximately ₹92,000–₹95,000/month. After ₹14,000 rent and moderate lifestyle spend, modeled savings sit near ₹25,000–₹35,000/month for a single earner. That is the strongest savings position among all ₹12 LPA city pages on this site, reflecting Kolkata's materially lower rent floor compared to every other IT metro in this content set.",
+      "At ₹12 LPA, Kolkata's new-regime take-home is about ₹96,800/month. After ₹14,000 rent and moderate lifestyle spend, modeled savings sit near ₹41,800/month for a single earner. That is the strongest savings position among all ₹12 LPA city pages on this site, reflecting Kolkata's materially lower rent floor compared to every other IT metro in this content set.",
       "The city-specific constraint at ₹12 LPA in Kolkata is job market depth, not affordability. Kolkata's IT employer base is narrower than Bengaluru, Hyderabad, or Pune — dominated by large IT services companies whose salary bands often compress at the ₹10L–₹18L range. At ₹12 LPA, you are at a reasonable mid-junior position for a Kolkata-based role, but the path to ₹18L–₹22L in three years requires either strong internal growth, a transition to a product or GCC role (a smaller market here), or a relocation. The savings advantage Kolkata provides is real — it is easier to sustain a high savings rate here than in any comparable IT city — but it is easier to sustain than to grow gross quickly from this base.",
       "This page is most useful for people with strong personal or family reasons to be in Kolkata who want a clear cash-flow picture at ₹12 LPA, or for those returning from a higher-cost metro and benchmarking what the transition looks like financially. The math is clearly positive: ₹12 LPA in Kolkata with ₹14k rent and moderate spend is savings-positive in a way most other cities at this gross are not. What the model cannot tell you is whether the career growth trade-off justifies staying versus the option of a higher gross elsewhere — that decision requires benchmarking your specific role against Bengaluru or Hyderabad market rates.",
     ],
@@ -1379,7 +1379,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹15 LPA, Kolkata’s new-regime take-home is approximately ₹1,05,000–₹1,08,000/month. Against a ₹18,000 rent in Salt Lake or Rajarhat — the corridor where most IT professionals in the city rent — modeled savings for a single earner land near ₹28,000–₹36,000/month on moderate spend. That surplus is materially higher than what the same gross produces in Bengaluru (where comparable rent runs ₹25k–₹40k) or Hyderabad (₹20k–₹30k). The numbers are not inflated — Kolkata genuinely goes further at this gross.",
+      "At ₹15 LPA, Kolkata’s new-regime take-home is about ₹1,13,700/month. Against a ₹18,000 rent in Salt Lake or Rajarhat — the corridor where most IT professionals in the city rent — modeled savings for a single earner land near ₹54,700/month on moderate spend. That surplus is materially higher than what the same gross produces in Bengaluru (where comparable rent runs ₹25k–₹40k) or Hyderabad (₹20k–₹30k). The numbers are not inflated — Kolkata genuinely goes further at this gross.",
       "The city-specific constraint at ₹15 LPA is not affordability — it is job market depth. Kolkata’s IT employer base is dominated by service companies with salary bands that often compress at senior IC levels. If you are a product engineer or specialist expecting ₹20L–₹25L growth in three years, Kolkata’s market may not have enough competing offers to support that trajectory. The comfort of ₹15 LPA in this city is real, but it is easier to sustain than to grow from here, unless your employer has a remote-compatible role structure.",
       "This page is most useful if you are deciding to return to Kolkata from a higher-cost metro, evaluating a local offer against a remote position, or planning a period of higher savings before a life event. The math supports it clearly — ₹15 LPA in Kolkata with disciplined rent is a savings-positive scenario. What the page cannot tell you is whether the career trade-off is worth it. If staying in Kolkata means staying at ₹15 LPA for three years instead of growing to ₹22L in another city, the savings advantage inverts over time.",
     ],
@@ -1445,11 +1445,11 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "Is tax modeled for FY 2026-27?",
         answer:
-          "Yes for new-regime slabs in code — see methodology for limits and surcharges not modeled.",
+          "Yes for new-regime slabs in code — see methodology for the limits of this salary-only model.",
       },
     ],
     realityCheckParagraphs: [
-      "At ₹15 LPA in Gurugram, new-regime take-home is approximately ₹1,05,000–₹1,08,000/month. Against ₹28,000 rent and moderate-tier lifestyle spend, modeled savings sit near ₹12,000–₹20,000/month for a single earner. That is a narrower margin than most cities on this site at the same gross — Gurugram's rent anchor is higher than Hyderabad, Chennai, or Kolkata, and the lifestyle peer pressure in sectors like Sector 50 or DLF Phase corridors can push discretionary spend higher than the model assumes. The numbers are technically positive, but the buffer is thin.",
+      "At ₹15 LPA in Gurugram, new-regime take-home is about ₹1,13,900/month (no professional tax). Against ₹28,000 rent and moderate-tier lifestyle spend, modeled savings sit near ₹44,700/month for a single earner. That is a narrower margin than most cities on this site at the same gross — Gurugram's rent anchor is higher than Hyderabad, Chennai, or Kolkata, and the lifestyle peer pressure in sectors like Sector 50 or DLF Phase corridors can push discretionary spend higher than the model assumes. Treat commute and lifestyle as the lines most likely to shrink that buffer.",
       "Gurugram's office clusters are physically scattered in a way that makes commute cost highly variable. A role at Cyber City or Udyog Vihar can be reached cheaply by metro from DLF Phase areas; a role at Manesar Industrial or far NH-48 sectors requires either a car or expensive cabs. The ₹28k rent anchor assumes your office is accessible without a car — if it is not, add ₹5,000–₹8,000/month to the commute line in the calculator. At ₹15 LPA, a car EMI stacked on top of that commute overhead makes the scenario financially precarious, not merely tight.",
       "This page is most useful if you are evaluating a Gurugram offer in consulting, BFSI, or tech and want a clear-eyed view before accepting. The model is honest: ₹15 LPA in Gurugram works for singles who negotiate rent below the ₹28k anchor, use the metro where possible, and avoid car ownership in the first year. It does not work if you are comparing this to a Bengaluru or Hyderabad offer at the same gross and assuming Gurugram will be cheaper — it will not be. If a higher gross is negotiable, the math changes meaningfully between ₹15L and ₹18L in this city.",
     ],
@@ -1519,7 +1519,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹15 LPA, estimated take-home under the new tax regime is approximately ₹1,05,000–₹1,08,000/month. Against the ₹15,000 rent anchor — realistic for SG Highway corridor, Prahlad Nagar, or Bopal in 2025–26 for shared or compact solo arrangements — modeled savings for a single earner on moderate spend come out near ₹30,000–₹38,000/month. That is one of the stronger savings positions on this site at ₹15 LPA, reflecting Ahmedabad's genuine cost advantage over the larger IT metros. The surplus is real for renters in the right micro-markets.",
+      "At ₹15 LPA, estimated take-home under the new tax regime is about ₹1,13,700/month. Against the ₹15,000 rent anchor — realistic for SG Highway corridor, Prahlad Nagar, or Bopal in 2025–26 for shared or compact solo arrangements — modeled savings for a single earner on moderate spend come out near ₹59,700/month. That is one of the stronger savings positions on this site at ₹15 LPA, reflecting Ahmedabad's genuine cost advantage over the larger IT metros. The surplus is real for renters in the right micro-markets.",
       "The city-specific variable to watch at ₹15 LPA in Ahmedabad is the GIFT City premium. GIFT City employment has grown rapidly in BFSI and fintech, and roles there often pay in line with Hyderabad or Pune bands. However, the GIFT City micromarket itself has premium rental pricing — ₹25k–₹35k for 1BHKs — that is out of step with the rest of Ahmedabad. If your offer is GIFT City based, the ₹15k rent anchor in this model does not reflect your actual options unless you commute from Gandhinagar or farther western suburbs. Adjust the rent field before reading the savings line.",
       "This page is most directly useful for professionals comparing an Ahmedabad offer against a Pune or Hyderabad counter-offer at similar gross, or evaluating a lateral move back to the city. At ₹15 LPA, Ahmedabad produces more modeled savings than both those cities at the same number — the rent advantage is that significant. The trade-off the calculator cannot show you is employer bench depth and career growth velocity. Ahmedabad's IT and startup market has grown but remains narrower than Bengaluru or Pune for mid-senior IC transitions. If growth trajectory matters more than current savings rate, that calculus should drive the decision alongside this page's cash-flow picture.",
     ],
@@ -1589,7 +1589,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹10 LPA, Pune's new-regime take-home is approximately ₹82,000–₹85,000/month. With premium-tier lifestyle spend and ₹22,000 rent, modeled savings are near zero or negative for most single-earner families. The model does not produce a comfortable surplus on these inputs — that is the intended honest outcome of this scenario, not a calculation error. Running this scenario with premium tier is deliberate: families typically spend above the 'moderate' band on groceries, healthcare buffers, and children's essentials.",
+      "At ₹10 LPA, Pune's new-regime take-home is about ₹80,100/month. With premium-tier lifestyle spend and ₹22,000 rent, modeled spend exceeds income by about ₹14,900 a month. The model does not produce a comfortable surplus on these inputs — that is the intended honest outcome of this scenario, not a calculation error. Running this scenario with premium tier is deliberate: families typically spend above the 'moderate' band on groceries, healthcare buffers, and children's essentials.",
       "The family-specific constraint at ₹10 LPA in Pune is school fee exposure. Pune has a competitive English-medium school market, and fees for a reasonable option range from ₹40,000–₹1.5 lakh per year depending on the institution. Even the lower end of that range — approximately ₹3,300/month — is not an itemized line in this model's premium discretionary bucket. For a family with one or more school-age children, actual monthly cash demand exceeds what the premium tier reflects, and the ₹22k rent is already compressing the margin before school fees appear. Add an EMI, and the scenario is actively negative.",
       "This page is most useful for single-income households stress-testing whether Pune is viable on ₹10 LPA before committing to a lease, school enrollment, or relocation. The model's honest answer is: not without significant compromises. The compromises that shift the math: very low or zero rent via family support, a working partner, an employer with strong insurance and perks, or a more affordable school option. Use the embedded calculator with your actual rent quote, set premium tier, and mentally add your school fee estimate — that is your real monthly picture, not this page's headline.",
     ],
@@ -1659,7 +1659,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       },
     ],
     realityCheckParagraphs: [
-      "At ₹20 LPA, Bengaluru's new-regime take-home is approximately ₹1,37,000–₹1,42,000/month. Against ₹38,000 rent and premium lifestyle spend, modeled savings sit near ₹12,000–₹22,000/month — a narrow margin that can disappear entirely with one large unexpected expense or a school fee structure the model does not itemize. The surplus is technically positive in the default scenario but fragile in practice for a family-shaped household.",
+      "At ₹20 LPA, Bengaluru's new-regime take-home is about ₹1,47,400/month. Against ₹38,000 rent and premium lifestyle spend, modeled savings sit near ₹36,400/month — a margin that a large unexpected expense or a school fee structure the model does not itemize can absorb. The surplus is technically positive in the default scenario but fragile in practice for a family-shaped household.",
       "Bengaluru's school-and-rent interaction is the family-specific constraint that makes this scenario harder than the headline numbers suggest. The city's mid-to-high quality English-medium schools are geographically concentrated in a few corridors — Whitefield, JP Nagar, Koramangala, Indiranagar — and families often anchor their rental choice to school catchment areas. A school in Koramangala or JP Nagar typically means ₹38k–₹52k rent in nearby residential options, already at or beyond the ₹38k anchor in this model. The school fees for a reasonably good option run ₹60,000–₹2 lakh per year, which is ₹5,000–₹16,000/month above what the premium tier captures. Stack both, and ₹20 LPA on one salary can produce near-zero monthly savings despite what looks like a solid gross.",
       "This page is most useful for families considering whether one ₹20 LPA salary can carry a Bengaluru household. The honest answer is: it can, but only with deliberate trade-offs. Lower rent in outer ORR or Whitefield (₹28k–₹32k), a more affordable school, or a second income each materially change the outcome. The most practical use of the embedded calculator: enter your actual rent quote, set lifestyle to premium, and manually estimate your school fee as a monthly number added to expenses — see what the savings line shows before you commit to a lease and enrollment simultaneously.",
     ],
@@ -1709,12 +1709,12 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "Is there professional tax in Delhi?",
         answer:
-          "No. Delhi does not levy professional tax — unlike Maharashtra (₹2,500/year) or Karnataka (₹2,400/year). Your gross-to-in-hand conversion in Delhi skips the PT deduction entirely.",
+          "No. Delhi does not levy professional tax — unlike Maharashtra (₹2,500/year) or Karnataka (₹2,500/year). Your gross-to-in-hand conversion in Delhi skips the PT deduction entirely.",
       },
       {
         question: "Is ₹10 LPA a good salary in Delhi NCR in 2026?",
         answer:
-          "It's viable but not comfortable in central areas. ₹10 LPA gives ~₹81,300/month in-hand (new regime, zero PT). After ₹25k rent, that leaves ~₹56k for all other expenses — workable with discipline but tight if you want any savings buffer.",
+          "It's viable but not comfortable in central areas. ₹10 LPA gives ~₹80,300/month in-hand (new regime, zero PT). After ₹25k rent, that leaves ~₹55k for all other expenses — workable with discipline but tight if you want any savings buffer.",
       },
     ],
   },
@@ -1763,7 +1763,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "How much in-hand do I get on ₹12 LPA in Delhi (FY 2026-27)?",
         answer:
-          "~₹97,000/month under the new regime. Income tax is zero (Section 87A rebate). Delhi has no professional tax. Deductions: only employee PF ~₹3,000/month.",
+          "~₹97,000/month under the new regime. Income tax is zero (Section 156 rebate (earlier 87A)). Delhi has no professional tax. Deductions: only employee PF ~₹3,000/month.",
       },
       {
         question: "Is ₹12 LPA in Delhi better than ₹12 LPA in Bangalore?",
@@ -1783,12 +1783,12 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     seo: {
       title: "Is ₹15 LPA good in Delhi? Salary reality check with rent & savings",
       description:
-        "15 LPA in Delhi: ~₹1,14,400/month in-hand (FY 2026-27, no PT). Is ₹15 lakh a good salary in Delhi NCR? Rent, commute, savings breakdown for single and family earners.",
+        "15 LPA in Delhi: ~₹1,13,900/month in-hand (FY 2026-27, no PT). Is ₹15 lakh a good salary in Delhi NCR? Rent, commute, savings breakdown for single and family earners.",
       keywords: ["is 15 lpa good in delhi", "15 lpa delhi salary", "15 lakh salary delhi", "is 15 lpa enough in delhi"],
     },
     answerHeadline: "Yes — good salary for solo living with savings; moderate for a young family in Delhi.",
     leadParagraph:
-      "Fifteen LPA in Delhi gives ~₹1,14,400/month in-hand (new regime). At this gross, income tax is manageable (~₹21,000–₹24,000 annual TDS spread) and Delhi's zero PT keeps the paycheck clean. Most professionals at this band can afford a comfortable 1BHK in good South Delhi areas or a 2BHK in outer NCR.",
+      "Fifteen LPA in Delhi gives ~₹1,13,900/month in-hand (new regime). At this gross, income tax is manageable (₹97,500 a year including cess, about ₹8,125 a month) and Delhi's zero PT keeps the paycheck clean. Most professionals at this band can afford a comfortable 1BHK in good South Delhi areas or a 2BHK in outer NCR.",
     whyParagraph:
       "We use ₹32,000/month as rent — a realistic solo 1BHK in Saket, Janakpuri, or Rajouri Garden, or a large 2BHK in Dwarka. After rent, moderate commute, and lifestyle spend, the modeled monthly surplus leaves room for SIPs and a small emergency fund build. It's not lavish but it's stable.",
     typicalSpendNotes: [
@@ -1803,7 +1803,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       "Comfortable for a single earner with ₹28–35k rent. Gets tight for a family in premium South Delhi (rent ₹45k+) or when school fees and dependent care enter the picture.",
     majorTradeoffs: [
       "Delhi central (Khan Market, Vasant Vihar) vs outer (Dwarka, Rohini): same income, ₹15–25k rent difference, 30–45 min commute difference.",
-      "At ₹15 LPA, old vs new regime gap is small (~₹5,000/year with typical 80C) — new regime wins on simplicity for most at this band in Delhi.",
+      "At ₹15 LPA, the old regime with only ₹1.5L under 80C costs about ₹1.13L a year more than the new regime.",
       "NCR comparison: ₹15 LPA in Gurgaon (Haryana also zero PT) often comes with more tech/MNC options; ₹15 LPA in Delhi proper may be government-adjacent or trading/services roles.",
     ],
     cityRealityNotes: [
@@ -1817,7 +1817,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "Is ₹15 LPA a good salary in Delhi in 2026?",
         answer:
-          "Yes — ₹15 LPA gives ~₹1,14,400/month in-hand in Delhi (new regime, zero PT). It's a comfortable salary for a single earner and a workable starting point for a young family in outer areas with managed rent.",
+          "Yes — ₹15 LPA gives ~₹1,13,900/month in-hand in Delhi (new regime, zero PT). It's a comfortable salary for a single earner and a workable starting point for a young family in outer areas with managed rent.",
       },
       {
         question: "Is ₹15 LPA better in Delhi or Bangalore?",
@@ -1940,7 +1940,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "Is ₹12 LPA a good salary in Gurgaon in 2026?",
         answer:
-          "It's viable but not comfortable near prime office clusters. ₹12 LPA gives ~₹97,000/month in-hand. After ₹26k rent and ₹5–8k in commute/cab, you have ~₹64–67k for living expenses and savings — manageable but tight if rent or commute climbs.",
+          "It's viable but not comfortable near prime office clusters. ₹12 LPA gives ~₹97,000/month in-hand. After ₹26k rent and ₹5–8k in commute/cab, you have ~₹63–66k for living expenses and savings — manageable but tight if rent or commute climbs.",
       },
     ],
   },
@@ -2063,12 +2063,12 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     seo: {
       title: "Is ₹25 LPA good in Mumbai? Rent, savings & lifestyle reality check",
       description:
-        "25 LPA in Mumbai: ~₹1,80,000/month in-hand (FY 2026-27, ₹208/month PT). Honest breakdown: Andheri/Powai rent (₹55k/month), commute, and whether ₹25 lakh is enough in Mumbai.",
+        "25 LPA in Mumbai: ~₹1,78,500/month in-hand (FY 2026-27, ₹208/month PT). Honest breakdown: Andheri/Powai rent (₹55k/month), commute, and whether ₹25 lakh is enough in Mumbai.",
       keywords: ["is 25 lpa good in mumbai", "25 lpa mumbai salary", "25 lakh salary mumbai", "is 25 lpa enough in mumbai"],
     },
     answerHeadline: "Good for solo — tighter for a family; Mumbai's rent pressure is relentless at every income level.",
     leadParagraph:
-      "Twenty-five LPA in Mumbai gives ~₹1,80,000/month in-hand (new regime). This sounds substantial until Mumbai's rent enters the calculation — a 1BHK in Andheri West or Powai comfortably anchors at ₹45,000–₹60,000/month, leaving a narrower margin than the same gross in Bengaluru or Hyderabad.",
+      "Twenty-five LPA in Mumbai gives ~₹1,78,500/month in-hand (new regime). This sounds substantial until Mumbai's rent enters the calculation — a 1BHK in Andheri West or Powai comfortably anchors at ₹45,000–₹60,000/month, leaving a narrower margin than the same gross in Bengaluru or Hyderabad.",
     whyParagraph:
       "We use ₹55,000/month rent — a fair market rate for a 1BHK in Andheri West, Powai, or Bandra East. Mumbai's local train network is excellent but peak-hour commutes are gruelling; many professionals trade higher rent for proximity to reduce time cost. After rent and moderate spend, surplus is positive but not generous by national metro standards.",
     typicalSpendNotes: [
@@ -2107,7 +2107,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "Is ₹25 LPA in Mumbai better than ₹20 LPA in Bengaluru?",
         answer:
-          "Not necessarily. ₹25 LPA Mumbai in-hand (~₹1,80,000) vs ₹20 LPA Bengaluru in-hand (~₹1,48,000) is ~₹32,000/month more. But a Mumbai 1BHK costs ₹20–30k more/month in rent than a Bengaluru equivalent. The net financial advantage of the Mumbai offer is smaller than the gross difference suggests.",
+          "Not necessarily. ₹25 LPA Mumbai in-hand (~₹1,78,500) vs ₹20 LPA Bengaluru in-hand (~₹1,47,400) is ~₹31,000/month more. But a Mumbai 1BHK costs ₹20–30k more/month in rent than a Bengaluru equivalent. The net financial advantage of the Mumbai offer is smaller than the gross difference suggests.",
       },
     ],
   },
@@ -2176,12 +2176,12 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     seo: {
       title: "Is ₹25 LPA good in Gurgaon? In-hand salary, rent & savings check",
       description:
-        "25 LPA in Gurgaon: ~₹1,80,000/month in-hand (FY 2026-27, zero PT). DLF/Golf Course rent (₹42k/month), commute costs, and savings reality for ₹25 lakh salary in Gurugram.",
+        "25 LPA in Gurgaon: ~₹1,78,700/month in-hand (FY 2026-27, zero PT). DLF/Golf Course rent (₹42k/month), commute costs, and savings reality for ₹25 lakh salary in Gurugram.",
       keywords: ["is 25 lpa good in gurgaon", "25 lpa gurgaon salary", "25 lakh salary gurgaon", "is 25 lpa enough in gurugram"],
     },
     answerHeadline: "Yes — strong purchasing power; DLF-adjacent living is feasible without sacrificing savings.",
     leadParagraph:
-      "Twenty-five LPA in Gurgaon (Haryana, zero PT) gives ~₹1,80,000/month in-hand — the same as Delhi, since both states levy no professional tax. At this gross, Gurgaon's premium MNC employment corridors (DLF Cyber City, Golf Course Road) are accessible from comfortable housing without destroying savings.",
+      "Twenty-five LPA in Gurgaon (Haryana, zero PT) gives ~₹1,78,700/month in-hand — the same as Delhi, since both states levy no professional tax. At this gross, Gurgaon's premium MNC employment corridors (DLF Cyber City, Golf Course Road) are accessible from comfortable housing without destroying savings.",
     whyParagraph:
       "We use ₹42,000/month rent — a good 2BHK in Sector 57, Sohna Road, or a premium 1BHK near DLF Phase 2. Unlike lower income bands where Gurgaon's cab dependency bites, at ₹25 LPA the commute cost (₹6–10k/month) is a manageable percentage of income. Savings remain positive and meaningful.",
     typicalSpendNotes: [
@@ -2210,7 +2210,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "Is ₹25 LPA a good salary in Gurgaon in 2026?",
         answer:
-          "Yes — ₹25 LPA (₹1,80,000/month in-hand, zero PT) is very comfortable in Gurgaon for a single earner. Premium housing near major office clusters is accessible. For a family, it is workable with disciplined rent and school choices.",
+          "Yes — ₹25 LPA (₹1,78,700/month in-hand, zero PT) is very comfortable in Gurgaon for a single earner. Premium housing near major office clusters is accessible. For a family, it is workable with disciplined rent and school choices.",
       },
       {
         question: "₹25 LPA in Gurgaon vs ₹25 LPA in Bangalore — which is better?",
@@ -2249,9 +2249,9 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     whenEnoughVsNot:
       "Excellent for solo or couple with meaningful investment capacity. For a family with one child in a mid-tier Delhi school (₹12–20k/month fees), it is comfortable but leaves less free margin.",
     majorTradeoffs: [
-      "Buy vs rent in Delhi at ₹30 LPA: outer Delhi EMI (₹60–75k/month on ₹1Cr loan) is feasible on ₹2,08,600 in-hand — but stretches the budget significantly. Usually sensible only with a second income or substantial down payment.",
+      "Buy vs rent in Delhi at ₹30 LPA: outer Delhi EMI (₹60–75k/month on ₹1Cr loan) is feasible on ₹2,07,350 in-hand — but stretches the budget significantly. Usually sensible only with a second income or substantial down payment.",
       "No PT: Delhi saves ₹2,500/year vs Bengaluru. Marginal at ₹30 LPA but consistent.",
-      "Old vs new regime at ₹30 LPA: with home loan deduction (₹2L), HRA, and 80C, old regime can save ₹3–5L annually — worth a detailed comparison before April declaration.",
+      "Old vs new at this gross: the old regime needs about ₹8L of deductions beyond its ₹50,000 standard deduction (home loan interest, HRA exemption, 80C, NPS) just to match the new regime; each further ₹1L saves about ₹31,200 a year.",
     ],
     cityRealityNotes: [
       "Delhi's income diversity means ₹30 LPA buys excellent relative status, not just purchasing power — schools, neighbourhoods, and professional networks are accessible at this level.",
@@ -2284,12 +2284,12 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     seo: {
       title: "Is ₹30 LPA good in Hyderabad? Salary, rent & savings reality check",
       description:
-        "30 LPA in Hyderabad: ~₹2,08,400/month in-hand (FY 2026-27). Gachibowli/Kondapur rent (₹45k/month), lifestyle, and savings reality for ₹30 lakh salary in Cyberabad.",
+        "30 LPA in Hyderabad: ~₹2,07,150/month in-hand (FY 2026-27). Gachibowli/Kondapur rent (₹45k/month), lifestyle, and savings reality for ₹30 lakh salary in Cyberabad.",
       keywords: ["is 30 lpa good in hyderabad", "30 lpa hyderabad salary", "30 lakh salary hyderabad", "is 30 lpa enough in hyderabad"],
     },
     answerHeadline: "Excellent — one of the best cities in India for financial quality-of-life at ₹30 LPA.",
     leadParagraph:
-      "Thirty LPA in Hyderabad gives ~₹2,08,400/month in-hand (new regime, Telangana PT ₹200/month). At this gross in Hyderabad, rent-to-income ratio is among the best of any Indian tech city — you can afford a premium 3BHK in Gachibowli or Financial District and still have substantial savings left over.",
+      "Thirty LPA in Hyderabad gives ~₹2,07,150/month in-hand (new regime, Telangana PT ₹200/month). At this gross in Hyderabad, rent-to-income ratio is among the best of any Indian tech city — you can afford a premium 3BHK in Gachibowli or Financial District and still have substantial savings left over.",
     whyParagraph:
       "We use ₹45,000/month rent — a premium 3BHK in Kondapur/Gachibowli or a large 3BHK in Banjara Hills. This is housing that would cost ₹65–80k in equivalent Bengaluru tech corridors. The Hyderabad advantage is clear: same income, significantly more space and quality.",
     typicalSpendNotes: [
@@ -2318,7 +2318,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "Is ₹30 LPA a good salary in Hyderabad in 2026?",
         answer:
-          "Excellent — among the best cost-of-living adjusted salaries in any Indian tech city at this gross. ₹30 LPA in Hyderabad (₹2,08,400/month in-hand) provides premium 3BHK housing, strong savings, and a quality-of-life per rupee that no other major metro matches at this income.",
+          "Excellent — among the best cost-of-living adjusted salaries in any Indian tech city at this gross. ₹30 LPA in Hyderabad (₹2,07,150/month in-hand) provides premium 3BHK housing, strong savings, and a quality-of-life per rupee that no other major metro matches at this income.",
       },
       {
         question: "How does ₹30 LPA Hyderabad compare to ₹30 LPA Bangalore?",
@@ -2345,7 +2345,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     leadParagraph:
       "Thirty-five LPA in Bengaluru gives ~₹2,35,800/month in-hand (new regime, Karnataka PT ₹200/month). This is the compensation band where financial trade-offs in Bengaluru — rent vs location, cab vs own car, public school vs premium school — become choices rather than constraints. It is firmly senior-IC or engineering-lead territory in the Bengaluru tech ecosystem.",
     whyParagraph:
-      "We use ₹55,000/month rent — a premium 2BHK in Indiranagar or Koramangala, or a large 3BHK in a gated community in Whitefield or Sarjapur. After rent and moderate lifestyle, monthly surplus is ~₹90–1,00,000 — enough for active investment, EMI on a quality car, and annual international travel without budget stress.",
+      "We use ₹55,000/month rent — a premium 2BHK in Indiranagar or Koramangala, or a large 3BHK in a gated community in Whitefield or Sarjapur. After rent and moderate lifestyle, monthly surplus is ~₹1.4 lakh — enough for active investment, EMI on a quality car, and annual international travel without budget stress.",
     typicalSpendNotes: [
       "₹55k in Bengaluru covers the most sought-after residential corridors — Indiranagar, Koramangala, HSR Layout, JP Nagar — where location directly reduces commute time to most tech offices.",
       "At ₹35 LPA, car ownership is common and makes sense in Bengaluru's traffic-shaped city layout — budget ₹15–20k/month for EMI, fuel, and maintenance.",
@@ -2358,7 +2358,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       "Excellent for solo earner. Very comfortable for a couple. For a family with one or two children in premium Bengaluru schools (₹2–5L/year fees), it is workable with managed rent choices — the surplus at ₹35 LPA absorbs school costs better than any previous band.",
     majorTradeoffs: [
       "Own vs rent in Bengaluru at ₹35 LPA: EMI on a ₹1.5–2Cr flat (₹90–1,20,000/month) is aggressive but possible with a large down payment. More practical if second income is present.",
-      "At ₹35 LPA, the regime choice matters more than at lower bands. Home loan + HRA + 80C in old regime can save ₹3–6L annually — run the tax calculator before April declaration.",
+      "Old vs new at this gross: the old regime needs about ₹8L of deductions beyond its ₹50,000 standard deduction (home loan interest, HRA exemption, 80C, NPS) just to match the new regime; each further ₹1L saves about ₹31,200 a year. Run the tax calculator before your April declaration.",
       "Bengaluru traffic reality: the time cost of commuting from cheaper outer areas is high. At ₹35 LPA, proximity to office is genuinely worth ₹10–15k/month in rent premium.",
     ],
     cityRealityNotes: [
@@ -2372,7 +2372,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "Is ₹35 LPA a good salary in Bangalore in 2026?",
         answer:
-          "Excellent — ₹35 LPA (₹2,35,800/month in-hand, new regime) is firmly in the top 5% of salaried earners in Bengaluru. It removes most financial constraints, allows premium-area living, and provides investment capacity beyond routine SIPs. For a single earner, it is highly comfortable.",
+          "Excellent — ₹35 LPA (₹2,35,800/month in-hand, new regime) removes most financial constraints, allows premium-area living, and provides investment capacity beyond routine SIPs. For a single earner, it is highly comfortable.",
       },
       {
         question: "How much in-hand is ₹35 LPA in Bangalore?",
@@ -2387,7 +2387,7 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
       {
         question: "₹35 LPA in Bangalore vs ₹35 LPA in Hyderabad — where is better?",
         answer:
-          "Hyderabad wins on rent economics — ₹45k in Hyderabad buys a 3BHK vs ₹55k for a 2BHK in Bengaluru. Net monthly surplus is ~₹15–20k higher in Hyderabad. Bengaluru wins on career optionality, tech ecosystem depth, and startup market access. At ₹35 LPA, choose the city where your career can grow, not the one with cheaper rent — the income differential from career growth will far exceed the rent savings.",
+          "Hyderabad wins on rent economics — ₹45k in Hyderabad buys a 3BHK vs ₹55k for a 2BHK in Bengaluru. Net monthly surplus is about ₹10k higher in Hyderabad. Bengaluru wins on career optionality, tech ecosystem depth, and startup market access. At ₹35 LPA, choose the city where your career can grow, not the one with cheaper rent — the income differential from career growth will far exceed the rent savings.",
       },
     ],
   },
@@ -2421,9 +2421,9 @@ export const SALARY_ENOUGH_PAGES: readonly SalaryEnoughPageConfig[] = [
     whenEnoughVsNot:
       "Very comfortable for solo or couple. For a family with school-age children in premium schools (₹20–40k/month fees), the equation gets tighter but remains workable — see the calculator with your actual school fee estimate.",
     majorTradeoffs: [
-      "At ₹30 LPA, owning vs renting in Bengaluru becomes a real debate — EMI on a ₹1.2–1.5Cr flat is roughly ₹80–100k/month. On ₹2,03,000 in-hand, that's aggressive but not impossible with careful budgeting.",
+      "At ₹30 LPA, owning vs renting in Bengaluru becomes a real debate — EMI on a ₹1.2–1.5Cr flat is roughly ₹80–100k/month. On ₹2,07,150 in-hand, that's aggressive but not impossible with careful budgeting.",
       "Indiranagar/Koramangala rent premium: ₹50k vs ₹35k in Whitefield/Sarjapur — saves ₹1.8L/year but adds 45–60 min daily commute for many offices.",
-      "Old vs new regime at ₹30 LPA: with home loan deduction, HRA, and 80C, old regime can save ₹2–4L annually. Worth a detailed comparison before your April declaration.",
+      "Old vs new at this gross: the old regime needs about ₹8L of deductions beyond its ₹50,000 standard deduction (home loan interest, HRA exemption, 80C, NPS) just to match the new regime; each further ₹1L saves about ₹31,200 a year.",
     ],
     cityRealityNotes: [
       "Bengaluru's traffic means proximity to office matters more at ₹30 LPA when discretionary time becomes more valuable than rent savings.",

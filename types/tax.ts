@@ -11,6 +11,10 @@ export type TaxComparisonInput = {
   otherChapterVIADeductionsAnnual?: number;
   /** HRA exemption annual (old regime only) — pre-computed from HRA calculator */
   hraExemptionAnnual?: number;
+  /** Professional tax paid in the year; deductible in the old regime only */
+  professionalTaxAnnual?: number;
+  /** Resident age band for old-regime slabs. Default under 60. New regime ignores this. */
+  ageBand?: import("@/lib/config/financial-year").ResidentAgeBand;
 };
 
 export type RegimeTaxBreakdown = {
@@ -18,6 +22,7 @@ export type RegimeTaxBreakdown = {
   incomeTaxBeforeRebate: number;
   rebate87A: number;
   incomeTaxAfterRebate: number;
+  surcharge: number;
   cess: number;
   totalTaxAnnual: number;
 };

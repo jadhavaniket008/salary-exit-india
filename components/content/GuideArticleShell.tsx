@@ -5,6 +5,7 @@ import type { BreadcrumbItem } from "@/lib/seo/breadcrumbs";
 import { BreadcrumbNav } from "@/components/content/BreadcrumbNav";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { JsonLd } from "@/components/content/JsonLd";
+import { ResultNextSteps } from "@/components/content/ResultNextSteps";
 import { articleJsonLd, faqPageJsonLd, type FaqJsonLdItem } from "@/lib/jsonld";
 import { DisclaimerBlock } from "@/components/calculators/DisclaimerBlock";
 import { FaqSection } from "@/components/calculators/FaqSection";
@@ -145,6 +146,8 @@ export function GuideArticleShell({
           <AdSlot position="below-hero" label="Advertisement" />
 
           {children}
+
+          <ResultNextSteps path={urlPath} />
 
           {clusterSpec && clusterEnough.length >= 2 ? (
             <section

@@ -30,7 +30,7 @@ export function CalculatorSalaryEnoughSpotlight({ variant }: { variant: keyof ty
         id={`salary-enough-spotlight-${variant}`}
         className="text-sm font-semibold text-foreground"
       >
-        "Is this salary enough?" — real city scenarios
+        &quot;Is this salary enough?&quot; — real city scenarios
       </h2>
       <p className="mt-1 text-xs text-foreground-secondary">
         Same Salary Reality Check engine, fixed rent + lifestyle story per page — jump in and edit the numbers.

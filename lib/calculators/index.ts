@@ -9,6 +9,7 @@ export * from "./leave-encashment";
 export * from "./notice-buyout";
 export * from "./offer-comparison";
 export * from "./pf";
+export * from "./professional-tax";
 export * from "./salary-breakdown";
 export * from "./salary-hike";
 export * from "./salary-reality-check";

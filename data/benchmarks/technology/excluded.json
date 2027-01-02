@@ -1,0 +1,15 @@
+{
+  "datasetId": "technology-excluded",
+  "version": "2027.1",
+  "records": [],
+  "exclusions": [
+    {
+      "source": "Stack Overflow Developer Survey",
+      "reason": "Public data are ODbL 1.0 with share-alike. Unit-level results were not ingested. No verified India aggregate was computed from the official file."
+    },
+    {
+      "source": "Private compensation websites",
+      "reason": "Not scraped. Public readability is not commercial reuse permission."
+    }
+  ]
+}

@@ -14,9 +14,9 @@ type Props = {
  */
 function FaqItemRow({ item }: { item: FaqItem }) {
   return (
-    <details className="group border-b border-border px-4 py-3 last:border-b-0 [&_summary::-webkit-details-marker]:hidden">
-      <summary className="cursor-pointer list-none text-sm font-medium text-foreground outline-none transition-colors hover:text-foreground-secondary focus-visible:ring-2 focus-visible:ring-accent/40">
-        <span className="flex items-start justify-between gap-2">
+    <details className="group border-b border-border px-4 last:border-b-0 [&_summary::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center py-3 text-sm font-medium text-foreground outline-none transition-colors hover:text-foreground-secondary focus-visible:ring-2 focus-visible:ring-accent/40">
+        <span className="flex w-full items-center justify-between gap-2">
           <span>{item.question}</span>
           <span
             aria-hidden

@@ -1,8 +1,10 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import { Card, FormField, Input } from "@/components/ui";
 import { ResultReveal } from "@/components/motion/ResultReveal";
+import { ResultNextSteps } from "@/components/content/ResultNextSteps";
+import { ROUTES } from "@/lib/routes";
 import {
   AssumptionsBlock,
   CalculatorPageLayout,
@@ -36,7 +38,7 @@ export function LeaveEncashmentCalculatorClient() {
     () => [
       "Gross encashment = (Basic+DA monthly ÷ day basis) × unused leave days.",
       "Day basis 26 is common in Indian payroll \"per day\" calculations; 30 is a calendar-day style alternative.",
-      "Tax exemptions (e.g., Section 10(10AA) where applicable) are not calculated here.",
+      "Tax exemptions (section 19(1) of the Income-tax Act, 2025, earlier section 10(10AA)) are not calculated here.",
       "Employers may use Basic-only, caps, or rounding rules not modeled.",
     ],
     []
@@ -195,6 +197,7 @@ export function LeaveEncashmentCalculatorClient() {
                 ))}
               </ul>
             </CollapsibleBreakdown>
+            <ResultNextSteps path={ROUTES.leaveEncashmentCalculator} className="mt-4" />
           </ResultReveal>
         )}
       </section>

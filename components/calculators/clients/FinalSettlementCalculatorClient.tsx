@@ -4,6 +4,8 @@ import { useId, useMemo, useState } from "react";
 import { Button, Card, FormField, Input } from "@/components/ui";
 import { CreditsDeductionsBar } from "@/components/charts/CreditsDeductionsBar";
 import { ResultReveal } from "@/components/motion/ResultReveal";
+import { ResultNextSteps } from "@/components/content/ResultNextSteps";
+import { ROUTES } from "@/lib/routes";
 import {
   AssumptionsBlock,
   CalculatorPageLayout,
@@ -299,6 +301,7 @@ export function FinalSettlementCalculatorClient() {
                 ))}
               </ul>
             </CollapsibleBreakdown>
+            <ResultNextSteps path={ROUTES.finalSettlementCalculator} className="mt-4" />
           </ResultReveal>
         )}
       </section>

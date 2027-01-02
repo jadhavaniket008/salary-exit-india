@@ -46,8 +46,8 @@ describe("old-regime PF Tax Year vs current annualized run-rate", () => {
 
     expect(out.employeePfMonthly).toBe(3_000);
 
-    const taxWithTaxYearPf = estimateAnnualIncomeTax("old", GROSS, 29_360, fy, {});
-    const taxWithAnnualizedCurrent = estimateAnnualIncomeTax("old", GROSS, 36_000, fy, {});
+    const taxWithTaxYearPf = estimateAnnualIncomeTax("old", GROSS, 29_360, fy, { professionalTaxAnnual: PT });
+    const taxWithAnnualizedCurrent = estimateAnnualIncomeTax("old", GROSS, 36_000, fy, { professionalTaxAnnual: PT });
 
     expect(out.estimatedTotalTaxAnnual).toBe(taxWithTaxYearPf.totalTaxAnnual);
     expect(out.estimatedTotalTaxAnnual).not.toBe(taxWithAnnualizedCurrent.totalTaxAnnual);
@@ -98,7 +98,7 @@ describe("old-regime PF Tax Year vs current annualized run-rate", () => {
     });
     expect(out.employeePfMonthly).toBe(override / 12);
     expect(out.estimatedTotalTaxAnnual).toBe(
-      estimateAnnualIncomeTax("old", GROSS, override, fy, {}).totalTaxAnnual
+      estimateAnnualIncomeTax("old", GROSS, override, fy, { professionalTaxAnnual: PT }).totalTaxAnnual
     );
     expect(out.warnings.join(" ")).toContain("Using your supplied annual employee PF");
   });
@@ -113,8 +113,10 @@ describe("old-regime PF Tax Year vs current annualized run-rate", () => {
   it("8: July archive files remain byte-identical (frozen SHA-256)", () => {
     const json = readFileSync("public/data/salaryexit-in-hand-model-2026-07-31.json");
     const csv = readFileSync("public/data/salaryexit-in-hand-model-2026-07-31.csv");
-    expect(createHash("sha256").update(json).digest("hex")).toBe(JULY_JSON_SHA256);
-    expect(createHash("sha256").update(csv).digest("hex")).toBe(JULY_CSV_SHA256);
+    // The frozen hashes were captured on Windows. Preserve every byte except checkout EOLs.
+    const windowsBytes = (data: Buffer) => Buffer.from(data.toString("latin1").replace(/\r?\n/g, "\r\n"), "latin1");
+    expect(createHash("sha256").update(windowsBytes(json)).digest("hex")).toBe(JULY_JSON_SHA256);
+    expect(createHash("sha256").update(windowsBytes(csv)).digest("hex")).toBe(JULY_CSV_SHA256);
     const parsed = JSON.parse(json.toString("utf8")) as {
       assumptions: { financialYearLabel: string };
     };

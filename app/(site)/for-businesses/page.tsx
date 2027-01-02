@@ -77,6 +77,14 @@ export default function ForBusinessesPage() {
             >
               Discuss a paid embed pilot →
             </BusinessInquiryLink>
+            <p className="flex flex-wrap gap-x-5 text-sm">
+              <Link href={ROUTES.recruiterDemo} className="inline-flex min-h-11 items-center underline underline-offset-2">
+                Try the recruiter salary breakdown demo
+              </Link>
+              <Link href={ROUTES.apiDocs} className="inline-flex min-h-11 items-center underline underline-offset-2">
+                Pilot API documentation
+              </Link>
+            </p>
           </header>
 
           <section className="space-y-6">
@@ -114,7 +122,7 @@ export default function ForBusinessesPage() {
               The calculation engine is written in TypeScript, unit-tested against worked examples from
               Finance Act publications, and covers: CTC → in-hand conversion, old vs new tax regime
               comparison (FY 2026-27 slabs), PF (statutory ceiling and actual Basic+DA modes), HRA
-              exemption under Section 10(13A), professional tax, Section 156 rebate (earlier 87A), and payslip line
+              exemption (earlier Section 10(13A)), professional tax, Section 156 rebate (earlier 87A), and payslip line
               breakdown. Tax slabs and thresholds are version-controlled and updated with each Budget.
             </p>
             <p className="text-sm leading-relaxed text-foreground-secondary">
